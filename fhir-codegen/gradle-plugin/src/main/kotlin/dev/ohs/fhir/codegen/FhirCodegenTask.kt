@@ -161,6 +161,10 @@ abstract class FhirCodegenTask : DefaultTask() {
       .flatMap { fhirCodegen.generateFileSpecs(it) }
       .forEach { it.writeTo(outputDir) }
 
+    TypeElementsFileSpecGenerator.generate(packageName, structureDefinitions).forEach {
+      it.writeTo(outputDir)
+    }
+
     val subclasses =
       structureDefinitions
         .mapNotNull {

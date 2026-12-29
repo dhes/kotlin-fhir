@@ -1,0 +1,86 @@
+/*
+ * Copyright 2026 Open Health Stack Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package dev.ohs.fhir.model.r4.elements
+
+import dev.ohs.fhir.model.r4.MedicationStatement
+import dev.ohs.fhir.model.r4.TypeElements
+import kotlin.Any
+import kotlin.String
+
+internal object MedicationStatementElements :
+  TypeElements(
+    "MedicationStatement",
+    listOf(
+      "id",
+      "meta",
+      "implicitRules",
+      "language",
+      "text",
+      "contained",
+      "extension",
+      "modifierExtension",
+      "identifier",
+      "basedOn",
+      "partOf",
+      "status",
+      "statusReason",
+      "category",
+      "medication",
+      "subject",
+      "context",
+      "effective",
+      "dateAsserted",
+      "informationSource",
+      "derivedFrom",
+      "reasonCode",
+      "reasonReference",
+      "note",
+      "dosage",
+    ),
+  ) {
+  override fun `get`(`value`: Any, name: String): Any? {
+    value as MedicationStatement
+    return when (name) {
+      "id" -> value.id
+      "meta" -> value.meta
+      "implicitRules" -> value.implicitRules
+      "language" -> value.language
+      "text" -> value.text
+      "contained" -> value.contained
+      "extension" -> value.extension
+      "modifierExtension" -> value.modifierExtension
+      "identifier" -> value.identifier
+      "basedOn" -> value.basedOn
+      "partOf" -> value.partOf
+      "status" -> value.status
+      "statusReason" -> value.statusReason
+      "category" -> value.category
+      "medication" -> value.medication
+      "subject" -> value.subject
+      "context" -> value.context
+      "effective" -> value.effective
+      "dateAsserted" -> value.dateAsserted
+      "informationSource" -> value.informationSource
+      "derivedFrom" -> value.derivedFrom
+      "reasonCode" -> value.reasonCode
+      "reasonReference" -> value.reasonReference
+      "note" -> value.note
+      "dosage" -> value.dosage
+      else -> null
+    }
+  }
+}
