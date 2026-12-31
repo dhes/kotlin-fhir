@@ -741,11 +741,7 @@ internal constructor(
   public abstract fun `get`(`value`: Any, name: kotlin.String): Any?
 }
 
-/**
- * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
- * type in `dev.ohs.fhir.model.r4b`.
- */
-public fun typeElementsOf(`value`: Any): TypeElements? =
+private fun typeElementsOf0(`value`: Any): TypeElements? =
   when (value) {
     is Account.Coverage -> AccountCoverageElements
     is Account.Guarantor -> AccountGuarantorElements
@@ -915,6 +911,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is CoverageEligibilityRequest.SupportingInfo -> CoverageEligibilityRequestSupportingInfoElements
     is CoverageEligibilityResponse.Error -> CoverageEligibilityResponseErrorElements
     is CoverageEligibilityResponse.Insurance -> CoverageEligibilityResponseInsuranceElements
+    else -> null
+  }
+
+private fun typeElementsOf1(`value`: Any): TypeElements? =
+  when (value) {
     is CoverageEligibilityResponse.Insurance.Item ->
       CoverageEligibilityResponseInsuranceItemElements
     is CoverageEligibilityResponse.Insurance.Item.Benefit ->
@@ -1077,6 +1078,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Medication.Ingredient -> MedicationIngredientElements
     is MedicationAdministration.Dosage -> MedicationAdministrationDosageElements
     is MedicationAdministration.Performer -> MedicationAdministrationPerformerElements
+    else -> null
+  }
+
+private fun typeElementsOf2(`value`: Any): TypeElements? =
+  when (value) {
     is MedicationDispense.Performer -> MedicationDispensePerformerElements
     is MedicationDispense.Substitution -> MedicationDispenseSubstitutionElements
     is MedicationKnowledge.AdministrationGuidelines ->
@@ -1246,6 +1252,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is TerminologyCapabilities.CodeSystem -> TerminologyCapabilitiesCodeSystemElements
     is TerminologyCapabilities.CodeSystem.Version ->
       TerminologyCapabilitiesCodeSystemVersionElements
+    else -> null
+  }
+
+private fun typeElementsOf3(`value`: Any): TypeElements? =
+  when (value) {
     is TerminologyCapabilities.CodeSystem.Version.Filter ->
       TerminologyCapabilitiesCodeSystemVersionFilterElements
     is TerminologyCapabilities.Expansion -> TerminologyCapabilitiesExpansionElements
@@ -1401,6 +1412,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Organization -> OrganizationElements
     is OrganizationAffiliation -> OrganizationAffiliationElements
     is PackagedProductDefinition -> PackagedProductDefinitionElements
+    else -> null
+  }
+
+private fun typeElementsOf4(`value`: Any): TypeElements? =
+  when (value) {
     is Patient -> PatientElements
     is PaymentNotice -> PaymentNoticeElements
     is PaymentReconciliation -> PaymentReconciliationElements
@@ -1505,3 +1521,14 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Resource -> ResourceElements
     else -> null
   }
+
+/**
+ * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
+ * type in `dev.ohs.fhir.model.r4b`.
+ */
+public fun typeElementsOf(`value`: Any): TypeElements? =
+  typeElementsOf0(value)
+    ?: typeElementsOf1(value)
+    ?: typeElementsOf2(value)
+    ?: typeElementsOf3(value)
+    ?: typeElementsOf4(value)

@@ -182,6 +182,25 @@ object TypeElementsFileSpecGenerator {
           )
           .build()
       )
+      .apply {
+        // A `when` with several hundred `is` branches compiles to JavaScript that fails with a
+        // RangeError when it runs, so the branches are split over private functions of 150 each.
+        types.chunked(150).forEachIndexed { index, chunk ->
+          addFunction(
+            FunSpec.builder("typeElementsOf$index")
+              .addModifiers(KModifier.PRIVATE)
+              .addParameter("value", ANY)
+              .returns(typeElementsClassName.copy(nullable = true))
+              .beginControlFlow("return when (value)")
+              .apply {
+                chunk.forEach { addStatement("is %T -> %T", it.className, it.objectName) }
+                addStatement("else -> null")
+              }
+              .endControlFlow()
+              .build()
+          )
+        }
+      }
       .addFunction(
         FunSpec.builder("typeElementsOf")
           .addKdoc(
@@ -190,12 +209,10 @@ object TypeElementsFileSpecGenerator {
           )
           .addParameter("value", ANY)
           .returns(typeElementsClassName.copy(nullable = true))
-          .beginControlFlow("return when (value)")
-          .apply {
-            types.forEach { addStatement("is %T -> %T", it.className, it.objectName) }
-            addStatement("else -> null")
-          }
-          .endControlFlow()
+          .addStatement(
+            "return %L",
+            types.chunked(150).indices.joinToString(" ?: ") { "typeElementsOf$it(value)" },
+          )
           .build()
       )
       .build()

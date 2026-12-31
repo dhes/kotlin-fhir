@@ -721,11 +721,7 @@ internal constructor(
   public abstract fun `get`(`value`: Any, name: kotlin.String): Any?
 }
 
-/**
- * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
- * type in `dev.ohs.fhir.model.r4`.
- */
-public fun typeElementsOf(`value`: Any): TypeElements? =
+private fun typeElementsOf0(`value`: Any): TypeElements? =
   when (value) {
     is Account.Coverage -> AccountCoverageElements
     is Account.Guarantor -> AccountGuarantorElements
@@ -886,6 +882,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is EffectEvidenceSynthesis.SampleSize -> EffectEvidenceSynthesisSampleSizeElements
     is ElementDefinition.Base -> ElementDefinitionBaseElements
     is ElementDefinition.Binding -> ElementDefinitionBindingElements
+    else -> null
+  }
+
+private fun typeElementsOf1(`value`: Any): TypeElements? =
+  when (value) {
     is ElementDefinition.Constraint -> ElementDefinitionConstraintElements
     is ElementDefinition.Example -> ElementDefinitionExampleElements
     is ElementDefinition.Mapping -> ElementDefinitionMappingElements
@@ -1061,6 +1062,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is MessageHeader.Destination -> MessageHeaderDestinationElements
     is MessageHeader.Response -> MessageHeaderResponseElements
     is MessageHeader.Source -> MessageHeaderSourceElements
+    else -> null
+  }
+
+private fun typeElementsOf2(`value`: Any): TypeElements? =
+  when (value) {
     is MolecularSequence.Quality -> MolecularSequenceQualityElements
     is MolecularSequence.Quality.Roc -> MolecularSequenceQualityRocElements
     is MolecularSequence.ReferenceSeq -> MolecularSequenceReferenceSeqElements
@@ -1227,6 +1233,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is TestScript.Metadata.Link -> TestScriptMetadataLinkElements
     is TestScript.Origin -> TestScriptOriginElements
     is TestScript.Setup -> TestScriptSetupElements
+    else -> null
+  }
+
+private fun typeElementsOf3(`value`: Any): TypeElements? =
+  when (value) {
     is TestScript.Setup.Action -> TestScriptSetupActionElements
     is TestScript.Setup.Action.Assert -> TestScriptSetupActionAssertElements
     is TestScript.Setup.Action.Operation -> TestScriptSetupActionOperationElements
@@ -1380,6 +1391,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is ResearchStudy -> ResearchStudyElements
     is ResearchSubject -> ResearchSubjectElements
     is RiskAssessment -> RiskAssessmentElements
+    else -> null
+  }
+
+private fun typeElementsOf4(`value`: Any): TypeElements? =
+  when (value) {
     is RiskEvidenceSynthesis -> RiskEvidenceSynthesisElements
     is Schedule -> ScheduleElements
     is SearchParameter -> SearchParameterElements
@@ -1464,3 +1480,14 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Resource -> ResourceElements
     else -> null
   }
+
+/**
+ * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
+ * type in `dev.ohs.fhir.model.r4`.
+ */
+public fun typeElementsOf(`value`: Any): TypeElements? =
+  typeElementsOf0(value)
+    ?: typeElementsOf1(value)
+    ?: typeElementsOf2(value)
+    ?: typeElementsOf3(value)
+    ?: typeElementsOf4(value)

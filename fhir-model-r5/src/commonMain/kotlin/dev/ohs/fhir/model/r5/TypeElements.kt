@@ -898,11 +898,7 @@ internal constructor(
   public abstract fun `get`(`value`: Any, name: kotlin.String): Any?
 }
 
-/**
- * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
- * type in `dev.ohs.fhir.model.r5`.
- */
-public fun typeElementsOf(`value`: Any): TypeElements? =
+private fun typeElementsOf0(`value`: Any): TypeElements? =
   when (value) {
     is Account.Balance -> AccountBalanceElements
     is Account.Coverage -> AccountCoverageElements
@@ -1073,6 +1069,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Consent.Verification -> ConsentVerificationElements
     is Contract.ContentDefinition -> ContractContentDefinitionElements
     is Contract.Friendly -> ContractFriendlyElements
+    else -> null
+  }
+
+private fun typeElementsOf1(`value`: Any): TypeElements? =
+  when (value) {
     is Contract.Legal -> ContractLegalElements
     is Contract.Rule -> ContractRuleElements
     is Contract.Signer -> ContractSignerElements
@@ -1233,6 +1234,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Group.Member -> GroupMemberElements
     is HealthcareService.Eligibility -> HealthcareServiceEligibilityElements
     is ImagingSelection.Instance -> ImagingSelectionInstanceElements
+    else -> null
+  }
+
+private fun typeElementsOf2(`value`: Any): TypeElements? =
+  when (value) {
     is ImagingSelection.Instance.ImageRegion2D -> ImagingSelectionInstanceImageRegion2DElements
     is ImagingSelection.Instance.ImageRegion3D -> ImagingSelectionInstanceImageRegion3DElements
     is ImagingSelection.Performer -> ImagingSelectionPerformerElements
@@ -1407,6 +1413,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Permission.Rule.Activity -> PermissionRuleActivityElements
     is Permission.Rule.Data -> PermissionRuleDataElements
     is Permission.Rule.Data.Resource -> PermissionRuleDataResourceElements
+    else -> null
+  }
+
+private fun typeElementsOf3(`value`: Any): TypeElements? =
+  when (value) {
     is Person.Communication -> PersonCommunicationElements
     is Person.Link -> PersonLinkElements
     is PlanDefinition.Action -> PlanDefinitionActionElements
@@ -1568,6 +1579,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is TestScript.Scope -> TestScriptScopeElements
     is TestScript.Setup -> TestScriptSetupElements
     is TestScript.Setup.Action -> TestScriptSetupActionElements
+    else -> null
+  }
+
+private fun typeElementsOf4(`value`: Any): TypeElements? =
+  when (value) {
     is TestScript.Setup.Action.Assert -> TestScriptSetupActionAssertElements
     is TestScript.Setup.Action.Assert.Requirement -> TestScriptSetupActionAssertRequirementElements
     is TestScript.Setup.Action.Operation -> TestScriptSetupActionOperationElements
@@ -1722,6 +1738,11 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is ImmunizationEvaluation -> ImmunizationEvaluationElements
     is ImmunizationRecommendation -> ImmunizationRecommendationElements
     is ImplementationGuide -> ImplementationGuideElements
+    else -> null
+  }
+
+private fun typeElementsOf5(`value`: Any): TypeElements? =
+  when (value) {
     is Ingredient -> IngredientElements
     is InsurancePlan -> InsurancePlanElements
     is InventoryItem -> InventoryItemElements
@@ -1833,3 +1854,15 @@ public fun typeElementsOf(`value`: Any): TypeElements? =
     is Base -> BaseElements
     else -> null
   }
+
+/**
+ * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
+ * type in `dev.ohs.fhir.model.r5`.
+ */
+public fun typeElementsOf(`value`: Any): TypeElements? =
+  typeElementsOf0(value)
+    ?: typeElementsOf1(value)
+    ?: typeElementsOf2(value)
+    ?: typeElementsOf3(value)
+    ?: typeElementsOf4(value)
+    ?: typeElementsOf5(value)
