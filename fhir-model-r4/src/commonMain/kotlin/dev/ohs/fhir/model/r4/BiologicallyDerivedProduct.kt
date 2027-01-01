@@ -29,11 +29,47 @@ import dev.ohs.fhir.model.r4.serializers.BiologicallyDerivedProductStorageSerial
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductCategory
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductStatus
 import dev.ohs.fhir.model.r4.terminologies.BiologicallyDerivedProductStorageScale
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val biologicallyDerivedProductElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "productCategory",
+    "productCode",
+    "status",
+    "request",
+    "quantity",
+    "parent",
+    "collection",
+    "processing",
+    "manipulation",
+    "storage",
+  )
+
+private val biologicallyDerivedProductCollectionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "collector", "source", "collected")
+
+private val biologicallyDerivedProductProcessingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "procedure", "additive", "time")
+
+private val biologicallyDerivedProductManipulationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "time")
+
+private val biologicallyDerivedProductStorageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "temperature", "scale", "duration")
 
 /**
  * A material substance originating from a biological entity intended to be transplanted or infused
@@ -180,6 +216,34 @@ public data class BiologicallyDerivedProduct(
   /** Product storage. */
   public val storage: List<Storage> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct"
+
+  override fun elementNames(): List<kotlin.String> = biologicallyDerivedProductElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "productCategory" -> this.productCategory
+      "productCode" -> this.productCode
+      "status" -> this.status
+      "request" -> this.request
+      "quantity" -> this.quantity
+      "parent" -> this.parent
+      "collection" -> this.collection
+      "processing" -> this.processing
+      "manipulation" -> this.manipulation
+      "storage" -> this.storage
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -254,6 +318,22 @@ public data class BiologicallyDerivedProduct(
     /** Time of product collection. */
     public val collected: Collected? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.collection"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductCollectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "collector" -> this.collector
+        "source" -> this.source
+        "collected" -> this.collected
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -404,6 +484,23 @@ public data class BiologicallyDerivedProduct(
     /** Time of processing. */
     public val time: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.processing"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductProcessingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "procedure" -> this.procedure
+        "additive" -> this.additive
+        "time" -> this.time
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -552,6 +649,21 @@ public data class BiologicallyDerivedProduct(
     /** Time of manipulation. */
     public val time: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.manipulation"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductManipulationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "time" -> this.time
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -690,6 +802,22 @@ public data class BiologicallyDerivedProduct(
     /** Storage timeperiod. */
     public val duration: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.storage"
+
+    override fun elementNames(): List<kotlin.String> = biologicallyDerivedProductStorageElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "temperature" -> this.temperature
+        "scale" -> this.scale
+        "duration" -> this.duration
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

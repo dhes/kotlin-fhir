@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.ContributorSerializer
 import dev.ohs.fhir.model.r4.terminologies.ContributorType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val contributorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "type", "name", "contact")
 
 /**
  * Base StructureDefinition for Contributor Type: A contributor to the content of a knowledge asset,
@@ -59,6 +63,20 @@ public data class Contributor(
   /** Contact details to assist a user in finding and communicating with the contributor. */
   public val contact: List<ContactDetail> = listOf(),
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Contributor"
+
+  override fun elementNames(): List<kotlin.String> = contributorElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "name" -> this.name
+      "contact" -> this.contact
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

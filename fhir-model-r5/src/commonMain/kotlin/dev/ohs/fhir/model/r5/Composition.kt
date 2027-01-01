@@ -26,11 +26,65 @@ import dev.ohs.fhir.model.r5.serializers.CompositionEventSerializer
 import dev.ohs.fhir.model.r5.serializers.CompositionSectionSerializer
 import dev.ohs.fhir.model.r5.serializers.CompositionSerializer
 import dev.ohs.fhir.model.r5.terminologies.CompositionStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val compositionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "status",
+    "type",
+    "category",
+    "subject",
+    "encounter",
+    "date",
+    "useContext",
+    "author",
+    "name",
+    "title",
+    "note",
+    "attester",
+    "custodian",
+    "relatesTo",
+    "event",
+    "section",
+  )
+
+private val compositionAttesterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "mode", "time", "party")
+
+private val compositionEventElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "period", "detail")
+
+private val compositionSectionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "title",
+    "code",
+    "author",
+    "focus",
+    "text",
+    "orderedBy",
+    "entry",
+    "emptyReason",
+    "section",
+  )
 
 /**
  * A set of healthcare-related information that is assembled together into a single logical package
@@ -303,6 +357,42 @@ public data class Composition(
   /** The root of the sections that make up the composition. */
   public val section: List<Section> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Composition"
+
+  override fun elementNames(): List<kotlin.String> = compositionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "status" -> this.status
+      "type" -> this.type
+      "category" -> this.category
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "date" -> this.date
+      "useContext" -> this.useContext
+      "author" -> this.author
+      "name" -> this.name
+      "title" -> this.title
+      "note" -> this.note
+      "attester" -> this.attester
+      "custodian" -> this.custodian
+      "relatesTo" -> this.relatesTo
+      "event" -> this.event
+      "section" -> this.section
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -384,6 +474,21 @@ public data class Composition(
     /** Who attested the composition in the specified way. */
     public val party: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.attester"
+
+    override fun elementNames(): List<kotlin.String> = compositionAttesterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "mode" -> this.mode
+        "time" -> this.time
+        "party" -> this.party
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(mode.toBuilder())
       builder.id = id
@@ -515,6 +620,20 @@ public data class Composition(
      */
     public val detail: List<CodeableReference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.event"
+
+    override fun elementNames(): List<kotlin.String> = compositionEventElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "period" -> this.period
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -725,6 +844,27 @@ public data class Composition(
      */
     public val section: List<Section> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.section"
+
+    override fun elementNames(): List<kotlin.String> = compositionSectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "title" -> this.title
+        "code" -> this.code
+        "author" -> this.author
+        "focus" -> this.focus
+        "text" -> this.text
+        "orderedBy" -> this.orderedBy
+        "entry" -> this.entry
+        "emptyReason" -> this.emptyReason
+        "section" -> this.section
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

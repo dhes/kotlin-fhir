@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.ExpressionSerializer
 import dev.ohs.fhir.model.r5.terminologies.ExpressionLanguage
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val expressionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "description", "name", "language", "expression", "reference")
 
 /**
  * Expression Type: A expression that is evaluated in a specified context and returns a value. The
@@ -80,6 +84,22 @@ public data class Expression(
    */
   public val reference: Uri? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Expression"
+
+  override fun elementNames(): List<kotlin.String> = expressionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "description" -> this.description
+      "name" -> this.name
+      "language" -> this.language
+      "expression" -> this.expression
+      "reference" -> this.reference
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

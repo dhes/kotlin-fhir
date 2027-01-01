@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.AgeSerializer
 import dev.ohs.fhir.model.r5.terminologies.QuantityComparator
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val ageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "value", "comparator", "unit", "system", "code")
 
 /** Age Type: A duration of time during which an organism (or a process) has existed. */
 @Serializable(with = AgeSerializer::class)
@@ -75,6 +79,22 @@ public data class Age(
    */
   override val code: Code? = null,
 ) : Quantity() {
+  override fun fhirType(): kotlin.String = "Age"
+
+  override fun elementNames(): List<kotlin.String> = ageElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "comparator" -> this.comparator
+      "unit" -> this.unit
+      "system" -> this.system
+      "code" -> this.code
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

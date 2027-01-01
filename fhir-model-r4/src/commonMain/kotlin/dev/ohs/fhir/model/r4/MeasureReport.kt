@@ -30,12 +30,54 @@ import dev.ohs.fhir.model.r4.serializers.MeasureReportGroupStratifierStratumSeri
 import dev.ohs.fhir.model.r4.serializers.MeasureReportSerializer
 import dev.ohs.fhir.model.r4.terminologies.MeasureReportStatus
 import dev.ohs.fhir.model.r4.terminologies.MeasureReportType
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val measureReportElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "measure",
+    "subject",
+    "date",
+    "reporter",
+    "period",
+    "improvementNotation",
+    "group",
+    "evaluatedResource",
+  )
+
+private val measureReportGroupElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "population", "measureScore", "stratifier")
+
+private val measureReportGroupPopulationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "count", "subjectResults")
+
+private val measureReportGroupStratifierElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "stratum")
+
+private val measureReportGroupStratifierStratumElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "value", "component", "population", "measureScore")
+
+private val measureReportGroupStratifierStratumComponentElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
+
+private val measureReportGroupStratifierStratumPopulationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "count", "subjectResults")
 
 /**
  * The MeasureReport resource contains the results of the calculation of a measure; and optionally a
@@ -192,6 +234,34 @@ public data class MeasureReport(
    */
   public val evaluatedResource: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MeasureReport"
+
+  override fun elementNames(): List<String> = measureReportElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "measure" -> this.measure
+      "subject" -> this.subject
+      "date" -> this.date
+      "reporter" -> this.reporter
+      "period" -> this.period
+      "improvementNotation" -> this.improvementNotation
+      "group" -> this.group
+      "evaluatedResource" -> this.evaluatedResource
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -276,6 +346,22 @@ public data class MeasureReport(
      */
     public val stratifier: List<Stratifier> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MeasureReport.group"
+
+    override fun elementNames(): List<String> = measureReportGroupElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "population" -> this.population
+        "measureScore" -> this.measureScore
+        "stratifier" -> this.stratifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -341,6 +427,21 @@ public data class MeasureReport(
        */
       public val subjectResults: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "MeasureReport.group.population"
+
+      override fun elementNames(): List<String> = measureReportGroupPopulationElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "count" -> this.count
+          "subjectResults" -> this.subjectResults
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -469,6 +570,20 @@ public data class MeasureReport(
        */
       public val stratum: List<Stratum> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "MeasureReport.group.stratifier"
+
+      override fun elementNames(): List<String> = measureReportGroupStratifierElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "stratum" -> this.stratum
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -542,6 +657,22 @@ public data class MeasureReport(
          */
         public val measureScore: Quantity? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): String = "MeasureReport.group.stratifier.stratum"
+
+        override fun elementNames(): List<String> = measureReportGroupStratifierStratumElementNames
+
+        override fun getElement(name: String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "value" -> this.`value`
+            "component" -> this.component
+            "population" -> this.population
+            "measureScore" -> this.measureScore
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -599,6 +730,21 @@ public data class MeasureReport(
           /** The stratum component value. */
           public val `value`: CodeableConcept,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): String = "MeasureReport.group.stratifier.stratum.component"
+
+          override fun elementNames(): List<String> =
+            measureReportGroupStratifierStratumComponentElementNames
+
+          override fun getElement(name: String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "code" -> this.code
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(code.toBuilder(), `value`.toBuilder())
             builder.id = id
@@ -718,6 +864,22 @@ public data class MeasureReport(
            */
           public val subjectResults: Reference? = null,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): String = "MeasureReport.group.stratifier.stratum.population"
+
+          override fun elementNames(): List<String> =
+            measureReportGroupStratifierStratumPopulationElementNames
+
+          override fun getElement(name: String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "code" -> this.code
+              "count" -> this.count
+              "subjectResults" -> this.subjectResults
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder()
             builder.id = id

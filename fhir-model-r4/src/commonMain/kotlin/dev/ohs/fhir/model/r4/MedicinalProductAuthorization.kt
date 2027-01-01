@@ -24,12 +24,56 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductAuthorizationJurisdictionalAuthorizationSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductAuthorizationProcedureSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductAuthorizationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductAuthorizationElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "subject",
+    "country",
+    "jurisdiction",
+    "status",
+    "statusDate",
+    "restoreDate",
+    "validityPeriod",
+    "dataExclusivityPeriod",
+    "dateOfFirstAuthorization",
+    "internationalBirthDate",
+    "legalBasis",
+    "jurisdictionalAuthorization",
+    "holder",
+    "regulator",
+    "procedure",
+  )
+
+private val medicinalProductAuthorizationJurisdictionalAuthorizationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "country",
+    "jurisdiction",
+    "legalStatusOfSupply",
+    "validityPeriod",
+  )
+
+private val medicinalProductAuthorizationProcedureElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "type", "date", "application")
 
 /** The regulatory authorization of a medicinal product. */
 @Serializable(with = MedicinalProductAuthorizationSerializer::class)
@@ -174,6 +218,39 @@ public data class MedicinalProductAuthorization(
   /** The regulatory procedure for granting or amending a marketing authorization. */
   public val procedure: Procedure? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicinalProductAuthorization"
+
+  override fun elementNames(): List<String> = medicinalProductAuthorizationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "subject" -> this.subject
+      "country" -> this.country
+      "jurisdiction" -> this.jurisdiction
+      "status" -> this.status
+      "statusDate" -> this.statusDate
+      "restoreDate" -> this.restoreDate
+      "validityPeriod" -> this.validityPeriod
+      "dataExclusivityPeriod" -> this.dataExclusivityPeriod
+      "dateOfFirstAuthorization" -> this.dateOfFirstAuthorization
+      "internationalBirthDate" -> this.internationalBirthDate
+      "legalBasis" -> this.legalBasis
+      "jurisdictionalAuthorization" -> this.jurisdictionalAuthorization
+      "holder" -> this.holder
+      "regulator" -> this.regulator
+      "procedure" -> this.procedure
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -254,6 +331,24 @@ public data class MedicinalProductAuthorization(
     /** The start and expected end date of the authorization. */
     public val validityPeriod: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicinalProductAuthorization.jurisdictionalAuthorization"
+
+    override fun elementNames(): List<String> =
+      medicinalProductAuthorizationJurisdictionalAuthorizationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "country" -> this.country
+        "jurisdiction" -> this.jurisdiction
+        "legalStatusOfSupply" -> this.legalStatusOfSupply
+        "validityPeriod" -> this.validityPeriod
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -386,6 +481,22 @@ public data class MedicinalProductAuthorization(
     /** Applcations submitted to obtain a marketing authorization. */
     public val application: List<Procedure> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicinalProductAuthorization.procedure"
+
+    override fun elementNames(): List<String> = medicinalProductAuthorizationProcedureElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "date" -> this.date
+        "application" -> this.application
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id

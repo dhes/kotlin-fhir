@@ -28,11 +28,56 @@ import dev.ohs.fhir.model.r5.terminologies.SearchComparator
 import dev.ohs.fhir.model.r5.terminologies.SearchModifierCode
 import dev.ohs.fhir.model.r5.terminologies.SubscriptionPayloadContent
 import dev.ohs.fhir.model.r5.terminologies.SubscriptionStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val subscriptionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "name",
+    "status",
+    "topic",
+    "contact",
+    "end",
+    "managingEntity",
+    "reason",
+    "filterBy",
+    "channelType",
+    "endpoint",
+    "parameter",
+    "heartbeatPeriod",
+    "timeout",
+    "contentType",
+    "content",
+    "maxCount",
+  )
+
+private val subscriptionFilterByElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "resourceType",
+    "filterParameter",
+    "comparator",
+    "modifier",
+    "value",
+  )
+
+private val subscriptionParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "value")
 
 /**
  * The subscription resource describes a particular client's request to be notified about a
@@ -241,6 +286,40 @@ public data class Subscription(
    */
   public val maxCount: PositiveInt? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Subscription"
+
+  override fun elementNames(): List<kotlin.String> = subscriptionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "name" -> this.name
+      "status" -> this.status
+      "topic" -> this.topic
+      "contact" -> this.contact
+      "end" -> this.end
+      "managingEntity" -> this.managingEntity
+      "reason" -> this.reason
+      "filterBy" -> this.filterBy
+      "channelType" -> this.channelType
+      "endpoint" -> this.endpoint
+      "parameter" -> this.parameter
+      "heartbeatPeriod" -> this.heartbeatPeriod
+      "timeout" -> this.timeout
+      "contentType" -> this.contentType
+      "content" -> this.content
+      "maxCount" -> this.maxCount
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -343,6 +422,23 @@ public data class Subscription(
      */
     public val `value`: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Subscription.filterBy"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionFilterByElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "resourceType" -> this.resourceType
+        "filterParameter" -> this.filterParameter
+        "comparator" -> this.comparator
+        "modifier" -> this.modifier
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(filterParameter.toBuilder(), `value`.toBuilder())
       builder.id = id
@@ -491,6 +587,20 @@ public data class Subscription(
      */
     public val `value`: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Subscription.parameter"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionParameterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder(), `value`.toBuilder())
       builder.id = id

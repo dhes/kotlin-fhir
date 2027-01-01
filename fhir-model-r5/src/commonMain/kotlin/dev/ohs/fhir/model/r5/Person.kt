@@ -26,12 +26,44 @@ import dev.ohs.fhir.model.r5.serializers.PersonLinkSerializer
 import dev.ohs.fhir.model.r5.serializers.PersonSerializer
 import dev.ohs.fhir.model.r5.terminologies.AdministrativeGender
 import dev.ohs.fhir.model.r5.terminologies.IdentityAssuranceLevel
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val personElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "name",
+    "telecom",
+    "gender",
+    "birthDate",
+    "deceased",
+    "address",
+    "maritalStatus",
+    "photo",
+    "communication",
+    "managingOrganization",
+    "link",
+  )
+
+private val personCommunicationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "language", "preferred")
+
+private val personLinkElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "target", "assurance")
 
 /**
  * Demographics and administrative information about a person independent of a specific
@@ -216,6 +248,36 @@ public data class Person(
   /** Link to a resource that concerns the same actual person. */
   public val link: List<Link> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Person"
+
+  override fun elementNames(): List<String> = personElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "name" -> this.name
+      "telecom" -> this.telecom
+      "gender" -> this.gender
+      "birthDate" -> this.birthDate
+      "deceased" -> this.deceased
+      "address" -> this.address
+      "maritalStatus" -> this.maritalStatus
+      "photo" -> this.photo
+      "communication" -> this.communication
+      "managingOrganization" -> this.managingOrganization
+      "link" -> this.link
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -300,6 +362,20 @@ public data class Person(
      */
     public val preferred: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Person.communication"
+
+    override fun elementNames(): List<String> = personCommunicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "language" -> this.language
+        "preferred" -> this.preferred
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(language.toBuilder())
       builder.id = id
@@ -425,6 +501,20 @@ public data class Person(
     /** Level of assurance that this link is associated with the target resource. */
     public val assurance: Enumeration<IdentityAssuranceLevel>? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Person.link"
+
+    override fun elementNames(): List<String> = personLinkElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "target" -> this.target
+        "assurance" -> this.assurance
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(target.toBuilder())
       builder.id = id

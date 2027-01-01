@@ -26,11 +26,52 @@ import dev.ohs.fhir.model.r5.serializers.MessageHeaderResponseSerializer
 import dev.ohs.fhir.model.r5.serializers.MessageHeaderSerializer
 import dev.ohs.fhir.model.r5.serializers.MessageHeaderSourceSerializer
 import dev.ohs.fhir.model.r5.terminologies.ResponseType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val messageHeaderElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "event",
+    "destination",
+    "sender",
+    "author",
+    "source",
+    "responsible",
+    "reason",
+    "response",
+    "focus",
+    "definition",
+  )
+
+private val messageHeaderDestinationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "endpoint", "name", "target", "receiver")
+
+private val messageHeaderSourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "endpoint",
+    "name",
+    "software",
+    "version",
+    "contact",
+  )
+
+private val messageHeaderResponseElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "code", "details")
 
 /**
  * The header for a message exchange that is either requesting or responding to an action. The
@@ -206,6 +247,33 @@ public data class MessageHeader(
   /** Permanent link to the MessageDefinition for this message. */
   public val definition: Canonical? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MessageHeader"
+
+  override fun elementNames(): List<kotlin.String> = messageHeaderElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "event" -> this.event
+      "destination" -> this.destination
+      "sender" -> this.sender
+      "author" -> this.author
+      "source" -> this.source
+      "responsible" -> this.responsible
+      "reason" -> this.reason
+      "response" -> this.response
+      "focus" -> this.focus
+      "definition" -> this.definition
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -291,6 +359,22 @@ public data class MessageHeader(
      */
     public val `receiver`: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MessageHeader.destination"
+
+    override fun elementNames(): List<kotlin.String> = messageHeaderDestinationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "endpoint" -> this.endpoint
+        "name" -> this.name
+        "target" -> this.target
+        "receiver" -> this.`receiver`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -463,6 +547,23 @@ public data class MessageHeader(
      */
     public val contact: ContactPoint? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MessageHeader.source"
+
+    override fun elementNames(): List<kotlin.String> = messageHeaderSourceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "endpoint" -> this.endpoint
+        "name" -> this.name
+        "software" -> this.software
+        "version" -> this.version
+        "contact" -> this.contact
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -639,6 +740,21 @@ public data class MessageHeader(
      */
     public val details: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MessageHeader.response"
+
+    override fun elementNames(): List<kotlin.String> = messageHeaderResponseElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "code" -> this.code
+        "details" -> this.details
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

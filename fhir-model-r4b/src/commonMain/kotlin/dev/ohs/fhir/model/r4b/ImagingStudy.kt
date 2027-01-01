@@ -26,11 +26,69 @@ import dev.ohs.fhir.model.r4b.serializers.ImagingStudySeriesInstanceSerializer
 import dev.ohs.fhir.model.r4b.serializers.ImagingStudySeriesPerformerSerializer
 import dev.ohs.fhir.model.r4b.serializers.ImagingStudySeriesSerializer
 import dev.ohs.fhir.model.r4b.terminologies.ImagingStudyStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val imagingStudyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "modality",
+    "subject",
+    "encounter",
+    "started",
+    "basedOn",
+    "referrer",
+    "interpreter",
+    "endpoint",
+    "numberOfSeries",
+    "numberOfInstances",
+    "procedureReference",
+    "procedureCode",
+    "location",
+    "reasonCode",
+    "reasonReference",
+    "note",
+    "description",
+    "series",
+  )
+
+private val imagingStudySeriesElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "uid",
+    "number",
+    "modality",
+    "description",
+    "numberOfInstances",
+    "endpoint",
+    "bodySite",
+    "laterality",
+    "specimen",
+    "started",
+    "performer",
+    "instance",
+  )
+
+private val imagingStudySeriesPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val imagingStudySeriesInstanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "uid", "sopClass", "number", "title")
 
 /**
  * Representation of the content produced in a DICOM imaging study. A study comprises a set of
@@ -230,6 +288,43 @@ public data class ImagingStudy(
   /** Each study has one or more series of images or other content. */
   public val series: List<Series> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ImagingStudy"
+
+  override fun elementNames(): List<kotlin.String> = imagingStudyElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "modality" -> this.modality
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "started" -> this.started
+      "basedOn" -> this.basedOn
+      "referrer" -> this.referrer
+      "interpreter" -> this.interpreter
+      "endpoint" -> this.endpoint
+      "numberOfSeries" -> this.numberOfSeries
+      "numberOfInstances" -> this.numberOfInstances
+      "procedureReference" -> this.procedureReference
+      "procedureCode" -> this.procedureCode
+      "location" -> this.location
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "note" -> this.note
+      "description" -> this.description
+      "series" -> this.series
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -363,6 +458,30 @@ public data class ImagingStudy(
     /** A single SOP instance within the series, e.g. an image, or presentation state. */
     public val instance: List<Instance> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImagingStudy.series"
+
+    override fun elementNames(): List<kotlin.String> = imagingStudySeriesElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "uid" -> this.uid
+        "number" -> this.number
+        "modality" -> this.modality
+        "description" -> this.description
+        "numberOfInstances" -> this.numberOfInstances
+        "endpoint" -> this.endpoint
+        "bodySite" -> this.bodySite
+        "laterality" -> this.laterality
+        "specimen" -> this.specimen
+        "started" -> this.started
+        "performer" -> this.performer
+        "instance" -> this.instance
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(uid.toBuilder(), modality.toBuilder())
       builder.id = id
@@ -426,6 +545,20 @@ public data class ImagingStudy(
       /** Indicates who or what performed the series. */
       public val actor: Reference,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImagingStudy.series.performer"
+
+      override fun elementNames(): List<kotlin.String> = imagingStudySeriesPerformerElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "function" -> this.function
+          "actor" -> this.actor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(actor.toBuilder())
         builder.id = id
@@ -552,6 +685,22 @@ public data class ImagingStudy(
        */
       public val title: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImagingStudy.series.instance"
+
+      override fun elementNames(): List<kotlin.String> = imagingStudySeriesInstanceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "uid" -> this.uid
+          "sopClass" -> this.sopClass
+          "number" -> this.number
+          "title" -> this.title
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(uid.toBuilder(), sopClass.toBuilder())
         builder.id = id

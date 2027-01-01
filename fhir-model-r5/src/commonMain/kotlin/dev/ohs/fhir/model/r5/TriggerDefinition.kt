@@ -23,10 +23,24 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.TriggerDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.TriggerType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val triggerDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "type",
+    "name",
+    "code",
+    "subscriptionTopic",
+    "timing",
+    "data",
+    "condition",
+  )
 
 /**
  * TriggerDefinition Type: A description of a triggering event. Triggering events can be named
@@ -97,6 +111,24 @@ public data class TriggerDefinition(
    */
   public val condition: Expression? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "TriggerDefinition"
+
+  override fun elementNames(): List<kotlin.String> = triggerDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "name" -> this.name
+      "code" -> this.code
+      "subscriptionTopic" -> this.subscriptionTopic
+      "timing" -> this.timing
+      "data" -> this.`data`
+      "condition" -> this.condition
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id

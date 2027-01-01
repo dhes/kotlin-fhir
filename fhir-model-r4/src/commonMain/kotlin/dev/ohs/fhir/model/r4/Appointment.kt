@@ -26,11 +26,49 @@ import dev.ohs.fhir.model.r4.serializers.AppointmentSerializer
 import dev.ohs.fhir.model.r4.terminologies.AppointmentStatus
 import dev.ohs.fhir.model.r4.terminologies.ParticipantRequired
 import dev.ohs.fhir.model.r4.terminologies.ParticipationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val appointmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "cancelationReason",
+    "serviceCategory",
+    "serviceType",
+    "specialty",
+    "appointmentType",
+    "reasonCode",
+    "reasonReference",
+    "priority",
+    "description",
+    "supportingInformation",
+    "start",
+    "end",
+    "minutesDuration",
+    "slot",
+    "created",
+    "comment",
+    "patientInstruction",
+    "basedOn",
+    "participant",
+    "requestedPeriod",
+  )
+
+private val appointmentParticipantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "actor", "required", "status", "period")
 
 /**
  * A booking of a healthcare event among patient(s), practitioner(s), related person(s) and/or
@@ -266,6 +304,45 @@ public data class Appointment(
    */
   public val requestedPeriod: List<Period> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Appointment"
+
+  override fun elementNames(): List<kotlin.String> = appointmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "cancelationReason" -> this.cancelationReason
+      "serviceCategory" -> this.serviceCategory
+      "serviceType" -> this.serviceType
+      "specialty" -> this.specialty
+      "appointmentType" -> this.appointmentType
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "priority" -> this.priority
+      "description" -> this.description
+      "supportingInformation" -> this.supportingInformation
+      "start" -> this.start
+      "end" -> this.end
+      "minutesDuration" -> this.minutesDuration
+      "slot" -> this.slot
+      "created" -> this.created
+      "comment" -> this.comment
+      "patientInstruction" -> this.patientInstruction
+      "basedOn" -> this.basedOn
+      "participant" -> this.participant
+      "requestedPeriod" -> this.requestedPeriod
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -369,6 +446,23 @@ public data class Appointment(
     /** Participation period of the actor. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Appointment.participant"
+
+    override fun elementNames(): List<kotlin.String> = appointmentParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "actor" -> this.actor
+        "required" -> this.required
+        "status" -> this.status
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(status)
       builder.id = id

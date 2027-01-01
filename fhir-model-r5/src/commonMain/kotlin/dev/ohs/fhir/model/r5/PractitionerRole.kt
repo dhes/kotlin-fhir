@@ -22,12 +22,39 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.PractitionerRoleSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val practitionerRoleElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "period",
+    "practitioner",
+    "organization",
+    "code",
+    "specialty",
+    "location",
+    "healthcareService",
+    "contact",
+    "characteristic",
+    "communication",
+    "availability",
+    "endpoint",
+  )
 
 /**
  * A specific set of Roles/Locations/specialties/services that a practitioner may perform, or has
@@ -239,6 +266,37 @@ public data class PractitionerRole(
    */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "PractitionerRole"
+
+  override fun elementNames(): List<String> = practitionerRoleElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "period" -> this.period
+      "practitioner" -> this.practitioner
+      "organization" -> this.organization
+      "code" -> this.code
+      "specialty" -> this.specialty
+      "location" -> this.location
+      "healthcareService" -> this.healthcareService
+      "contact" -> this.contact
+      "characteristic" -> this.characteristic
+      "communication" -> this.communication
+      "availability" -> this.availability
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

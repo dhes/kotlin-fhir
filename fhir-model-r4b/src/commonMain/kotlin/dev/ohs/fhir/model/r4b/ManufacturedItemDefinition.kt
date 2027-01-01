@@ -24,12 +24,35 @@ package dev.ohs.fhir.model.r4b
 import dev.ohs.fhir.model.r4b.serializers.ManufacturedItemDefinitionPropertySerializer
 import dev.ohs.fhir.model.r4b.serializers.ManufacturedItemDefinitionSerializer
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val manufacturedItemDefinitionElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "manufacturedDoseForm",
+    "unitOfPresentation",
+    "manufacturer",
+    "ingredient",
+    "property",
+  )
+
+private val manufacturedItemDefinitionPropertyElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /**
  * The definition and characteristics of a medicinal manufactured item, such as a tablet or capsule,
@@ -159,6 +182,30 @@ public data class ManufacturedItemDefinition(
   /** General characteristics of this item. */
   public val `property`: List<Property> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "ManufacturedItemDefinition"
+
+  override fun elementNames(): List<String> = manufacturedItemDefinitionElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "manufacturedDoseForm" -> this.manufacturedDoseForm
+      "unitOfPresentation" -> this.unitOfPresentation
+      "manufacturer" -> this.manufacturer
+      "ingredient" -> this.ingredient
+      "property" -> this.`property`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -226,6 +273,20 @@ public data class ManufacturedItemDefinition(
     /** A value for the characteristic. */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ManufacturedItemDefinition.property"
+
+    override fun elementNames(): List<String> = manufacturedItemDefinitionPropertyElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id

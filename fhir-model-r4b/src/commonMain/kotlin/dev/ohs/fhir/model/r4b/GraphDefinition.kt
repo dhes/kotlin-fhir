@@ -30,11 +30,58 @@ import dev.ohs.fhir.model.r4b.terminologies.GraphCompartmentRule
 import dev.ohs.fhir.model.r4b.terminologies.GraphCompartmentUse
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ResourceType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val graphDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "version",
+    "name",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "start",
+    "profile",
+    "link",
+  )
+
+private val graphDefinitionLinkElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "path",
+    "sliceName",
+    "min",
+    "max",
+    "description",
+    "target",
+  )
+
+private val graphDefinitionLinkTargetElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "params", "profile", "compartment", "link")
+
+private val graphDefinitionLinkTargetCompartmentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "use", "code", "rule", "expression", "description")
 
 /**
  * A formal computable definition of a graph of resources - that is, a coherent set of resources
@@ -268,6 +315,38 @@ public data class GraphDefinition(
   /** Links this graph makes rules about. */
   public val link: List<Link> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "GraphDefinition"
+
+  override fun elementNames(): List<kotlin.String> = graphDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "version" -> this.version
+      "name" -> this.name
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "start" -> this.start
+      "profile" -> this.profile
+      "link" -> this.link
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -357,6 +436,24 @@ public data class GraphDefinition(
     /** Potential target for the link. */
     public val target: List<Target> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "GraphDefinition.link"
+
+    override fun elementNames(): List<kotlin.String> = graphDefinitionLinkElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "path" -> this.path
+        "sliceName" -> this.sliceName
+        "min" -> this.min
+        "max" -> this.max
+        "description" -> this.description
+        "target" -> this.target
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -427,6 +524,23 @@ public data class GraphDefinition(
       /** Additional links from target resource. */
       public val link: List<Link> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GraphDefinition.link.target"
+
+      override fun elementNames(): List<kotlin.String> = graphDefinitionLinkTargetElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "params" -> this.params
+          "profile" -> this.profile
+          "compartment" -> this.compartment
+          "link" -> this.link
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type)
         builder.id = id
@@ -495,6 +609,24 @@ public data class GraphDefinition(
         /** Documentation for FHIRPath expression. */
         public val description: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "GraphDefinition.link.target.compartment"
+
+        override fun elementNames(): List<kotlin.String> =
+          graphDefinitionLinkTargetCompartmentElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "use" -> this.use
+            "code" -> this.code
+            "rule" -> this.rule
+            "expression" -> this.expression
+            "description" -> this.description
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(

@@ -25,11 +25,63 @@ import dev.ohs.fhir.model.r4b.serializers.ObservationComponentSerializer
 import dev.ohs.fhir.model.r4b.serializers.ObservationReferenceRangeSerializer
 import dev.ohs.fhir.model.r4b.serializers.ObservationSerializer
 import dev.ohs.fhir.model.r4b.terminologies.ObservationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val observationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "category",
+    "code",
+    "subject",
+    "focus",
+    "encounter",
+    "effective",
+    "issued",
+    "performer",
+    "value",
+    "dataAbsentReason",
+    "interpretation",
+    "note",
+    "bodySite",
+    "method",
+    "specimen",
+    "device",
+    "referenceRange",
+    "hasMember",
+    "derivedFrom",
+    "component",
+  )
+
+private val observationReferenceRangeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "low", "high", "type", "appliesTo", "age", "text")
+
+private val observationComponentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "value",
+    "dataAbsentReason",
+    "interpretation",
+    "referenceRange",
+  )
 
 /** Measurements and simple assertions made about a patient, device or other subject. */
 @Serializable(with = ObservationSerializer::class)
@@ -355,6 +407,47 @@ public data class Observation(
    */
   public val component: List<Component> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Observation"
+
+  override fun elementNames(): List<kotlin.String> = observationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "subject" -> this.subject
+      "focus" -> this.focus
+      "encounter" -> this.encounter
+      "effective" -> this.effective
+      "issued" -> this.issued
+      "performer" -> this.performer
+      "value" -> this.`value`
+      "dataAbsentReason" -> this.dataAbsentReason
+      "interpretation" -> this.interpretation
+      "note" -> this.note
+      "bodySite" -> this.bodySite
+      "method" -> this.method
+      "specimen" -> this.specimen
+      "device" -> this.device
+      "referenceRange" -> this.referenceRange
+      "hasMember" -> this.hasMember
+      "derivedFrom" -> this.derivedFrom
+      "component" -> this.component
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -481,6 +574,24 @@ public data class Observation(
      */
     public val text: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Observation.referenceRange"
+
+    override fun elementNames(): List<kotlin.String> = observationReferenceRangeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "low" -> this.low
+        "high" -> this.high
+        "type" -> this.type
+        "appliesTo" -> this.appliesTo
+        "age" -> this.age
+        "text" -> this.text
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -698,6 +809,23 @@ public data class Observation(
      */
     public val referenceRange: List<ReferenceRange> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Observation.component"
+
+    override fun elementNames(): List<kotlin.String> = observationComponentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "value" -> this.`value`
+        "dataAbsentReason" -> this.dataAbsentReason
+        "interpretation" -> this.interpretation
+        "referenceRange" -> this.referenceRange
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

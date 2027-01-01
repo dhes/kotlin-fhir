@@ -25,12 +25,44 @@ import dev.ohs.fhir.model.r5.serializers.ProvenanceAgentSerializer
 import dev.ohs.fhir.model.r5.serializers.ProvenanceEntitySerializer
 import dev.ohs.fhir.model.r5.serializers.ProvenanceSerializer
 import dev.ohs.fhir.model.r5.terminologies.ProvenanceEntityRole
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val provenanceElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "target",
+    "occurred",
+    "recorded",
+    "policy",
+    "location",
+    "authorization",
+    "activity",
+    "basedOn",
+    "patient",
+    "encounter",
+    "agent",
+    "entity",
+    "signature",
+  )
+
+private val provenanceAgentElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "role", "who", "onBehalfOf")
+
+private val provenanceEntityElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "role", "what", "agent")
 
 /**
  * Provenance of a resource is a record that describes entities and processes involved in producing
@@ -221,6 +253,36 @@ public data class Provenance(
    */
   public val signature: List<Signature> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Provenance"
+
+  override fun elementNames(): List<String> = provenanceElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "target" -> this.target
+      "occurred" -> this.occurred
+      "recorded" -> this.recorded
+      "policy" -> this.policy
+      "location" -> this.location
+      "authorization" -> this.authorization
+      "activity" -> this.activity
+      "basedOn" -> this.basedOn
+      "patient" -> this.patient
+      "encounter" -> this.encounter
+      "agent" -> this.agent
+      "entity" -> this.entity
+      "signature" -> this.signature
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -313,6 +375,22 @@ public data class Provenance(
      */
     public val onBehalfOf: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Provenance.agent"
+
+    override fun elementNames(): List<String> = provenanceAgentElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "role" -> this.role
+        "who" -> this.who
+        "onBehalfOf" -> this.onBehalfOf
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(who.toBuilder())
       builder.id = id
@@ -466,6 +544,21 @@ public data class Provenance(
      */
     public val agent: List<Agent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Provenance.entity"
+
+    override fun elementNames(): List<String> = provenanceEntityElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "what" -> this.what
+        "agent" -> this.agent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

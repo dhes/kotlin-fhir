@@ -22,10 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.ReferenceSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val referenceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "reference", "type", "identifier", "display")
 
 /** Base StructureDefinition for Reference Type: A reference from one resource to another. */
 @Serializable(with = ReferenceSerializer::class)
@@ -122,6 +126,21 @@ public data class Reference(
    */
   public val display: String? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Reference"
+
+  override fun elementNames(): List<kotlin.String> = referenceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "reference" -> this.reference
+      "type" -> this.type
+      "identifier" -> this.identifier
+      "display" -> this.display
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

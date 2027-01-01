@@ -23,12 +23,37 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.DeviceAssociationOperationSerializer
 import dev.ohs.fhir.model.r5.serializers.DeviceAssociationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceAssociationElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "device",
+    "category",
+    "status",
+    "statusReason",
+    "subject",
+    "bodyStructure",
+    "period",
+    "operation",
+  )
+
+private val deviceAssociationOperationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "status", "operator", "period")
 
 /** A record of association of a device. */
 @Serializable(with = DeviceAssociationSerializer::class)
@@ -151,6 +176,32 @@ public data class DeviceAssociation(
   /** The details about the device when it is in use to describe its operation. */
   public val operation: List<Operation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceAssociation"
+
+  override fun elementNames(): List<String> = deviceAssociationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "device" -> this.device
+      "category" -> this.category
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "subject" -> this.subject
+      "bodyStructure" -> this.bodyStructure
+      "period" -> this.period
+      "operation" -> this.operation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(device.toBuilder(), status.toBuilder())
     builder.id = id
@@ -218,6 +269,21 @@ public data class DeviceAssociation(
     /** Begin and end dates and times for the device's operation. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "DeviceAssociation.operation"
+
+    override fun elementNames(): List<String> = deviceAssociationOperationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "status" -> this.status
+        "operator" -> this.`operator`
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(status.toBuilder())
       builder.id = id

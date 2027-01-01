@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.UrlSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val urlElementNames: List<String> = listOf("id", "extension", "value")
 
 /** url type: A URI that is a literal reference */
 @Serializable(with = UrlSerializer::class)
@@ -49,6 +52,18 @@ public data class Url(
   /** Primitive value for url */
   override val `value`: String? = null,
 ) : Uri(id, extension, `value`) {
+  override fun fhirType(): String = "url"
+
+  override fun elementNames(): List<String> = urlElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -23,12 +23,37 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.AppointmentResponseSerializer
 import dev.ohs.fhir.model.r5.terminologies.AppointmentResponseStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val appointmentResponseElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "appointment",
+    "proposedNewTime",
+    "start",
+    "end",
+    "participantType",
+    "actor",
+    "participantStatus",
+    "comment",
+    "recurring",
+    "occurrenceDate",
+    "recurrenceId",
+  )
 
 /**
  * A reply to an appointment request for a patient and/or practitioner(s), such as a confirmation or
@@ -218,6 +243,35 @@ public data class AppointmentResponse(
    */
   public val recurrenceId: PositiveInt? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "AppointmentResponse"
+
+  override fun elementNames(): List<String> = appointmentResponseElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "appointment" -> this.appointment
+      "proposedNewTime" -> this.proposedNewTime
+      "start" -> this.start
+      "end" -> this.end
+      "participantType" -> this.participantType
+      "actor" -> this.actor
+      "participantStatus" -> this.participantStatus
+      "comment" -> this.comment
+      "recurring" -> this.recurring
+      "occurrenceDate" -> this.occurrenceDate
+      "recurrenceId" -> this.recurrenceId
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

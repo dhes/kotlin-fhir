@@ -39,11 +39,202 @@ import dev.ohs.fhir.model.r5.serializers.ContractTermSecurityLabelSerializer
 import dev.ohs.fhir.model.r5.serializers.ContractTermSerializer
 import dev.ohs.fhir.model.r5.terminologies.ContractResourcePublicationStatusCodes
 import dev.ohs.fhir.model.r5.terminologies.ContractResourceStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val contractElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "url",
+    "version",
+    "status",
+    "legalState",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "contentDerivative",
+    "issued",
+    "applies",
+    "expirationType",
+    "subject",
+    "authority",
+    "domain",
+    "site",
+    "name",
+    "title",
+    "subtitle",
+    "alias",
+    "author",
+    "scope",
+    "topic",
+    "type",
+    "subType",
+    "contentDefinition",
+    "term",
+    "supportingInfo",
+    "relevantHistory",
+    "signer",
+    "friendly",
+    "legal",
+    "rule",
+    "legallyBinding",
+  )
+
+private val contractContentDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "subType",
+    "publisher",
+    "publicationDate",
+    "publicationStatus",
+    "copyright",
+  )
+
+private val contractTermElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "issued",
+    "applies",
+    "topic",
+    "type",
+    "subType",
+    "text",
+    "securityLabel",
+    "offer",
+    "asset",
+    "action",
+    "group",
+  )
+
+private val contractTermSecurityLabelElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "number", "classification", "category", "control")
+
+private val contractTermOfferElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "party",
+    "topic",
+    "type",
+    "decision",
+    "decisionMode",
+    "answer",
+    "text",
+    "linkId",
+    "securityLabelNumber",
+  )
+
+private val contractTermOfferPartyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "reference", "role")
+
+private val contractTermOfferAnswerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value")
+
+private val contractTermAssetElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "scope",
+    "type",
+    "typeReference",
+    "subtype",
+    "relationship",
+    "context",
+    "condition",
+    "periodType",
+    "period",
+    "usePeriod",
+    "text",
+    "linkId",
+    "answer",
+    "securityLabelNumber",
+    "valuedItem",
+  )
+
+private val contractTermAssetContextElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "reference", "code", "text")
+
+private val contractTermAssetValuedItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "entity",
+    "identifier",
+    "effectiveTime",
+    "quantity",
+    "unitPrice",
+    "factor",
+    "points",
+    "net",
+    "payment",
+    "paymentDate",
+    "responsible",
+    "recipient",
+    "linkId",
+    "securityLabelNumber",
+  )
+
+private val contractTermActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "doNotPerform",
+    "type",
+    "subject",
+    "intent",
+    "linkId",
+    "status",
+    "context",
+    "contextLinkId",
+    "occurrence",
+    "requester",
+    "requesterLinkId",
+    "performerType",
+    "performerRole",
+    "performer",
+    "performerLinkId",
+    "reason",
+    "reasonLinkId",
+    "note",
+    "securityLabelNumber",
+  )
+
+private val contractTermActionSubjectElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "reference", "role")
+
+private val contractSignerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "party", "signature")
+
+private val contractFriendlyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "content")
+
+private val contractLegalElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "content")
+
+private val contractRuleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "content")
 
 /**
  * Legally enforceable, formally recorded unilateral or bilateral directive i.e., a policy or
@@ -353,6 +544,56 @@ public data class Contract(
    */
   public val legallyBinding: LegallyBinding? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Contract"
+
+  override fun elementNames(): List<kotlin.String> = contractElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "url" -> this.url
+      "version" -> this.version
+      "status" -> this.status
+      "legalState" -> this.legalState
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "contentDerivative" -> this.contentDerivative
+      "issued" -> this.issued
+      "applies" -> this.applies
+      "expirationType" -> this.expirationType
+      "subject" -> this.subject
+      "authority" -> this.authority
+      "domain" -> this.domain
+      "site" -> this.site
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "alias" -> this.alias
+      "author" -> this.author
+      "scope" -> this.scope
+      "topic" -> this.topic
+      "type" -> this.type
+      "subType" -> this.subType
+      "contentDefinition" -> this.contentDefinition
+      "term" -> this.term
+      "supportingInfo" -> this.supportingInfo
+      "relevantHistory" -> this.relevantHistory
+      "signer" -> this.signer
+      "friendly" -> this.friendly
+      "legal" -> this.legal
+      "rule" -> this.rule
+      "legallyBinding" -> this.legallyBinding
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -465,6 +706,24 @@ public data class Contract(
      */
     public val copyright: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.contentDefinition"
+
+    override fun elementNames(): List<kotlin.String> = contractContentDefinitionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "subType" -> this.subType
+        "publisher" -> this.publisher
+        "publicationDate" -> this.publicationDate
+        "publicationStatus" -> this.publicationStatus
+        "copyright" -> this.copyright
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -667,6 +926,30 @@ public data class Contract(
     /** Nested group of Contract Provisions. */
     public val group: List<Term> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.term"
+
+    override fun elementNames(): List<kotlin.String> = contractTermElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "issued" -> this.issued
+        "applies" -> this.applies
+        "topic" -> this.topic
+        "type" -> this.type
+        "subType" -> this.subType
+        "text" -> this.text
+        "securityLabel" -> this.securityLabel
+        "offer" -> this.offer
+        "asset" -> this.asset
+        "action" -> this.action
+        "group" -> this.group
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(offer.toBuilder())
       builder.id = id
@@ -747,6 +1030,22 @@ public data class Contract(
        */
       public val control: List<Coding> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Contract.term.securityLabel"
+
+      override fun elementNames(): List<kotlin.String> = contractTermSecurityLabelElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "number" -> this.number
+          "classification" -> this.classification
+          "category" -> this.category
+          "control" -> this.control
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(classification.toBuilder())
         builder.id = id
@@ -927,6 +1226,28 @@ public data class Contract(
       /** Security labels that protects the offer. */
       public val securityLabelNumber: List<UnsignedInt> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Contract.term.offer"
+
+      override fun elementNames(): List<kotlin.String> = contractTermOfferElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "identifier" -> this.identifier
+          "party" -> this.party
+          "topic" -> this.topic
+          "type" -> this.type
+          "decision" -> this.decision
+          "decisionMode" -> this.decisionMode
+          "answer" -> this.answer
+          "text" -> this.text
+          "linkId" -> this.linkId
+          "securityLabelNumber" -> this.securityLabelNumber
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -990,6 +1311,20 @@ public data class Contract(
         /** How the party participates in the offer. */
         public val role: CodeableConcept,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Contract.term.offer.party"
+
+        override fun elementNames(): List<kotlin.String> = contractTermOfferPartyElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "reference" -> this.reference
+            "role" -> this.role
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -1106,6 +1441,19 @@ public data class Contract(
          */
         public val `value`: Value,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Contract.term.offer.answer"
+
+        override fun elementNames(): List<kotlin.String> = contractTermOfferAnswerElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "value" -> this.`value`
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(`value`)
           builder.id = id
@@ -1460,6 +1808,33 @@ public data class Contract(
       /** Contract Valued Item List. */
       public val valuedItem: List<ValuedItem> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Contract.term.asset"
+
+      override fun elementNames(): List<kotlin.String> = contractTermAssetElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "scope" -> this.scope
+          "type" -> this.type
+          "typeReference" -> this.typeReference
+          "subtype" -> this.subtype
+          "relationship" -> this.relationship
+          "context" -> this.context
+          "condition" -> this.condition
+          "periodType" -> this.periodType
+          "period" -> this.period
+          "usePeriod" -> this.usePeriod
+          "text" -> this.text
+          "linkId" -> this.linkId
+          "answer" -> this.answer
+          "securityLabelNumber" -> this.securityLabelNumber
+          "valuedItem" -> this.valuedItem
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1536,6 +1911,21 @@ public data class Contract(
         /** Context description. */
         public val text: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Contract.term.asset.context"
+
+        override fun elementNames(): List<kotlin.String> = contractTermAssetContextElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "reference" -> this.reference
+            "code" -> this.code
+            "text" -> this.text
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -1703,6 +2093,32 @@ public data class Contract(
         /** A set of security labels that define which terms are controlled by this condition. */
         public val securityLabelNumber: List<UnsignedInt> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Contract.term.asset.valuedItem"
+
+        override fun elementNames(): List<kotlin.String> = contractTermAssetValuedItemElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "entity" -> this.entity
+            "identifier" -> this.identifier
+            "effectiveTime" -> this.effectiveTime
+            "quantity" -> this.quantity
+            "unitPrice" -> this.unitPrice
+            "factor" -> this.factor
+            "points" -> this.points
+            "net" -> this.net
+            "payment" -> this.payment
+            "paymentDate" -> this.paymentDate
+            "responsible" -> this.responsible
+            "recipient" -> this.recipient
+            "linkId" -> this.linkId
+            "securityLabelNumber" -> this.securityLabelNumber
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -2108,6 +2524,37 @@ public data class Contract(
       /** Security labels that protects the action. */
       public val securityLabelNumber: List<UnsignedInt> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Contract.term.action"
+
+      override fun elementNames(): List<kotlin.String> = contractTermActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "doNotPerform" -> this.doNotPerform
+          "type" -> this.type
+          "subject" -> this.subject
+          "intent" -> this.intent
+          "linkId" -> this.linkId
+          "status" -> this.status
+          "context" -> this.context
+          "contextLinkId" -> this.contextLinkId
+          "occurrence" -> this.occurrence
+          "requester" -> this.requester
+          "requesterLinkId" -> this.requesterLinkId
+          "performerType" -> this.performerType
+          "performerRole" -> this.performerRole
+          "performer" -> this.performer
+          "performerLinkId" -> this.performerLinkId
+          "reason" -> this.reason
+          "reasonLinkId" -> this.reasonLinkId
+          "note" -> this.note
+          "securityLabelNumber" -> this.securityLabelNumber
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder(), intent.toBuilder(), status.toBuilder())
         builder.id = id
@@ -2177,6 +2624,20 @@ public data class Contract(
         /** Role type of agent assigned roles in this Contract. */
         public val role: CodeableConcept? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Contract.term.action.subject"
+
+        override fun elementNames(): List<kotlin.String> = contractTermActionSubjectElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "reference" -> this.reference
+            "role" -> this.role
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(reference.toBuilderList())
           builder.id = id
@@ -2631,6 +3092,21 @@ public data class Contract(
     /** Legally binding Contract DSIG signature contents in Base64. */
     public val signature: List<Signature>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.signer"
+
+    override fun elementNames(): List<kotlin.String> = contractSignerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "party" -> this.party
+        "signature" -> this.signature
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -2756,6 +3232,19 @@ public data class Contract(
      */
     public val content: Content,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.friendly"
+
+    override fun elementNames(): List<kotlin.String> = contractFriendlyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "content" -> this.content
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(content)
       builder.id = id
@@ -2885,6 +3374,19 @@ public data class Contract(
     /** Contract legal text in human renderable form. */
     public val content: Content,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.legal"
+
+    override fun elementNames(): List<kotlin.String> = contractLegalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "content" -> this.content
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(content)
       builder.id = id
@@ -3011,6 +3513,19 @@ public data class Contract(
     /** Computable Contract conveyed using a policy rule language (e.g. XACML, DKAL, SecPal). */
     public val content: Content,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Contract.rule"
+
+    override fun elementNames(): List<kotlin.String> = contractRuleElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "content" -> this.content
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(content)
       builder.id = id

@@ -22,11 +22,25 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.SignatureSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val signatureElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "type",
+    "when",
+    "who",
+    "onBehalfOf",
+    "targetFormat",
+    "sigFormat",
+    "data",
+  )
 
 /**
  * Signature Type: A signature along with supporting context. The signature may be a digital
@@ -107,6 +121,24 @@ public data class Signature(
    */
   public val `data`: Base64Binary? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "Signature"
+
+  override fun elementNames(): List<String> = signatureElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "when" -> this.`when`
+      "who" -> this.who
+      "onBehalfOf" -> this.onBehalfOf
+      "targetFormat" -> this.targetFormat
+      "sigFormat" -> this.sigFormat
+      "data" -> this.`data`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

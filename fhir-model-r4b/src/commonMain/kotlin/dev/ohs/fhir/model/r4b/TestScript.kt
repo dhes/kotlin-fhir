@@ -44,11 +44,166 @@ import dev.ohs.fhir.model.r4b.terminologies.AssertionResponseTypes
 import dev.ohs.fhir.model.r4b.terminologies.FHIRDefinedType
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.TestScriptRequestMethodCode
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val testScriptElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "origin",
+    "destination",
+    "metadata",
+    "fixture",
+    "profile",
+    "variable",
+    "setup",
+    "test",
+    "teardown",
+  )
+
+private val testScriptOriginElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "index", "profile")
+
+private val testScriptDestinationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "index", "profile")
+
+private val testScriptMetadataElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "link", "capability")
+
+private val testScriptMetadataLinkElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "url", "description")
+
+private val testScriptMetadataCapabilityElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "required",
+    "validated",
+    "description",
+    "origin",
+    "destination",
+    "link",
+    "capabilities",
+  )
+
+private val testScriptFixtureElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "autocreate", "autodelete", "resource")
+
+private val testScriptVariableElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "name",
+    "defaultValue",
+    "description",
+    "expression",
+    "headerField",
+    "hint",
+    "path",
+    "sourceId",
+  )
+
+private val testScriptSetupElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "action")
+
+private val testScriptSetupActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation", "assert")
+
+private val testScriptSetupActionOperationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "resource",
+    "label",
+    "description",
+    "accept",
+    "contentType",
+    "destination",
+    "encodeRequestUrl",
+    "method",
+    "origin",
+    "params",
+    "requestHeader",
+    "requestId",
+    "responseId",
+    "sourceId",
+    "targetId",
+    "url",
+  )
+
+private val testScriptSetupActionOperationRequestHeaderElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "field", "value")
+
+private val testScriptSetupActionAssertElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "label",
+    "description",
+    "direction",
+    "compareToSourceId",
+    "compareToSourceExpression",
+    "compareToSourcePath",
+    "contentType",
+    "expression",
+    "headerField",
+    "minimumId",
+    "navigationLinks",
+    "operator",
+    "path",
+    "requestMethod",
+    "requestURL",
+    "resource",
+    "response",
+    "responseCode",
+    "sourceId",
+    "validateProfileId",
+    "value",
+    "warningOnly",
+  )
+
+private val testScriptTestElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "description", "action")
+
+private val testScriptTestActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation", "assert")
+
+private val testScriptTeardownElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "action")
+
+private val testScriptTeardownActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation")
 
 /**
  * A structured set of tests against a FHIR server or client implementation to determine compliance
@@ -348,6 +503,47 @@ public data class TestScript(
    */
   public val teardown: Teardown? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "TestScript"
+
+  override fun elementNames(): List<kotlin.String> = testScriptElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "origin" -> this.origin
+      "destination" -> this.destination
+      "metadata" -> this.metadata
+      "fixture" -> this.fixture
+      "profile" -> this.profile
+      "variable" -> this.variable
+      "setup" -> this.setup
+      "test" -> this.test
+      "teardown" -> this.teardown
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -448,6 +644,20 @@ public data class TestScript(
      */
     public val profile: Coding,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.origin"
+
+    override fun elementNames(): List<kotlin.String> = testScriptOriginElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "index" -> this.index
+        "profile" -> this.profile
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(index.toBuilder(), profile.toBuilder())
       builder.id = id
@@ -592,6 +802,20 @@ public data class TestScript(
      */
     public val profile: Coding,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.destination"
+
+    override fun elementNames(): List<kotlin.String> = testScriptDestinationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "index" -> this.index
+        "profile" -> this.profile
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(index.toBuilder(), profile.toBuilder())
       builder.id = id
@@ -736,6 +960,20 @@ public data class TestScript(
      */
     public val capability: List<Capability>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.metadata"
+
+    override fun elementNames(): List<kotlin.String> = testScriptMetadataElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "link" -> this.link
+        "capability" -> this.capability
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(capability.toBuilderList())
       builder.id = id
@@ -790,6 +1028,20 @@ public data class TestScript(
       /** Short description of the link. */
       public val description: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestScript.metadata.link"
+
+      override fun elementNames(): List<kotlin.String> = testScriptMetadataLinkElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "url" -> this.url
+          "description" -> this.description
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(url.toBuilder())
         builder.id = id
@@ -933,6 +1185,25 @@ public data class TestScript(
        */
       public val capabilities: Canonical,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestScript.metadata.capability"
+
+      override fun elementNames(): List<kotlin.String> = testScriptMetadataCapabilityElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "required" -> this.required
+          "validated" -> this.validated
+          "description" -> this.description
+          "origin" -> this.origin
+          "destination" -> this.destination
+          "link" -> this.link
+          "capabilities" -> this.capabilities
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(required.toBuilder(), validated.toBuilder(), capabilities.toBuilder())
         builder.id = id
@@ -1173,6 +1444,21 @@ public data class TestScript(
      */
     public val resource: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.fixture"
+
+    override fun elementNames(): List<kotlin.String> = testScriptFixtureElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "autocreate" -> this.autocreate
+        "autodelete" -> this.autodelete
+        "resource" -> this.resource
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(autocreate.toBuilder(), autodelete.toBuilder())
       builder.id = id
@@ -1359,6 +1645,26 @@ public data class TestScript(
      */
     public val sourceId: Id? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.variable"
+
+    override fun elementNames(): List<kotlin.String> = testScriptVariableElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "defaultValue" -> this.defaultValue
+        "description" -> this.description
+        "expression" -> this.expression
+        "headerField" -> this.headerField
+        "hint" -> this.hint
+        "path" -> this.path
+        "sourceId" -> this.sourceId
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id
@@ -1549,6 +1855,19 @@ public data class TestScript(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.setup"
+
+    override fun elementNames(): List<kotlin.String> = testScriptSetupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -1608,6 +1927,20 @@ public data class TestScript(
        */
       public val assert: Assert? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestScript.setup.action"
+
+      override fun elementNames(): List<kotlin.String> = testScriptSetupActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          "assert" -> this.assert
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1818,6 +2151,36 @@ public data class TestScript(
          */
         public val url: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TestScript.setup.action.operation"
+
+        override fun elementNames(): List<kotlin.String> =
+          testScriptSetupActionOperationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "resource" -> this.resource
+            "label" -> this.label
+            "description" -> this.description
+            "accept" -> this.accept
+            "contentType" -> this.contentType
+            "destination" -> this.destination
+            "encodeRequestUrl" -> this.encodeRequestUrl
+            "method" -> this.method
+            "origin" -> this.origin
+            "params" -> this.params
+            "requestHeader" -> this.requestHeader
+            "requestId" -> this.requestId
+            "responseId" -> this.responseId
+            "sourceId" -> this.sourceId
+            "targetId" -> this.targetId
+            "url" -> this.url
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(encodeRequestUrl.toBuilder())
           builder.id = id
@@ -1898,6 +2261,21 @@ public data class TestScript(
            */
           public val `value`: String,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "TestScript.setup.action.operation.requestHeader"
+
+          override fun elementNames(): List<kotlin.String> =
+            testScriptSetupActionOperationRequestHeaderElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "field" -> this.`field`
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(`field`.toBuilder(), `value`.toBuilder())
             builder.id = id
@@ -2453,6 +2831,40 @@ public data class TestScript(
          */
         public val warningOnly: Boolean,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TestScript.setup.action.assert"
+
+        override fun elementNames(): List<kotlin.String> = testScriptSetupActionAssertElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "label" -> this.label
+            "description" -> this.description
+            "direction" -> this.direction
+            "compareToSourceId" -> this.compareToSourceId
+            "compareToSourceExpression" -> this.compareToSourceExpression
+            "compareToSourcePath" -> this.compareToSourcePath
+            "contentType" -> this.contentType
+            "expression" -> this.expression
+            "headerField" -> this.headerField
+            "minimumId" -> this.minimumId
+            "navigationLinks" -> this.navigationLinks
+            "operator" -> this.`operator`
+            "path" -> this.path
+            "requestMethod" -> this.requestMethod
+            "requestURL" -> this.requestURL
+            "resource" -> this.resource
+            "response" -> this.response
+            "responseCode" -> this.responseCode
+            "sourceId" -> this.sourceId
+            "validateProfileId" -> this.validateProfileId
+            "value" -> this.`value`
+            "warningOnly" -> this.warningOnly
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(warningOnly.toBuilder())
           builder.id = id
@@ -2939,6 +3351,21 @@ public data class TestScript(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.test"
+
+    override fun elementNames(): List<kotlin.String> = testScriptTestElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "description" -> this.description
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -3000,6 +3427,20 @@ public data class TestScript(
        */
       public val assert: Setup.Action.Assert? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestScript.test.action"
+
+      override fun elementNames(): List<kotlin.String> = testScriptTestActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          "assert" -> this.assert
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -3194,6 +3635,19 @@ public data class TestScript(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestScript.teardown"
+
+    override fun elementNames(): List<kotlin.String> = testScriptTeardownElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -3245,6 +3699,19 @@ public data class TestScript(
       /** An operation would involve a REST request to a server. */
       public val operation: Setup.Action.Operation,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestScript.teardown.action"
+
+      override fun elementNames(): List<kotlin.String> = testScriptTeardownActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(operation.toBuilder())
         builder.id = id

@@ -23,12 +23,42 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.MedicationStatementSerializer
 import dev.ohs.fhir.model.r4b.terminologies.MedicationStatementStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationStatementElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "statusReason",
+    "category",
+    "medication",
+    "subject",
+    "context",
+    "effective",
+    "dateAsserted",
+    "informationSource",
+    "derivedFrom",
+    "reasonCode",
+    "reasonReference",
+    "note",
+    "dosage",
+  )
 
 /**
  * A record of a medication that is being consumed by a patient. A MedicationStatement may indicate
@@ -261,6 +291,40 @@ public data class MedicationStatement(
    */
   public val dosage: List<Dosage> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicationStatement"
+
+  override fun elementNames(): List<String> = medicationStatementElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "category" -> this.category
+      "medication" -> this.medication
+      "subject" -> this.subject
+      "context" -> this.context
+      "effective" -> this.effective
+      "dateAsserted" -> this.dateAsserted
+      "informationSource" -> this.informationSource
+      "derivedFrom" -> this.derivedFrom
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "note" -> this.note
+      "dosage" -> this.dosage
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

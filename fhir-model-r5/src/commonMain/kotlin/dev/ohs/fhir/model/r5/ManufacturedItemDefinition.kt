@@ -26,11 +26,53 @@ import dev.ohs.fhir.model.r5.serializers.ManufacturedItemDefinitionComponentSeri
 import dev.ohs.fhir.model.r5.serializers.ManufacturedItemDefinitionPropertySerializer
 import dev.ohs.fhir.model.r5.serializers.ManufacturedItemDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val manufacturedItemDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "name",
+    "manufacturedDoseForm",
+    "unitOfPresentation",
+    "manufacturer",
+    "marketingStatus",
+    "ingredient",
+    "property",
+    "component",
+  )
+
+private val manufacturedItemDefinitionPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val manufacturedItemDefinitionComponentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "function",
+    "amount",
+    "constituent",
+    "property",
+    "component",
+  )
+
+private val manufacturedItemDefinitionComponentConstituentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "amount", "location", "function", "hasIngredient")
 
 /**
  * The definition and characteristics of a medicinal manufactured item, such as a tablet or capsule,
@@ -171,6 +213,33 @@ public data class ManufacturedItemDefinition(
    */
   public val component: List<Component> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ManufacturedItemDefinition"
+
+  override fun elementNames(): List<kotlin.String> = manufacturedItemDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "name" -> this.name
+      "manufacturedDoseForm" -> this.manufacturedDoseForm
+      "unitOfPresentation" -> this.unitOfPresentation
+      "manufacturer" -> this.manufacturer
+      "marketingStatus" -> this.marketingStatus
+      "ingredient" -> this.ingredient
+      "property" -> this.`property`
+      "component" -> this.component
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -241,6 +310,21 @@ public data class ManufacturedItemDefinition(
     /** A value for the characteristic. */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ManufacturedItemDefinition.property"
+
+    override fun elementNames(): List<kotlin.String> =
+      manufacturedItemDefinitionPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id
@@ -426,6 +510,25 @@ public data class ManufacturedItemDefinition(
     /** A component that this component contains or is made from. */
     public val component: List<Component> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ManufacturedItemDefinition.component"
+
+    override fun elementNames(): List<kotlin.String> =
+      manufacturedItemDefinitionComponentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "function" -> this.function
+        "amount" -> this.amount
+        "constituent" -> this.constituent
+        "property" -> this.`property`
+        "component" -> this.component
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id
@@ -499,6 +602,23 @@ public data class ManufacturedItemDefinition(
       /** The ingredient that is the constituent of the given component. */
       public val hasIngredient: List<CodeableReference> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ManufacturedItemDefinition.component.constituent"
+
+      override fun elementNames(): List<kotlin.String> =
+        manufacturedItemDefinitionComponentConstituentElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "amount" -> this.amount
+          "location" -> this.location
+          "function" -> this.function
+          "hasIngredient" -> this.hasIngredient
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

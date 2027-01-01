@@ -27,11 +27,55 @@ import dev.ohs.fhir.model.r4b.serializers.LocationSerializer
 import dev.ohs.fhir.model.r4b.terminologies.DaysOfWeek
 import dev.ohs.fhir.model.r4b.terminologies.LocationMode
 import dev.ohs.fhir.model.r4b.terminologies.LocationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val locationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "operationalStatus",
+    "name",
+    "alias",
+    "description",
+    "mode",
+    "type",
+    "telecom",
+    "address",
+    "physicalType",
+    "position",
+    "managingOrganization",
+    "partOf",
+    "hoursOfOperation",
+    "availabilityExceptions",
+    "endpoint",
+  )
+
+private val locationPositionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "longitude", "latitude", "altitude")
+
+private val locationHoursOfOperationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "daysOfWeek",
+    "allDay",
+    "openingTime",
+    "closingTime",
+  )
 
 /**
  * Details and position information for a physical place where services are provided and resources
@@ -223,6 +267,40 @@ public data class Location(
   /** Technical endpoints providing access to services operated for the location. */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Location"
+
+  override fun elementNames(): List<kotlin.String> = locationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "operationalStatus" -> this.operationalStatus
+      "name" -> this.name
+      "alias" -> this.alias
+      "description" -> this.description
+      "mode" -> this.mode
+      "type" -> this.type
+      "telecom" -> this.telecom
+      "address" -> this.address
+      "physicalType" -> this.physicalType
+      "position" -> this.position
+      "managingOrganization" -> this.managingOrganization
+      "partOf" -> this.partOf
+      "hoursOfOperation" -> this.hoursOfOperation
+      "availabilityExceptions" -> this.availabilityExceptions
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -312,6 +390,21 @@ public data class Location(
      */
     public val altitude: Decimal? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Location.position"
+
+    override fun elementNames(): List<kotlin.String> = locationPositionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "longitude" -> this.longitude
+        "latitude" -> this.latitude
+        "altitude" -> this.altitude
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(longitude.toBuilder(), latitude.toBuilder())
       builder.id = id
@@ -440,6 +533,22 @@ public data class Location(
     /** Time that the Location closes. */
     public val closingTime: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Location.hoursOfOperation"
+
+    override fun elementNames(): List<kotlin.String> = locationHoursOfOperationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "daysOfWeek" -> this.daysOfWeek
+        "allDay" -> this.allDay
+        "openingTime" -> this.openingTime
+        "closingTime" -> this.closingTime
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

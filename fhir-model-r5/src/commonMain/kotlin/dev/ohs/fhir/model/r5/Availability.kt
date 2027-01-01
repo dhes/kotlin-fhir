@@ -25,10 +25,20 @@ import dev.ohs.fhir.model.r5.serializers.AvailabilityAvailableTimeSerializer
 import dev.ohs.fhir.model.r5.serializers.AvailabilityNotAvailableTimeSerializer
 import dev.ohs.fhir.model.r5.serializers.AvailabilitySerializer
 import dev.ohs.fhir.model.r5.terminologies.DaysOfWeek
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val availabilityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "availableTime", "notAvailableTime")
+
+private val availabilityAvailableTimeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "daysOfWeek", "allDay", "availableStartTime", "availableEndTime")
+
+private val availabilityNotAvailableTimeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "description", "during")
 
 /** Availability Type: Availability data for an {item}. */
 @Serializable(with = AvailabilitySerializer::class)
@@ -56,6 +66,19 @@ public data class Availability(
   /** Not available during this time due to provided reason. */
   public val notAvailableTime: List<NotAvailableTime> = listOf(),
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Availability"
+
+  override fun elementNames(): List<kotlin.String> = availabilityElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "availableTime" -> this.availableTime
+      "notAvailableTime" -> this.notAvailableTime
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -103,6 +126,21 @@ public data class Availability(
      */
     public val availableEndTime: Time? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Availability.availableTime"
+
+    override fun elementNames(): List<kotlin.String> = availabilityAvailableTimeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "daysOfWeek" -> this.daysOfWeek
+        "allDay" -> this.allDay
+        "availableStartTime" -> this.availableStartTime
+        "availableEndTime" -> this.availableEndTime
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -204,6 +242,19 @@ public data class Availability(
     /** Service not available during this period. */
     public val during: Period? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Availability.notAvailableTime"
+
+    override fun elementNames(): List<kotlin.String> = availabilityNotAvailableTimeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "description" -> this.description
+        "during" -> this.during
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

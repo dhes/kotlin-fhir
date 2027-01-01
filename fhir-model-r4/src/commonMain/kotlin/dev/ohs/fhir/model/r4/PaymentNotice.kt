@@ -23,12 +23,37 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.PaymentNoticeSerializer
 import dev.ohs.fhir.model.r4.terminologies.FinancialResourceStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val paymentNoticeElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "request",
+    "response",
+    "created",
+    "provider",
+    "payment",
+    "paymentDate",
+    "payee",
+    "recipient",
+    "amount",
+    "paymentStatus",
+  )
 
 /**
  * This resource provides the status of the payment for goods and services rendered, and the request
@@ -169,6 +194,35 @@ public data class PaymentNotice(
    */
   public val paymentStatus: CodeableConcept? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "PaymentNotice"
+
+  override fun elementNames(): List<String> = paymentNoticeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "request" -> this.request
+      "response" -> this.response
+      "created" -> this.created
+      "provider" -> this.provider
+      "payment" -> this.payment
+      "paymentDate" -> this.paymentDate
+      "payee" -> this.payee
+      "recipient" -> this.recipient
+      "amount" -> this.amount
+      "paymentStatus" -> this.paymentStatus
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

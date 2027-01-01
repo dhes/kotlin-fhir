@@ -25,11 +25,34 @@ import dev.ohs.fhir.model.r4.serializers.SubscriptionChannelSerializer
 import dev.ohs.fhir.model.r4.serializers.SubscriptionSerializer
 import dev.ohs.fhir.model.r4.terminologies.SubscriptionChannelType
 import dev.ohs.fhir.model.r4.terminologies.SubscriptionStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val subscriptionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "status",
+    "contact",
+    "end",
+    "reason",
+    "criteria",
+    "error",
+    "channel",
+  )
+
+private val subscriptionChannelElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "endpoint", "payload", "header")
 
 /**
  * The subscription resource is used to define a push-based subscription from a server to another
@@ -173,6 +196,30 @@ public data class Subscription(
   /** Details where to send notifications when resources are received that meet the criteria. */
   public val channel: Channel,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Subscription"
+
+  override fun elementNames(): List<kotlin.String> = subscriptionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "status" -> this.status
+      "contact" -> this.contact
+      "end" -> this.end
+      "reason" -> this.reason
+      "criteria" -> this.criteria
+      "error" -> this.error
+      "channel" -> this.channel
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -265,6 +312,22 @@ public data class Subscription(
      */
     public val `header`: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Subscription.channel"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionChannelElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "endpoint" -> this.endpoint
+        "payload" -> this.payload
+        "header" -> this.`header`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type)
       builder.id = id

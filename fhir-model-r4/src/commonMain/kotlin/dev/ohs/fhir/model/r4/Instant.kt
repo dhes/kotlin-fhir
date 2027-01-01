@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.FhirDateTimeSerializer
 import dev.ohs.fhir.model.r4.serializers.InstantSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val instantElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for instant Type: An instant in time - known at least to the second */
 @Serializable(with = InstantSerializer::class)
@@ -50,6 +53,18 @@ public data class Instant(
   /** The actual value */
   @Serializable(with = FhirDateTimeSerializer::class) public val `value`: FhirDateTime? = null,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "instant"
+
+  override fun elementNames(): List<String> = instantElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

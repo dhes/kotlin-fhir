@@ -23,11 +23,34 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductInteractionInteractantSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductInteractionSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductInteractionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "subject",
+    "description",
+    "interactant",
+    "type",
+    "effect",
+    "incidence",
+    "management",
+  )
+
+private val medicinalProductInteractionInteractantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item")
 
 /**
  * The interactions of the medicinal product with other medicinal products, or other forms of
@@ -152,6 +175,30 @@ public data class MedicinalProductInteraction(
   /** Actions for managing the interaction. */
   public val management: CodeableConcept? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicinalProductInteraction"
+
+  override fun elementNames(): List<kotlin.String> = medicinalProductInteractionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "subject" -> this.subject
+      "description" -> this.description
+      "interactant" -> this.interactant
+      "type" -> this.type
+      "effect" -> this.effect
+      "incidence" -> this.incidence
+      "management" -> this.management
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -215,6 +262,20 @@ public data class MedicinalProductInteraction(
     /** The specific medication, food or laboratory test that interacts. */
     public val item: Item,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductInteraction.interactant"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductInteractionInteractantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id

@@ -24,10 +24,27 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.RelatedArtifactSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.RelatedArtifactType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val relatedArtifactElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "type",
+    "classifier",
+    "label",
+    "display",
+    "citation",
+    "document",
+    "resource",
+    "resourceReference",
+    "publicationStatus",
+    "publicationDate",
+  )
 
 /**
  * RelatedArtifact Type: Related artifacts such as additional documentation, justification, or
@@ -111,6 +128,27 @@ public data class RelatedArtifact(
   /** The date of publication of the artifact being referred to. */
   public val publicationDate: Date? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "RelatedArtifact"
+
+  override fun elementNames(): List<kotlin.String> = relatedArtifactElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "classifier" -> this.classifier
+      "label" -> this.label
+      "display" -> this.display
+      "citation" -> this.citation
+      "document" -> this.document
+      "resource" -> this.resource
+      "resourceReference" -> this.resourceReference
+      "publicationStatus" -> this.publicationStatus
+      "publicationDate" -> this.publicationDate
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id

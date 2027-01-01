@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.PeriodSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val periodElementNames: List<String> = listOf("id", "extension", "start", "end")
 
 /** Period Type: A time period defined by a start and end date and optionally time. */
 @Serializable(with = PeriodSerializer::class)
@@ -65,6 +68,19 @@ public data class Period(
    */
   public val end: DateTime? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "Period"
+
+  override fun elementNames(): List<String> = periodElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "start" -> this.start
+      "end" -> this.end
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -25,11 +25,56 @@ import dev.ohs.fhir.model.r5.serializers.ChargeItemDefinitionApplicabilitySerial
 import dev.ohs.fhir.model.r5.serializers.ChargeItemDefinitionPropertyGroupSerializer
 import dev.ohs.fhir.model.r5.serializers.ChargeItemDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val chargeItemDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "derivedFromUri",
+    "partOf",
+    "replaces",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "code",
+    "instance",
+    "applicability",
+    "propertyGroup",
+  )
+
+private val chargeItemDefinitionApplicabilityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "condition", "effectivePeriod", "relatedArtifact")
+
+private val chargeItemDefinitionPropertyGroupElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "applicability", "priceComponent")
 
 /**
  * The ChargeItemDefinition resource provides the properties that apply to the (billing) codes
@@ -378,6 +423,49 @@ public data class ChargeItemDefinition(
    */
   public val propertyGroup: List<PropertyGroup> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ChargeItemDefinition"
+
+  override fun elementNames(): List<kotlin.String> = chargeItemDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "derivedFromUri" -> this.derivedFromUri
+      "partOf" -> this.partOf
+      "replaces" -> this.replaces
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "code" -> this.code
+      "instance" -> this.instance
+      "applicability" -> this.applicability
+      "propertyGroup" -> this.propertyGroup
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -480,6 +568,21 @@ public data class ChargeItemDefinition(
     /** Reference to / quotation of the external source of the group of properties. */
     public val relatedArtifact: RelatedArtifact? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ChargeItemDefinition.applicability"
+
+    override fun elementNames(): List<kotlin.String> = chargeItemDefinitionApplicabilityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "condition" -> this.condition
+        "effectivePeriod" -> this.effectivePeriod
+        "relatedArtifact" -> this.relatedArtifact
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -630,6 +733,20 @@ public data class ChargeItemDefinition(
      */
     public val priceComponent: List<MonetaryComponent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ChargeItemDefinition.propertyGroup"
+
+    override fun elementNames(): List<kotlin.String> = chargeItemDefinitionPropertyGroupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "applicability" -> this.applicability
+        "priceComponent" -> this.priceComponent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

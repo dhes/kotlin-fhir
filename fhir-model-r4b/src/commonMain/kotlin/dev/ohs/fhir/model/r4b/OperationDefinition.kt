@@ -33,11 +33,77 @@ import dev.ohs.fhir.model.r4b.terminologies.OperationParameterUse
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ResourceType
 import dev.ohs.fhir.model.r4b.terminologies.SearchParamType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val operationDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "version",
+    "name",
+    "title",
+    "status",
+    "kind",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "affectsState",
+    "code",
+    "comment",
+    "base",
+    "resource",
+    "system",
+    "type",
+    "instance",
+    "inputProfile",
+    "outputProfile",
+    "parameter",
+    "overload",
+  )
+
+private val operationDefinitionParameterElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "name",
+    "use",
+    "min",
+    "max",
+    "documentation",
+    "type",
+    "targetProfile",
+    "searchType",
+    "binding",
+    "referencedFrom",
+    "part",
+  )
+
+private val operationDefinitionParameterBindingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "strength", "valueSet")
+
+private val operationDefinitionParameterReferencedFromElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "source", "sourceId")
+
+private val operationDefinitionOverloadElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "parameterName", "comment")
 
 /**
  * A formal computable definition of an operation (on the RESTful interface) or a named query (using
@@ -356,6 +422,49 @@ public data class OperationDefinition(
    */
   public val overload: List<Overload> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "OperationDefinition"
+
+  override fun elementNames(): List<kotlin.String> = operationDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "kind" -> this.kind
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "affectsState" -> this.affectsState
+      "code" -> this.code
+      "comment" -> this.comment
+      "base" -> this.base
+      "resource" -> this.resource
+      "system" -> this.system
+      "type" -> this.type
+      "instance" -> this.instance
+      "inputProfile" -> this.inputProfile
+      "outputProfile" -> this.outputProfile
+      "parameter" -> this.parameter
+      "overload" -> this.overload
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -502,6 +611,29 @@ public data class OperationDefinition(
      */
     public val part: List<Parameter> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "OperationDefinition.parameter"
+
+    override fun elementNames(): List<kotlin.String> = operationDefinitionParameterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "use" -> this.use
+        "min" -> this.min
+        "max" -> this.max
+        "documentation" -> this.documentation
+        "type" -> this.type
+        "targetProfile" -> this.targetProfile
+        "searchType" -> this.searchType
+        "binding" -> this.binding
+        "referencedFrom" -> this.referencedFrom
+        "part" -> this.part
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -579,6 +711,21 @@ public data class OperationDefinition(
        */
       public val valueSet: Canonical,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "OperationDefinition.parameter.binding"
+
+      override fun elementNames(): List<kotlin.String> =
+        operationDefinitionParameterBindingElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "strength" -> this.strength
+          "valueSet" -> this.valueSet
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -713,6 +860,21 @@ public data class OperationDefinition(
        */
       public val sourceId: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "OperationDefinition.parameter.referencedFrom"
+
+      override fun elementNames(): List<kotlin.String> =
+        operationDefinitionParameterReferencedFromElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "source" -> this.source
+          "sourceId" -> this.sourceId
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(source.toBuilder())
         builder.id = id
@@ -967,6 +1129,20 @@ public data class OperationDefinition(
     /** Comments to go on overload. */
     public val comment: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "OperationDefinition.overload"
+
+    override fun elementNames(): List<kotlin.String> = operationDefinitionOverloadElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "parameterName" -> this.parameterName
+        "comment" -> this.comment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

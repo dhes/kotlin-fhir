@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.HumanNameSerializer
 import dev.ohs.fhir.model.r5.terminologies.NameUse
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val humanNameElementNames: List<kotlin.String> =
+  listOf("id", "extension", "use", "text", "family", "given", "prefix", "suffix", "period")
 
 /**
  * HumanName Type: A name, normally of a human, that can be used for other living entities (e.g.
@@ -98,6 +102,24 @@ public data class HumanName(
   /** Indicates the period of time when this name was valid for the named person. */
   public val period: Period? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "HumanName"
+
+  override fun elementNames(): List<kotlin.String> = humanNameElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "use" -> this.use
+      "text" -> this.text
+      "family" -> this.family
+      "given" -> this.given
+      "prefix" -> this.prefix
+      "suffix" -> this.suffix
+      "period" -> this.period
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

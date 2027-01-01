@@ -26,11 +26,67 @@ import dev.ohs.fhir.model.r4b.serializers.SpecimenContainerSerializer
 import dev.ohs.fhir.model.r4b.serializers.SpecimenProcessingSerializer
 import dev.ohs.fhir.model.r4b.serializers.SpecimenSerializer
 import dev.ohs.fhir.model.r4b.terminologies.SpecimenStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val specimenElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "accessionIdentifier",
+    "status",
+    "type",
+    "subject",
+    "receivedTime",
+    "parent",
+    "request",
+    "collection",
+    "processing",
+    "container",
+    "condition",
+    "note",
+  )
+
+private val specimenCollectionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "collector",
+    "collected",
+    "duration",
+    "quantity",
+    "method",
+    "bodySite",
+    "fastingStatus",
+  )
+
+private val specimenProcessingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "procedure", "additive", "time")
+
+private val specimenContainerElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "description",
+    "type",
+    "capacity",
+    "specimenQuantity",
+    "additive",
+  )
 
 /** A sample to be used for analysis. */
 @Serializable(with = SpecimenSerializer::class)
@@ -198,6 +254,36 @@ public data class Specimen(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Specimen"
+
+  override fun elementNames(): List<kotlin.String> = specimenElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "accessionIdentifier" -> this.accessionIdentifier
+      "status" -> this.status
+      "type" -> this.type
+      "subject" -> this.subject
+      "receivedTime" -> this.receivedTime
+      "parent" -> this.parent
+      "request" -> this.request
+      "collection" -> this.collection
+      "processing" -> this.processing
+      "container" -> this.container
+      "condition" -> this.condition
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -297,6 +383,25 @@ public data class Specimen(
      */
     public val fastingStatus: FastingStatus? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Specimen.collection"
+
+    override fun elementNames(): List<kotlin.String> = specimenCollectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "collector" -> this.collector
+        "collected" -> this.collected
+        "duration" -> this.duration
+        "quantity" -> this.quantity
+        "method" -> this.method
+        "bodySite" -> this.bodySite
+        "fastingStatus" -> this.fastingStatus
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -505,6 +610,22 @@ public data class Specimen(
      */
     public val time: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Specimen.processing"
+
+    override fun elementNames(): List<kotlin.String> = specimenProcessingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "procedure" -> this.procedure
+        "additive" -> this.additive
+        "time" -> this.time
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -672,6 +793,24 @@ public data class Specimen(
      */
     public val additive: Additive? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Specimen.container"
+
+    override fun elementNames(): List<kotlin.String> = specimenContainerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "description" -> this.description
+        "type" -> this.type
+        "capacity" -> this.capacity
+        "specimenQuantity" -> this.specimenQuantity
+        "additive" -> this.additive
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

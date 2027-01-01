@@ -22,12 +22,30 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.BasicSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val basicElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "code",
+    "subject",
+    "created",
+    "author",
+  )
 
 /**
  * Basic is used for handling concepts not yet defined in FHIR, narrative-only resources that don't
@@ -161,6 +179,28 @@ public data class Basic(
   /** Indicates who was responsible for creating the resource instance. */
   public val author: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "Basic"
+
+  override fun elementNames(): List<String> = basicElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "code" -> this.code
+      "subject" -> this.subject
+      "created" -> this.created
+      "author" -> this.author
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(code.toBuilder())
     builder.id = id

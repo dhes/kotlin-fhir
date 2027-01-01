@@ -31,6 +31,8 @@ import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
 
+private val integerElementNames: List<String> = listOf("id", "extension", "value")
+
 /** integer Type: A whole number */
 @Serializable(with = IntegerSerializer::class)
 public open class Integer(
@@ -68,6 +70,18 @@ public open class Integer(
     result = 31 * result + (value?.hashCode() ?: 0)
     return result
   }
+
+  override fun fhirType(): String = "integer"
+
+  override fun elementNames(): List<String> = integerElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
 
   open override fun toBuilder(): Builder {
     val builder = Builder()

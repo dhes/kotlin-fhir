@@ -24,12 +24,39 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.SupplyDeliverySerializer
 import dev.ohs.fhir.model.r4.serializers.SupplyDeliverySuppliedItemSerializer
 import dev.ohs.fhir.model.r4.terminologies.SupplyDeliveryStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val supplyDeliveryElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "patient",
+    "type",
+    "suppliedItem",
+    "occurrence",
+    "supplier",
+    "destination",
+    "receiver",
+  )
+
+private val supplyDeliverySuppliedItemElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "quantity", "item")
 
 /** Record of delivery of what is supplied. */
 @Serializable(with = SupplyDeliverySerializer::class)
@@ -181,6 +208,34 @@ public data class SupplyDelivery(
   /** Identifies the person who picked up the Supply. */
   public val `receiver`: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "SupplyDelivery"
+
+  override fun elementNames(): List<String> = supplyDeliveryElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "patient" -> this.patient
+      "type" -> this.type
+      "suppliedItem" -> this.suppliedItem
+      "occurrence" -> this.occurrence
+      "supplier" -> this.supplier
+      "destination" -> this.destination
+      "receiver" -> this.`receiver`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -254,6 +309,20 @@ public data class SupplyDelivery(
      */
     public val item: Item? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "SupplyDelivery.suppliedItem"
+
+    override fun elementNames(): List<String> = supplyDeliverySuppliedItemElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "quantity" -> this.quantity
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

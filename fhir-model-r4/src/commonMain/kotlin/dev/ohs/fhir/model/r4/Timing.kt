@@ -26,11 +26,36 @@ import dev.ohs.fhir.model.r4.serializers.TimingSerializer
 import dev.ohs.fhir.model.r4.terminologies.DaysOfWeek
 import dev.ohs.fhir.model.r4.terminologies.EventTiming
 import dev.ohs.fhir.model.r4.terminologies.UnitsOfTime
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val timingElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "event", "repeat", "code")
+
+private val timingRepeatElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "bounds",
+    "count",
+    "countMax",
+    "duration",
+    "durationMax",
+    "durationUnit",
+    "frequency",
+    "frequencyMax",
+    "period",
+    "periodMax",
+    "periodUnit",
+    "dayOfWeek",
+    "timeOfDay",
+    "when",
+    "offset",
+  )
 
 /**
  * Base StructureDefinition for Timing Type: Specifies an event that may occur multiple times.
@@ -97,6 +122,21 @@ public data class Timing(
    */
   public val code: CodeableConcept? = null,
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): String = "Timing"
+
+  override fun elementNames(): List<String> = timingElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "event" -> this.event
+      "repeat" -> this.repeat
+      "code" -> this.code
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -220,6 +260,32 @@ public data class Timing(
      */
     public val offset: UnsignedInt? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): String = "Timing.repeat"
+
+    override fun elementNames(): List<String> = timingRepeatElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "bounds" -> this.bounds
+        "count" -> this.count
+        "countMax" -> this.countMax
+        "duration" -> this.duration
+        "durationMax" -> this.durationMax
+        "durationUnit" -> this.durationUnit
+        "frequency" -> this.frequency
+        "frequencyMax" -> this.frequencyMax
+        "period" -> this.period
+        "periodMax" -> this.periodMax
+        "periodUnit" -> this.periodUnit
+        "dayOfWeek" -> this.dayOfWeek
+        "timeOfDay" -> this.timeOfDay
+        "when" -> this.`when`
+        "offset" -> this.offset
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

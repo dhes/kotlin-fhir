@@ -28,11 +28,80 @@ import dev.ohs.fhir.model.r4.serializers.MeasureGroupStratifierSerializer
 import dev.ohs.fhir.model.r4.serializers.MeasureSerializer
 import dev.ohs.fhir.model.r4.serializers.MeasureSupplementalDataSerializer
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val measureElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "subtitle",
+    "status",
+    "experimental",
+    "subject",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "usage",
+    "copyright",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "library",
+    "disclaimer",
+    "scoring",
+    "compositeScoring",
+    "type",
+    "riskAdjustment",
+    "rateAggregation",
+    "rationale",
+    "clinicalRecommendationStatement",
+    "improvementNotation",
+    "definition",
+    "guidance",
+    "group",
+    "supplementalData",
+  )
+
+private val measureGroupElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "description", "population", "stratifier")
+
+private val measureGroupPopulationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "description", "criteria")
+
+private val measureGroupStratifierElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "description", "criteria", "component")
+
+private val measureGroupStratifierComponentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "description", "criteria")
+
+private val measureSupplementalDataElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "usage", "description", "criteria")
 
 /** The Measure resource provides the definition of a quality measure. */
 @Serializable(with = MeasureSerializer::class)
@@ -424,6 +493,64 @@ public data class Measure(
    */
   public val supplementalData: List<SupplementalData> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Measure"
+
+  override fun elementNames(): List<kotlin.String> = measureElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subject" -> this.subject
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "usage" -> this.usage
+      "copyright" -> this.copyright
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "library" -> this.library
+      "disclaimer" -> this.disclaimer
+      "scoring" -> this.scoring
+      "compositeScoring" -> this.compositeScoring
+      "type" -> this.type
+      "riskAdjustment" -> this.riskAdjustment
+      "rateAggregation" -> this.rateAggregation
+      "rationale" -> this.rationale
+      "clinicalRecommendationStatement" -> this.clinicalRecommendationStatement
+      "improvementNotation" -> this.improvementNotation
+      "definition" -> this.definition
+      "guidance" -> this.guidance
+      "group" -> this.group
+      "supplementalData" -> this.supplementalData
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -533,6 +660,22 @@ public data class Measure(
      */
     public val stratifier: List<Stratifier> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Measure.group"
+
+    override fun elementNames(): List<kotlin.String> = measureGroupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "description" -> this.description
+        "population" -> this.population
+        "stratifier" -> this.stratifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -601,6 +744,21 @@ public data class Measure(
        */
       public val criteria: Expression,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Measure.group.population"
+
+      override fun elementNames(): List<kotlin.String> = measureGroupPopulationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "description" -> this.description
+          "criteria" -> this.criteria
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(criteria.toBuilder())
         builder.id = id
@@ -748,6 +906,22 @@ public data class Measure(
        */
       public val component: List<Component> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Measure.group.stratifier"
+
+      override fun elementNames(): List<kotlin.String> = measureGroupStratifierElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "description" -> this.description
+          "criteria" -> this.criteria
+          "component" -> this.component
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -819,6 +993,22 @@ public data class Measure(
          */
         public val criteria: Expression,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Measure.group.stratifier.component"
+
+        override fun elementNames(): List<kotlin.String> =
+          measureGroupStratifierComponentElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "description" -> this.description
+            "criteria" -> this.criteria
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(criteria.toBuilder())
           builder.id = id
@@ -1117,6 +1307,22 @@ public data class Measure(
      */
     public val criteria: Expression,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Measure.supplementalData"
+
+    override fun elementNames(): List<kotlin.String> = measureSupplementalDataElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "usage" -> this.usage
+        "description" -> this.description
+        "criteria" -> this.criteria
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(criteria.toBuilder())
       builder.id = id

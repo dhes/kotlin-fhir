@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.RangeSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val rangeElementNames: List<String> = listOf("id", "extension", "low", "high")
 
 /** Range Type: A set of ordered Quantities defined by a low and high limit. */
 @Serializable(with = RangeSerializer::class)
@@ -62,6 +65,19 @@ public data class Range(
    */
   public val high: Quantity? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "Range"
+
+  override fun elementNames(): List<String> = rangeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "low" -> this.low
+      "high" -> this.high
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

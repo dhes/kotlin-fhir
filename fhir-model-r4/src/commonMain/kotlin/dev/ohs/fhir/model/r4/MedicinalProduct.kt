@@ -27,11 +27,80 @@ import dev.ohs.fhir.model.r4.serializers.MedicinalProductNameNamePartSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductNameSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductSpecialDesignationSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "domain",
+    "combinedPharmaceuticalDoseForm",
+    "legalStatusOfSupply",
+    "additionalMonitoringIndicator",
+    "specialMeasures",
+    "paediatricUseIndicator",
+    "productClassification",
+    "marketingStatus",
+    "pharmaceuticalProduct",
+    "packagedMedicinalProduct",
+    "attachedDocument",
+    "masterFile",
+    "contact",
+    "clinicalTrial",
+    "name",
+    "crossReference",
+    "manufacturingBusinessOperation",
+    "specialDesignation",
+  )
+
+private val medicinalProductNameElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "productName", "namePart", "countryLanguage")
+
+private val medicinalProductNameNamePartElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "part", "type")
+
+private val medicinalProductNameCountryLanguageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "country", "jurisdiction", "language")
+
+private val medicinalProductManufacturingBusinessOperationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "operationType",
+    "authorisationReferenceNumber",
+    "effectiveDate",
+    "confidentialityIndicator",
+    "manufacturer",
+    "regulator",
+  )
+
+private val medicinalProductSpecialDesignationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "intendedUse",
+    "indication",
+    "status",
+    "date",
+    "species",
+  )
 
 /**
  * Detailed definition of a medicinal product, typically for uses other than direct patient care
@@ -180,6 +249,43 @@ public data class MedicinalProduct(
    */
   public val specialDesignation: List<SpecialDesignation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicinalProduct"
+
+  override fun elementNames(): List<kotlin.String> = medicinalProductElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "domain" -> this.domain
+      "combinedPharmaceuticalDoseForm" -> this.combinedPharmaceuticalDoseForm
+      "legalStatusOfSupply" -> this.legalStatusOfSupply
+      "additionalMonitoringIndicator" -> this.additionalMonitoringIndicator
+      "specialMeasures" -> this.specialMeasures
+      "paediatricUseIndicator" -> this.paediatricUseIndicator
+      "productClassification" -> this.productClassification
+      "marketingStatus" -> this.marketingStatus
+      "pharmaceuticalProduct" -> this.pharmaceuticalProduct
+      "packagedMedicinalProduct" -> this.packagedMedicinalProduct
+      "attachedDocument" -> this.attachedDocument
+      "masterFile" -> this.masterFile
+      "contact" -> this.contact
+      "clinicalTrial" -> this.clinicalTrial
+      "name" -> this.name
+      "crossReference" -> this.crossReference
+      "manufacturingBusinessOperation" -> this.manufacturingBusinessOperation
+      "specialDesignation" -> this.specialDesignation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(name.toBuilderList())
     builder.id = id
@@ -259,6 +365,21 @@ public data class MedicinalProduct(
     /** Country where the name applies. */
     public val countryLanguage: List<CountryLanguage> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProduct.name"
+
+    override fun elementNames(): List<kotlin.String> = medicinalProductNameElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "productName" -> this.productName
+        "namePart" -> this.namePart
+        "countryLanguage" -> this.countryLanguage
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(productName.toBuilder())
       builder.id = id
@@ -314,6 +435,20 @@ public data class MedicinalProduct(
       /** Idenifying type for this part of the name (e.g. strength part). */
       public val type: Coding,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicinalProduct.name.namePart"
+
+      override fun elementNames(): List<kotlin.String> = medicinalProductNameNamePartElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "part" -> this.part
+          "type" -> this.type
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(part.toBuilder(), type.toBuilder())
         builder.id = id
@@ -426,6 +561,22 @@ public data class MedicinalProduct(
       /** Language code for this name. */
       public val language: CodeableConcept,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicinalProduct.name.countryLanguage"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicinalProductNameCountryLanguageElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "country" -> this.country
+          "jurisdiction" -> this.jurisdiction
+          "language" -> this.language
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(country.toBuilder(), language.toBuilder())
         builder.id = id
@@ -611,6 +762,25 @@ public data class MedicinalProduct(
     /** A regulator which oversees the operation. */
     public val regulator: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProduct.manufacturingBusinessOperation"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductManufacturingBusinessOperationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "operationType" -> this.operationType
+        "authorisationReferenceNumber" -> this.authorisationReferenceNumber
+        "effectiveDate" -> this.effectiveDate
+        "confidentialityIndicator" -> this.confidentialityIndicator
+        "manufacturer" -> this.manufacturer
+        "regulator" -> this.regulator
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -757,6 +927,26 @@ public data class MedicinalProduct(
     /** Animal species for which this applies. */
     public val species: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProduct.specialDesignation"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductSpecialDesignationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "intendedUse" -> this.intendedUse
+        "indication" -> this.indication
+        "status" -> this.status
+        "date" -> this.date
+        "species" -> this.species
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

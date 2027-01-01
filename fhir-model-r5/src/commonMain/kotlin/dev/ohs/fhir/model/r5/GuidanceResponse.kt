@@ -23,12 +23,39 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.GuidanceResponseSerializer
 import dev.ohs.fhir.model.r5.terminologies.GuidanceResponseStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val guidanceResponseElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "requestIdentifier",
+    "identifier",
+    "module",
+    "status",
+    "subject",
+    "encounter",
+    "occurrenceDateTime",
+    "performer",
+    "reason",
+    "note",
+    "evaluationMessage",
+    "outputParameters",
+    "result",
+    "dataRequirement",
+  )
 
 /**
  * A guidance response is the formal response to a guidance request, including any output parameters
@@ -214,6 +241,37 @@ public data class GuidanceResponse(
    */
   public val dataRequirement: List<DataRequirement> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "GuidanceResponse"
+
+  override fun elementNames(): List<String> = guidanceResponseElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "requestIdentifier" -> this.requestIdentifier
+      "identifier" -> this.identifier
+      "module" -> this.module
+      "status" -> this.status
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrenceDateTime" -> this.occurrenceDateTime
+      "performer" -> this.performer
+      "reason" -> this.reason
+      "note" -> this.note
+      "evaluationMessage" -> this.evaluationMessage
+      "outputParameters" -> this.outputParameters
+      "result" -> this.result
+      "dataRequirement" -> this.dataRequirement
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

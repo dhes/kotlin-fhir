@@ -26,11 +26,52 @@ import dev.ohs.fhir.model.r5.serializers.ArtifactAssessmentSerializer
 import dev.ohs.fhir.model.r5.terminologies.ArtifactAssessmentDisposition
 import dev.ohs.fhir.model.r5.terminologies.ArtifactAssessmentInformationType
 import dev.ohs.fhir.model.r5.terminologies.ArtifactAssessmentWorkflowStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val artifactAssessmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "title",
+    "citeAs",
+    "date",
+    "copyright",
+    "approvalDate",
+    "lastReviewDate",
+    "artifact",
+    "content",
+    "workflowStatus",
+    "disposition",
+  )
+
+private val artifactAssessmentContentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "informationType",
+    "summary",
+    "type",
+    "classifier",
+    "quantity",
+    "author",
+    "path",
+    "relatedArtifact",
+    "freeToShare",
+    "component",
+  )
 
 /**
  * This Resource provides one or more comments, classifiers or ratings about a Resource and supports
@@ -197,6 +238,34 @@ public data class ArtifactAssessment(
   /** Indicates the disposition of the responsible party to the comment or change request. */
   public val disposition: Enumeration<ArtifactAssessmentDisposition>? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ArtifactAssessment"
+
+  override fun elementNames(): List<kotlin.String> = artifactAssessmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "title" -> this.title
+      "citeAs" -> this.citeAs
+      "date" -> this.date
+      "copyright" -> this.copyright
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "artifact" -> this.artifact
+      "content" -> this.content
+      "workflowStatus" -> this.workflowStatus
+      "disposition" -> this.disposition
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(artifact)
     builder.id = id
@@ -290,6 +359,28 @@ public data class ArtifactAssessment(
     /** If the informationType is container, the components of the content. */
     public val component: List<Content> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ArtifactAssessment.content"
+
+    override fun elementNames(): List<kotlin.String> = artifactAssessmentContentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "informationType" -> this.informationType
+        "summary" -> this.summary
+        "type" -> this.type
+        "classifier" -> this.classifier
+        "quantity" -> this.quantity
+        "author" -> this.author
+        "path" -> this.path
+        "relatedArtifact" -> this.relatedArtifact
+        "freeToShare" -> this.freeToShare
+        "component" -> this.component
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

@@ -24,11 +24,43 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.GoalSerializer
 import dev.ohs.fhir.model.r5.serializers.GoalTargetSerializer
 import dev.ohs.fhir.model.r5.terminologies.GoalLifecycleStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val goalElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "lifecycleStatus",
+    "achievementStatus",
+    "category",
+    "continuous",
+    "priority",
+    "description",
+    "subject",
+    "start",
+    "target",
+    "statusDate",
+    "statusReason",
+    "source",
+    "addresses",
+    "note",
+    "outcome",
+  )
+
+private val goalTargetElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "measure", "detail", "due")
 
 /**
  * Describes the intended objective(s) for a patient, group or organization care, for example,
@@ -241,6 +273,39 @@ public data class Goal(
    */
   public val outcome: List<CodeableReference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Goal"
+
+  override fun elementNames(): List<kotlin.String> = goalElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "lifecycleStatus" -> this.lifecycleStatus
+      "achievementStatus" -> this.achievementStatus
+      "category" -> this.category
+      "continuous" -> this.continuous
+      "priority" -> this.priority
+      "description" -> this.description
+      "subject" -> this.subject
+      "start" -> this.start
+      "target" -> this.target
+      "statusDate" -> this.statusDate
+      "statusReason" -> this.statusReason
+      "source" -> this.source
+      "addresses" -> this.addresses
+      "note" -> this.note
+      "outcome" -> this.outcome
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -331,6 +396,21 @@ public data class Goal(
     /** Indicates either the date or the duration after start by which the goal should be met. */
     public val due: Due? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Goal.target"
+
+    override fun elementNames(): List<kotlin.String> = goalTargetElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "measure" -> this.measure
+        "detail" -> this.detail
+        "due" -> this.due
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

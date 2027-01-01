@@ -22,11 +22,23 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.ProductShelfLifeSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val productShelfLifeElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "period",
+    "specialPrecautionsForStorage",
+  )
 
 /**
  * Base StructureDefinition for ProductShelfLife Type: The shelf-life and storage information for a
@@ -93,6 +105,22 @@ public data class ProductShelfLife(
    */
   public val specialPrecautionsForStorage: List<CodeableConcept> = listOf(),
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): String = "ProductShelfLife"
+
+  override fun elementNames(): List<String> = productShelfLifeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "period" -> this.period
+      "specialPrecautionsForStorage" -> this.specialPrecautionsForStorage
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type.toBuilder(), period.toBuilder())
     builder.id = id

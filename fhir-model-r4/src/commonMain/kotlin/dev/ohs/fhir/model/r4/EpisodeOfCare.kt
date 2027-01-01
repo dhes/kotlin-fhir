@@ -25,12 +25,43 @@ import dev.ohs.fhir.model.r4.serializers.EpisodeOfCareDiagnosisSerializer
 import dev.ohs.fhir.model.r4.serializers.EpisodeOfCareSerializer
 import dev.ohs.fhir.model.r4.serializers.EpisodeOfCareStatusHistorySerializer
 import dev.ohs.fhir.model.r4.terminologies.EpisodeOfCareStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val episodeOfCareElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "statusHistory",
+    "type",
+    "diagnosis",
+    "patient",
+    "managingOrganization",
+    "period",
+    "referralRequest",
+    "careManager",
+    "team",
+    "account",
+  )
+
+private val episodeOfCareStatusHistoryElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "status", "period")
+
+private val episodeOfCareDiagnosisElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "condition", "role", "rank")
 
 /**
  * An association between a patient and an organization / healthcare provider(s) during which time
@@ -185,6 +216,35 @@ public data class EpisodeOfCare(
    */
   public val account: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "EpisodeOfCare"
+
+  override fun elementNames(): List<String> = episodeOfCareElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "statusHistory" -> this.statusHistory
+      "type" -> this.type
+      "diagnosis" -> this.diagnosis
+      "patient" -> this.patient
+      "managingOrganization" -> this.managingOrganization
+      "period" -> this.period
+      "referralRequest" -> this.referralRequest
+      "careManager" -> this.careManager
+      "team" -> this.team
+      "account" -> this.account
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -260,6 +320,20 @@ public data class EpisodeOfCare(
     /** The period during this EpisodeOfCare that the specific status applied. */
     public val period: Period,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "EpisodeOfCare.statusHistory"
+
+    override fun elementNames(): List<String> = episodeOfCareStatusHistoryElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "status" -> this.status
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -382,6 +456,21 @@ public data class EpisodeOfCare(
     /** Ranking of the diagnosis (for each role type). */
     public val rank: PositiveInt? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "EpisodeOfCare.diagnosis"
+
+    override fun elementNames(): List<String> = episodeOfCareDiagnosisElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "condition" -> this.condition
+        "role" -> this.role
+        "rank" -> this.rank
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(condition.toBuilder())
       builder.id = id

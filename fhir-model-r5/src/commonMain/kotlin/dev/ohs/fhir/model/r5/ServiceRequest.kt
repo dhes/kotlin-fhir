@@ -28,12 +28,67 @@ import dev.ohs.fhir.model.r5.serializers.ServiceRequestSerializer
 import dev.ohs.fhir.model.r5.terminologies.RequestIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val serviceRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "requisition",
+    "status",
+    "intent",
+    "category",
+    "priority",
+    "doNotPerform",
+    "code",
+    "orderDetail",
+    "quantity",
+    "subject",
+    "focus",
+    "encounter",
+    "occurrence",
+    "asNeeded",
+    "authoredOn",
+    "requester",
+    "performerType",
+    "performer",
+    "location",
+    "reason",
+    "insurance",
+    "supportingInfo",
+    "specimen",
+    "bodySite",
+    "bodyStructure",
+    "note",
+    "patientInstruction",
+    "relevantHistory",
+  )
+
+private val serviceRequestOrderDetailElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "parameterFocus", "parameter")
+
+private val serviceRequestOrderDetailParameterElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
+
+private val serviceRequestPatientInstructionElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "instruction")
 
 /**
  * A record of a request for service such as diagnostic investigations, treatments, or operations to
@@ -373,6 +428,56 @@ public data class ServiceRequest(
    */
   public val relevantHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "ServiceRequest"
+
+  override fun elementNames(): List<String> = serviceRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "requisition" -> this.requisition
+      "status" -> this.status
+      "intent" -> this.intent
+      "category" -> this.category
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "code" -> this.code
+      "orderDetail" -> this.orderDetail
+      "quantity" -> this.quantity
+      "subject" -> this.subject
+      "focus" -> this.focus
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "asNeeded" -> this.asNeeded
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "performerType" -> this.performerType
+      "performer" -> this.performer
+      "location" -> this.location
+      "reason" -> this.reason
+      "insurance" -> this.insurance
+      "supportingInfo" -> this.supportingInfo
+      "specimen" -> this.specimen
+      "bodySite" -> this.bodySite
+      "bodyStructure" -> this.bodyStructure
+      "note" -> this.note
+      "patientInstruction" -> this.patientInstruction
+      "relevantHistory" -> this.relevantHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -471,6 +576,20 @@ public data class ServiceRequest(
     /** The parameter details for the service being requested. */
     public val parameter: List<Parameter>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ServiceRequest.orderDetail"
+
+    override fun elementNames(): List<String> = serviceRequestOrderDetailElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "parameterFocus" -> this.parameterFocus
+        "parameter" -> this.parameter
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(parameter.toBuilderList())
       builder.id = id
@@ -534,6 +653,20 @@ public data class ServiceRequest(
        */
       public val `value`: Value,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "ServiceRequest.orderDetail.parameter"
+
+      override fun elementNames(): List<String> = serviceRequestOrderDetailParameterElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -766,6 +899,19 @@ public data class ServiceRequest(
     /** Instructions in terms that are understood by the patient or consumer. */
     public val instruction: Instruction? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ServiceRequest.patientInstruction"
+
+    override fun elementNames(): List<String> = serviceRequestPatientInstructionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "instruction" -> this.instruction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

@@ -24,11 +24,39 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.DocumentManifestRelatedSerializer
 import dev.ohs.fhir.model.r4.serializers.DocumentManifestSerializer
 import dev.ohs.fhir.model.r4.terminologies.DocumentReferenceStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val documentManifestElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "masterIdentifier",
+    "identifier",
+    "status",
+    "type",
+    "subject",
+    "created",
+    "author",
+    "recipient",
+    "source",
+    "description",
+    "content",
+    "related",
+  )
+
+private val documentManifestRelatedElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "ref")
 
 /**
  * A collection of documents compiled for a purpose together with metadata that applies to the
@@ -215,6 +243,35 @@ public data class DocumentManifest(
    */
   public val related: List<Related> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "DocumentManifest"
+
+  override fun elementNames(): List<kotlin.String> = documentManifestElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "masterIdentifier" -> this.masterIdentifier
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "subject" -> this.subject
+      "created" -> this.created
+      "author" -> this.author
+      "recipient" -> this.recipient
+      "source" -> this.source
+      "description" -> this.description
+      "content" -> this.content
+      "related" -> this.related
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -297,6 +354,20 @@ public data class DocumentManifest(
      */
     public val ref: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DocumentManifest.related"
+
+    override fun elementNames(): List<kotlin.String> = documentManifestRelatedElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "ref" -> this.ref
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

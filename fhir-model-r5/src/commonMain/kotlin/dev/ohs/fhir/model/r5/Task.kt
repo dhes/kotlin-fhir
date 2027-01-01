@@ -29,11 +29,69 @@ import dev.ohs.fhir.model.r5.serializers.TaskSerializer
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.TaskIntent
 import dev.ohs.fhir.model.r5.terminologies.TaskStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val taskElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "groupIdentifier",
+    "partOf",
+    "status",
+    "statusReason",
+    "businessStatus",
+    "intent",
+    "priority",
+    "doNotPerform",
+    "code",
+    "description",
+    "focus",
+    "for",
+    "encounter",
+    "requestedPeriod",
+    "executionPeriod",
+    "authoredOn",
+    "lastModified",
+    "requester",
+    "requestedPerformer",
+    "owner",
+    "performer",
+    "location",
+    "reason",
+    "insurance",
+    "note",
+    "relevantHistory",
+    "restriction",
+    "input",
+    "output",
+  )
+
+private val taskPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val taskRestrictionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "repetitions", "period", "recipient")
+
+private val taskInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val taskOutputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /** A task to be performed. */
 @Serializable(with = TaskSerializer::class)
@@ -331,6 +389,56 @@ public data class Task(
   /** Outputs produced by the Task. */
   public val output: List<Output> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Task"
+
+  override fun elementNames(): List<kotlin.String> = taskElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "groupIdentifier" -> this.groupIdentifier
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "businessStatus" -> this.businessStatus
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "code" -> this.code
+      "description" -> this.description
+      "focus" -> this.focus
+      "for" -> this.`for`
+      "encounter" -> this.encounter
+      "requestedPeriod" -> this.requestedPeriod
+      "executionPeriod" -> this.executionPeriod
+      "authoredOn" -> this.authoredOn
+      "lastModified" -> this.lastModified
+      "requester" -> this.requester
+      "requestedPerformer" -> this.requestedPerformer
+      "owner" -> this.owner
+      "performer" -> this.performer
+      "location" -> this.location
+      "reason" -> this.reason
+      "insurance" -> this.insurance
+      "note" -> this.note
+      "relevantHistory" -> this.relevantHistory
+      "restriction" -> this.restriction
+      "input" -> this.input
+      "output" -> this.output
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -424,6 +532,20 @@ public data class Task(
     /** The actor or entity who performed the task. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Task.performer"
+
+    override fun elementNames(): List<kotlin.String> = taskPerformerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -559,6 +681,21 @@ public data class Task(
      */
     public val recipient: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Task.restriction"
+
+    override fun elementNames(): List<kotlin.String> = taskRestrictionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "repetitions" -> this.repetitions
+        "period" -> this.period
+        "recipient" -> this.recipient
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -700,6 +837,20 @@ public data class Task(
     /** The value of the input parameter as a basic type. */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Task.input"
+
+    override fun elementNames(): List<kotlin.String> = taskInputElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -1173,6 +1324,20 @@ public data class Task(
     /** The value of the Output parameter as a basic type. */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Task.output"
+
+    override fun elementNames(): List<kotlin.String> = taskOutputElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

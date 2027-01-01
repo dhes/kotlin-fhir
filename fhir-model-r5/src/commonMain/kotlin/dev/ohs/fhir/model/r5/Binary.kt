@@ -22,10 +22,15 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.BinarySerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
+import kotlin.collections.List
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val binaryElementNames: List<String> =
+  listOf("id", "meta", "implicitRules", "language", "contentType", "securityContext", "data")
 
 /**
  * A resource that represents the data of a single raw artifact as digital content accessible in its
@@ -103,6 +108,22 @@ public data class Binary(
    */
   public val `data`: Base64Binary? = null,
 ) : Resource() {
+  override fun fhirType(): String = "Binary"
+
+  override fun elementNames(): List<String> = binaryElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "contentType" -> this.contentType
+      "securityContext" -> this.securityContext
+      "data" -> this.`data`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(contentType.toBuilder())
     builder.id = id

@@ -25,11 +25,56 @@ import dev.ohs.fhir.model.r5.serializers.InvoiceLineItemSerializer
 import dev.ohs.fhir.model.r5.serializers.InvoiceParticipantSerializer
 import dev.ohs.fhir.model.r5.serializers.InvoiceSerializer
 import dev.ohs.fhir.model.r5.terminologies.InvoiceStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val invoiceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "cancelledReason",
+    "type",
+    "subject",
+    "recipient",
+    "date",
+    "creation",
+    "period",
+    "participant",
+    "issuer",
+    "account",
+    "lineItem",
+    "totalPriceComponent",
+    "totalNet",
+    "totalGross",
+    "paymentTerms",
+    "note",
+  )
+
+private val invoiceParticipantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "role", "actor")
+
+private val invoiceLineItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "serviced",
+    "chargeItem",
+    "priceComponent",
+  )
 
 /**
  * Invoice containing collected ChargeItems from an Account with calculated individual and total
@@ -229,6 +274,41 @@ public data class Invoice(
   /** Comments made about the invoice by the issuer, subject, or other participants. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Invoice"
+
+  override fun elementNames(): List<kotlin.String> = invoiceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "cancelledReason" -> this.cancelledReason
+      "type" -> this.type
+      "subject" -> this.subject
+      "recipient" -> this.recipient
+      "date" -> this.date
+      "creation" -> this.creation
+      "period" -> this.period
+      "participant" -> this.participant
+      "issuer" -> this.issuer
+      "account" -> this.account
+      "lineItem" -> this.lineItem
+      "totalPriceComponent" -> this.totalPriceComponent
+      "totalNet" -> this.totalNet
+      "totalGross" -> this.totalGross
+      "paymentTerms" -> this.paymentTerms
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -308,6 +388,20 @@ public data class Invoice(
     /** The device, practitioner, etc. who performed or participated in the service. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Invoice.participant"
+
+    override fun elementNames(): List<kotlin.String> = invoiceParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -441,6 +535,22 @@ public data class Invoice(
      */
     public val priceComponent: List<MonetaryComponent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Invoice.lineItem"
+
+    override fun elementNames(): List<kotlin.String> = invoiceLineItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "sequence" -> this.sequence
+        "serviced" -> this.serviced
+        "chargeItem" -> this.chargeItem
+        "priceComponent" -> this.priceComponent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(chargeItem)
       builder.id = id

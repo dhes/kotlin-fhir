@@ -24,12 +24,47 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.ResearchSubjectProgressSerializer
 import dev.ohs.fhir.model.r5.serializers.ResearchSubjectSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val researchSubjectElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "progress",
+    "period",
+    "study",
+    "subject",
+    "assignedComparisonGroup",
+    "actualComparisonGroup",
+    "consent",
+  )
+
+private val researchSubjectProgressElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "subjectState",
+    "milestone",
+    "reason",
+    "startDate",
+    "endDate",
+  )
 
 /**
  * A ResearchSubject is a participant or object which is the recipient of investigative activities
@@ -171,6 +206,32 @@ public data class ResearchSubject(
   /** A record of the patient's informed agreement to participate in the study. */
   public val consent: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "ResearchSubject"
+
+  override fun elementNames(): List<String> = researchSubjectElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "progress" -> this.progress
+      "period" -> this.period
+      "study" -> this.study
+      "subject" -> this.subject
+      "assignedComparisonGroup" -> this.assignedComparisonGroup
+      "actualComparisonGroup" -> this.actualComparisonGroup
+      "consent" -> this.consent
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -259,6 +320,24 @@ public data class ResearchSubject(
     /** The date when the state ended. */
     public val endDate: DateTime? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ResearchSubject.progress"
+
+    override fun elementNames(): List<String> = researchSubjectProgressElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "subjectState" -> this.subjectState
+        "milestone" -> this.milestone
+        "reason" -> this.reason
+        "startDate" -> this.startDate
+        "endDate" -> this.endDate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

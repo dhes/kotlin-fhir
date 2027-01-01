@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.UuidSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val uuidElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for uuid type: A UUID, represented as a URI */
 @Serializable(with = UuidSerializer::class)
@@ -49,6 +52,18 @@ public data class Uuid(
   /** Primitive value for uuid */
   override val `value`: String? = null,
 ) : Uri(id, extension, `value`) {
+  override fun fhirType(): String = "uuid"
+
+  override fun elementNames(): List<String> = uuidElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

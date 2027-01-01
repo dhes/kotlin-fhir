@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.MetaSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val metaElementNames: List<String> =
+  listOf("id", "extension", "versionId", "lastUpdated", "source", "profile", "security", "tag")
 
 /**
  * Meta Type: The metadata about a resource. This is content in the resource that is maintained by
@@ -114,6 +118,23 @@ public data class Meta(
    */
   public val tag: List<Coding> = listOf(),
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "Meta"
+
+  override fun elementNames(): List<String> = metaElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "versionId" -> this.versionId
+      "lastUpdated" -> this.lastUpdated
+      "source" -> this.source
+      "profile" -> this.profile
+      "security" -> this.security
+      "tag" -> this.tag
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

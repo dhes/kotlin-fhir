@@ -37,10 +37,86 @@ import dev.ohs.fhir.model.r4b.terminologies.DiscriminatorType
 import dev.ohs.fhir.model.r4b.terminologies.PropertyRepresentation
 import dev.ohs.fhir.model.r4b.terminologies.ReferenceVersionRules
 import dev.ohs.fhir.model.r4b.terminologies.SlicingRules
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val elementDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "path",
+    "representation",
+    "sliceName",
+    "sliceIsConstraining",
+    "label",
+    "code",
+    "slicing",
+    "short",
+    "definition",
+    "comment",
+    "requirements",
+    "alias",
+    "min",
+    "max",
+    "base",
+    "contentReference",
+    "type",
+    "defaultValue",
+    "meaningWhenMissing",
+    "orderMeaning",
+    "fixed",
+    "pattern",
+    "example",
+    "minValue",
+    "maxValue",
+    "maxLength",
+    "condition",
+    "constraint",
+    "mustSupport",
+    "isModifier",
+    "isModifierReason",
+    "isSummary",
+    "binding",
+    "mapping",
+  )
+
+private val elementDefinitionSlicingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "discriminator", "description", "ordered", "rules")
+
+private val elementDefinitionSlicingDiscriminatorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "type", "path")
+
+private val elementDefinitionBaseElementNames: List<kotlin.String> =
+  listOf("id", "extension", "path", "min", "max")
+
+private val elementDefinitionTypeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "code", "profile", "targetProfile", "aggregation", "versioning")
+
+private val elementDefinitionExampleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "label", "value")
+
+private val elementDefinitionConstraintElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "key",
+    "requirements",
+    "severity",
+    "human",
+    "expression",
+    "xpath",
+    "source",
+  )
+
+private val elementDefinitionBindingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "strength", "description", "valueSet")
+
+private val elementDefinitionMappingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "identity", "language", "map", "comment")
 
 /**
  * Base StructureDefinition for ElementDefinition Type: Captures constraints on each element within
@@ -422,6 +498,52 @@ public data class ElementDefinition(
    */
   public val mapping: List<Mapping> = listOf(),
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "ElementDefinition"
+
+  override fun elementNames(): List<kotlin.String> = elementDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "path" -> this.path
+      "representation" -> this.representation
+      "sliceName" -> this.sliceName
+      "sliceIsConstraining" -> this.sliceIsConstraining
+      "label" -> this.label
+      "code" -> this.code
+      "slicing" -> this.slicing
+      "short" -> this.short
+      "definition" -> this.definition
+      "comment" -> this.comment
+      "requirements" -> this.requirements
+      "alias" -> this.alias
+      "min" -> this.min
+      "max" -> this.max
+      "base" -> this.base
+      "contentReference" -> this.contentReference
+      "type" -> this.type
+      "defaultValue" -> this.defaultValue
+      "meaningWhenMissing" -> this.meaningWhenMissing
+      "orderMeaning" -> this.orderMeaning
+      "fixed" -> this.fixed
+      "pattern" -> this.pattern
+      "example" -> this.example
+      "minValue" -> this.minValue
+      "maxValue" -> this.maxValue
+      "maxLength" -> this.maxLength
+      "condition" -> this.condition
+      "constraint" -> this.constraint
+      "mustSupport" -> this.mustSupport
+      "isModifier" -> this.isModifier
+      "isModifierReason" -> this.isModifierReason
+      "isSummary" -> this.isSummary
+      "binding" -> this.binding
+      "mapping" -> this.mapping
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(path.toBuilder())
     builder.id = id
@@ -527,6 +649,21 @@ public data class ElementDefinition(
      */
     public val rules: Enumeration<SlicingRules>,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.slicing"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionSlicingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "discriminator" -> this.discriminator
+        "description" -> this.description
+        "ordered" -> this.ordered
+        "rules" -> this.rules
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(rules)
       builder.id = id
@@ -573,6 +710,20 @@ public data class ElementDefinition(
        */
       public val path: String,
     ) : Element(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ElementDefinition.slicing.discriminator"
+
+      override fun elementNames(): List<kotlin.String> =
+        elementDefinitionSlicingDiscriminatorElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "type" -> this.type
+          "path" -> this.path
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -749,6 +900,20 @@ public data class ElementDefinition(
      */
     public val max: String,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.base"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionBaseElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "path" -> this.path
+        "min" -> this.min
+        "max" -> this.max
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(path.toBuilder(), min.toBuilder(), max.toBuilder())
       builder.id = id
@@ -885,6 +1050,22 @@ public data class ElementDefinition(
      */
     public val versioning: Enumeration<ReferenceVersionRules>? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.type"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionTypeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "code" -> this.code
+        "profile" -> this.profile
+        "targetProfile" -> this.targetProfile
+        "aggregation" -> this.aggregation
+        "versioning" -> this.versioning
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -1017,6 +1198,19 @@ public data class ElementDefinition(
      */
     public val `value`: Value,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.example"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionExampleElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "label" -> this.label
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -1474,6 +1668,24 @@ public data class ElementDefinition(
      */
     public val source: Canonical? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.constraint"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionConstraintElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "key" -> this.key
+        "requirements" -> this.requirements
+        "severity" -> this.severity
+        "human" -> this.human
+        "expression" -> this.expression
+        "xpath" -> this.xpath
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -1620,6 +1832,20 @@ public data class ElementDefinition(
      */
     public val valueSet: Canonical? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.binding"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionBindingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "strength" -> this.strength
+        "description" -> this.description
+        "valueSet" -> this.valueSet
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(strength)
       builder.id = id
@@ -1722,6 +1948,21 @@ public data class ElementDefinition(
     /** Comments that provide information about the mapping or its use. */
     public val comment: String? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ElementDefinition.mapping"
+
+    override fun elementNames(): List<kotlin.String> = elementDefinitionMappingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "identity" -> this.identity
+        "language" -> this.language
+        "map" -> this.map
+        "comment" -> this.comment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(identity.toBuilder(), map.toBuilder())
       builder.id = id

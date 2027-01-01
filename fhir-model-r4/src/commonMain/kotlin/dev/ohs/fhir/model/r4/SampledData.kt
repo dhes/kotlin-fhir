@@ -22,10 +22,24 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.SampledDataSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val sampledDataElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "origin",
+    "period",
+    "factor",
+    "lowerLimit",
+    "upperLimit",
+    "dimensions",
+    "data",
+  )
 
 /**
  * Base StructureDefinition for SampledData Type: A series of measurements taken by a device, with
@@ -96,6 +110,24 @@ public data class SampledData(
    */
   public val `data`: String? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "SampledData"
+
+  override fun elementNames(): List<kotlin.String> = sampledDataElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "origin" -> this.origin
+      "period" -> this.period
+      "factor" -> this.factor
+      "lowerLimit" -> this.lowerLimit
+      "upperLimit" -> this.upperLimit
+      "dimensions" -> this.dimensions
+      "data" -> this.`data`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(origin.toBuilder(), period.toBuilder(), dimensions.toBuilder())
     builder.id = id

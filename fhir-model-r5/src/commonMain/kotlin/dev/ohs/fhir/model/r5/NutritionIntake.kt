@@ -26,12 +26,65 @@ import dev.ohs.fhir.model.r5.serializers.NutritionIntakeIngredientLabelSerialize
 import dev.ohs.fhir.model.r5.serializers.NutritionIntakePerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.NutritionIntakeSerializer
 import dev.ohs.fhir.model.r5.terminologies.EventStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val nutritionIntakeElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "partOf",
+    "status",
+    "statusReason",
+    "code",
+    "subject",
+    "encounter",
+    "occurrence",
+    "recorded",
+    "reported",
+    "consumedItem",
+    "ingredientLabel",
+    "performer",
+    "location",
+    "derivedFrom",
+    "reason",
+    "note",
+  )
+
+private val nutritionIntakeConsumedItemElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "nutritionProduct",
+    "schedule",
+    "amount",
+    "rate",
+    "notConsumed",
+    "notConsumedReason",
+  )
+
+private val nutritionIntakeIngredientLabelElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "nutrient", "amount")
+
+private val nutritionIntakePerformerElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
 
 /**
  * A record of food or fluid that is being consumed by a patient. A NutritionIntake may indicate
@@ -235,6 +288,43 @@ public data class NutritionIntake(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "NutritionIntake"
+
+  override fun elementNames(): List<String> = nutritionIntakeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "recorded" -> this.recorded
+      "reported" -> this.reported
+      "consumedItem" -> this.consumedItem
+      "ingredientLabel" -> this.ingredientLabel
+      "performer" -> this.performer
+      "location" -> this.location
+      "derivedFrom" -> this.derivedFrom
+      "reason" -> this.reason
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -337,6 +427,25 @@ public data class NutritionIntake(
     /** Document the reason the food or fluid was not consumed, such as refused, held, etc. */
     public val notConsumedReason: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "NutritionIntake.consumedItem"
+
+    override fun elementNames(): List<String> = nutritionIntakeConsumedItemElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "nutritionProduct" -> this.nutritionProduct
+        "schedule" -> this.schedule
+        "amount" -> this.amount
+        "rate" -> this.rate
+        "notConsumed" -> this.notConsumed
+        "notConsumedReason" -> this.notConsumedReason
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder(), nutritionProduct.toBuilder())
       builder.id = id
@@ -487,6 +596,20 @@ public data class NutritionIntake(
     /** Total amount of nutrient consumed. */
     public val amount: Quantity,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "NutritionIntake.ingredientLabel"
+
+    override fun elementNames(): List<String> = nutritionIntakeIngredientLabelElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "nutrient" -> this.nutrient
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(nutrient.toBuilder(), amount.toBuilder())
       builder.id = id
@@ -600,6 +723,20 @@ public data class NutritionIntake(
     /** Who performed the intake. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "NutritionIntake.performer"
+
+    override fun elementNames(): List<String> = nutritionIntakePerformerElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id

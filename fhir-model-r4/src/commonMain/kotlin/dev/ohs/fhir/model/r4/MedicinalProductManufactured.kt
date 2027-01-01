@@ -22,12 +22,32 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductManufacturedSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductManufacturedElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "manufacturedDoseForm",
+    "unitOfPresentation",
+    "quantity",
+    "manufacturer",
+    "ingredient",
+    "physicalCharacteristics",
+    "otherCharacteristics",
+  )
 
 /** The manufactured item as contained in the packaged medicinal product. */
 @Serializable(with = MedicinalProductManufacturedSerializer::class)
@@ -147,6 +167,30 @@ public data class MedicinalProductManufactured(
   /** Other codeable characteristics. */
   public val otherCharacteristics: List<CodeableConcept> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicinalProductManufactured"
+
+  override fun elementNames(): List<String> = medicinalProductManufacturedElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "manufacturedDoseForm" -> this.manufacturedDoseForm
+      "unitOfPresentation" -> this.unitOfPresentation
+      "quantity" -> this.quantity
+      "manufacturer" -> this.manufacturer
+      "ingredient" -> this.ingredient
+      "physicalCharacteristics" -> this.physicalCharacteristics
+      "otherCharacteristics" -> this.otherCharacteristics
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(manufacturedDoseForm.toBuilder(), quantity.toBuilder())
     builder.id = id

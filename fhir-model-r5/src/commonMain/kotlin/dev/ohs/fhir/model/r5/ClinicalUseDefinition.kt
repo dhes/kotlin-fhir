@@ -30,12 +30,96 @@ import dev.ohs.fhir.model.r5.serializers.ClinicalUseDefinitionSerializer
 import dev.ohs.fhir.model.r5.serializers.ClinicalUseDefinitionUndesirableEffectSerializer
 import dev.ohs.fhir.model.r5.serializers.ClinicalUseDefinitionWarningSerializer
 import dev.ohs.fhir.model.r5.terminologies.ClinicalUseDefinitionType
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val clinicalUseDefinitionElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "category",
+    "subject",
+    "status",
+    "contraindication",
+    "indication",
+    "interaction",
+    "population",
+    "library",
+    "undesirableEffect",
+    "warning",
+  )
+
+private val clinicalUseDefinitionContraindicationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "diseaseSymptomProcedure",
+    "diseaseStatus",
+    "comorbidity",
+    "indication",
+    "applicability",
+    "otherTherapy",
+  )
+
+private val clinicalUseDefinitionContraindicationOtherTherapyElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "relationshipType", "treatment")
+
+private val clinicalUseDefinitionIndicationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "diseaseSymptomProcedure",
+    "diseaseStatus",
+    "comorbidity",
+    "intendedEffect",
+    "duration",
+    "undesirableEffect",
+    "applicability",
+    "otherTherapy",
+  )
+
+private val clinicalUseDefinitionInteractionElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "interactant",
+    "type",
+    "effect",
+    "incidence",
+    "management",
+  )
+
+private val clinicalUseDefinitionInteractionInteractantElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "item")
+
+private val clinicalUseDefinitionUndesirableEffectElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "symptomConditionEffect",
+    "classification",
+    "frequencyOfOccurrence",
+  )
+
+private val clinicalUseDefinitionWarningElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "description", "code")
 
 /**
  * A single issue - either an indication, contraindication, interaction or an undesirable effect for
@@ -177,6 +261,35 @@ public data class ClinicalUseDefinition(
    */
   public val warning: Warning? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "ClinicalUseDefinition"
+
+  override fun elementNames(): List<String> = clinicalUseDefinitionElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "category" -> this.category
+      "subject" -> this.subject
+      "status" -> this.status
+      "contraindication" -> this.contraindication
+      "indication" -> this.indication
+      "interaction" -> this.interaction
+      "population" -> this.population
+      "library" -> this.library
+      "undesirableEffect" -> this.undesirableEffect
+      "warning" -> this.warning
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id
@@ -266,6 +379,24 @@ public data class ClinicalUseDefinition(
      */
     public val otherTherapy: List<OtherTherapy> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ClinicalUseDefinition.contraindication"
+
+    override fun elementNames(): List<String> = clinicalUseDefinitionContraindicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "diseaseSymptomProcedure" -> this.diseaseSymptomProcedure
+        "diseaseStatus" -> this.diseaseStatus
+        "comorbidity" -> this.comorbidity
+        "indication" -> this.indication
+        "applicability" -> this.applicability
+        "otherTherapy" -> this.otherTherapy
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -334,6 +465,21 @@ public data class ClinicalUseDefinition(
        */
       public val treatment: CodeableReference,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "ClinicalUseDefinition.contraindication.otherTherapy"
+
+      override fun elementNames(): List<String> =
+        clinicalUseDefinitionContraindicationOtherTherapyElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "relationshipType" -> this.relationshipType
+          "treatment" -> this.treatment
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(relationshipType.toBuilder(), treatment.toBuilder())
         builder.id = id
@@ -567,6 +713,26 @@ public data class ClinicalUseDefinition(
      */
     public val otherTherapy: List<Contraindication.OtherTherapy> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ClinicalUseDefinition.indication"
+
+    override fun elementNames(): List<String> = clinicalUseDefinitionIndicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "diseaseSymptomProcedure" -> this.diseaseSymptomProcedure
+        "diseaseStatus" -> this.diseaseStatus
+        "comorbidity" -> this.comorbidity
+        "intendedEffect" -> this.intendedEffect
+        "duration" -> this.duration
+        "undesirableEffect" -> this.undesirableEffect
+        "applicability" -> this.applicability
+        "otherTherapy" -> this.otherTherapy
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -762,6 +928,23 @@ public data class ClinicalUseDefinition(
     /** Actions for managing the interaction. */
     public val management: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ClinicalUseDefinition.interaction"
+
+    override fun elementNames(): List<String> = clinicalUseDefinitionInteractionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "interactant" -> this.interactant
+        "type" -> this.type
+        "effect" -> this.effect
+        "incidence" -> this.incidence
+        "management" -> this.management
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -820,6 +1003,20 @@ public data class ClinicalUseDefinition(
        */
       public val item: Item,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "ClinicalUseDefinition.interaction.interactant"
+
+      override fun elementNames(): List<String> =
+        clinicalUseDefinitionInteractionInteractantElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "item" -> this.item
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(item)
         builder.id = id
@@ -1035,6 +1232,21 @@ public data class ClinicalUseDefinition(
     /** How often the effect is seen. */
     public val frequencyOfOccurrence: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ClinicalUseDefinition.undesirableEffect"
+
+    override fun elementNames(): List<String> = clinicalUseDefinitionUndesirableEffectElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "symptomConditionEffect" -> this.symptomConditionEffect
+        "classification" -> this.classification
+        "frequencyOfOccurrence" -> this.frequencyOfOccurrence
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1157,6 +1369,20 @@ public data class ClinicalUseDefinition(
     /** A coded or unformatted textual definition of this warning. */
     public val code: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ClinicalUseDefinition.warning"
+
+    override fun elementNames(): List<String> = clinicalUseDefinitionWarningElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "code" -> this.code
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

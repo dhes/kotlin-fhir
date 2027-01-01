@@ -26,11 +26,65 @@ import dev.ohs.fhir.model.r4b.serializers.HealthcareServiceEligibilitySerializer
 import dev.ohs.fhir.model.r4b.serializers.HealthcareServiceNotAvailableSerializer
 import dev.ohs.fhir.model.r4b.serializers.HealthcareServiceSerializer
 import dev.ohs.fhir.model.r4b.terminologies.DaysOfWeek
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val healthcareServiceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "providedBy",
+    "category",
+    "type",
+    "specialty",
+    "location",
+    "name",
+    "comment",
+    "extraDetails",
+    "photo",
+    "telecom",
+    "coverageArea",
+    "serviceProvisionCode",
+    "eligibility",
+    "program",
+    "characteristic",
+    "communication",
+    "referralMethod",
+    "appointmentRequired",
+    "availableTime",
+    "notAvailable",
+    "availabilityExceptions",
+    "endpoint",
+  )
+
+private val healthcareServiceEligibilityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "comment")
+
+private val healthcareServiceAvailableTimeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "daysOfWeek",
+    "allDay",
+    "availableStartTime",
+    "availableEndTime",
+  )
+
+private val healthcareServiceNotAvailableElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "during")
 
 /** The details of a healthcare service available at a location. */
 @Serializable(with = HealthcareServiceSerializer::class)
@@ -265,6 +319,47 @@ public data class HealthcareService(
    */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "HealthcareService"
+
+  override fun elementNames(): List<kotlin.String> = healthcareServiceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "providedBy" -> this.providedBy
+      "category" -> this.category
+      "type" -> this.type
+      "specialty" -> this.specialty
+      "location" -> this.location
+      "name" -> this.name
+      "comment" -> this.comment
+      "extraDetails" -> this.extraDetails
+      "photo" -> this.photo
+      "telecom" -> this.telecom
+      "coverageArea" -> this.coverageArea
+      "serviceProvisionCode" -> this.serviceProvisionCode
+      "eligibility" -> this.eligibility
+      "program" -> this.program
+      "characteristic" -> this.characteristic
+      "communication" -> this.communication
+      "referralMethod" -> this.referralMethod
+      "appointmentRequired" -> this.appointmentRequired
+      "availableTime" -> this.availableTime
+      "notAvailable" -> this.notAvailable
+      "availabilityExceptions" -> this.availabilityExceptions
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -359,6 +454,20 @@ public data class HealthcareService(
      */
     public val comment: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "HealthcareService.eligibility"
+
+    override fun elementNames(): List<kotlin.String> = healthcareServiceEligibilityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "comment" -> this.comment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -494,6 +603,22 @@ public data class HealthcareService(
      */
     public val availableEndTime: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "HealthcareService.availableTime"
+
+    override fun elementNames(): List<kotlin.String> = healthcareServiceAvailableTimeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "daysOfWeek" -> this.daysOfWeek
+        "allDay" -> this.allDay
+        "availableStartTime" -> this.availableStartTime
+        "availableEndTime" -> this.availableEndTime
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -627,6 +752,20 @@ public data class HealthcareService(
     /** Service is not available (seasonally or for a public holiday) from this date. */
     public val during: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "HealthcareService.notAvailable"
+
+    override fun elementNames(): List<kotlin.String> = healthcareServiceNotAvailableElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "during" -> this.during
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(description.toBuilder())
       builder.id = id

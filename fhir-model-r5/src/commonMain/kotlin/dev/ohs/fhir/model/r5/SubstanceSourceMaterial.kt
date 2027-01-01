@@ -28,11 +28,76 @@ import dev.ohs.fhir.model.r5.serializers.SubstanceSourceMaterialOrganismOrganism
 import dev.ohs.fhir.model.r5.serializers.SubstanceSourceMaterialOrganismSerializer
 import dev.ohs.fhir.model.r5.serializers.SubstanceSourceMaterialPartDescriptionSerializer
 import dev.ohs.fhir.model.r5.serializers.SubstanceSourceMaterialSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceSourceMaterialElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "sourceMaterialClass",
+    "sourceMaterialType",
+    "sourceMaterialState",
+    "organismId",
+    "organismName",
+    "parentSubstanceId",
+    "parentSubstanceName",
+    "countryOfOrigin",
+    "geographicalLocation",
+    "developmentStage",
+    "fractionDescription",
+    "organism",
+    "partDescription",
+  )
+
+private val substanceSourceMaterialFractionDescriptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "fraction", "materialType")
+
+private val substanceSourceMaterialOrganismElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "family",
+    "genus",
+    "species",
+    "intraspecificType",
+    "intraspecificDescription",
+    "author",
+    "hybrid",
+    "organismGeneral",
+  )
+
+private val substanceSourceMaterialOrganismAuthorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "authorType", "authorDescription")
+
+private val substanceSourceMaterialOrganismHybridElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "maternalOrganismId",
+    "maternalOrganismName",
+    "paternalOrganismId",
+    "paternalOrganismName",
+    "hybridType",
+  )
+
+private val substanceSourceMaterialOrganismOrganismGeneralElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "kingdom", "phylum", "class", "order")
+
+private val substanceSourceMaterialPartDescriptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "part", "partLocation")
 
 /**
  * Source material shall capture information on the taxonomic and anatomical origins as well as the
@@ -210,6 +275,36 @@ public data class SubstanceSourceMaterial(
   /** To do. */
   public val partDescription: List<PartDescription> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstanceSourceMaterial"
+
+  override fun elementNames(): List<kotlin.String> = substanceSourceMaterialElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "sourceMaterialClass" -> this.sourceMaterialClass
+      "sourceMaterialType" -> this.sourceMaterialType
+      "sourceMaterialState" -> this.sourceMaterialState
+      "organismId" -> this.organismId
+      "organismName" -> this.organismName
+      "parentSubstanceId" -> this.parentSubstanceId
+      "parentSubstanceName" -> this.parentSubstanceName
+      "countryOfOrigin" -> this.countryOfOrigin
+      "geographicalLocation" -> this.geographicalLocation
+      "developmentStage" -> this.developmentStage
+      "fractionDescription" -> this.fractionDescription
+      "organism" -> this.organism
+      "partDescription" -> this.partDescription
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -295,6 +390,21 @@ public data class SubstanceSourceMaterial(
      */
     public val materialType: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.fractionDescription"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceSourceMaterialFractionDescriptionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "fraction" -> this.fraction
+        "materialType" -> this.materialType
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -441,6 +551,26 @@ public data class SubstanceSourceMaterial(
     /** 4.9.13.7.1 Kingdom (Conditional). */
     public val organismGeneral: OrganismGeneral? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.organism"
+
+    override fun elementNames(): List<kotlin.String> = substanceSourceMaterialOrganismElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "family" -> this.family
+        "genus" -> this.genus
+        "species" -> this.species
+        "intraspecificType" -> this.intraspecificType
+        "intraspecificDescription" -> this.intraspecificDescription
+        "author" -> this.author
+        "hybrid" -> this.hybrid
+        "organismGeneral" -> this.organismGeneral
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -511,6 +641,21 @@ public data class SubstanceSourceMaterial(
        */
       public val authorDescription: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.organism.author"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSourceMaterialOrganismAuthorElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "authorType" -> this.authorType
+          "authorDescription" -> this.authorDescription
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -650,6 +795,24 @@ public data class SubstanceSourceMaterial(
       /** The hybrid type of an organism shall be specified. */
       public val hybridType: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.organism.hybrid"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSourceMaterialOrganismHybridElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "maternalOrganismId" -> this.maternalOrganismId
+          "maternalOrganismName" -> this.maternalOrganismName
+          "paternalOrganismId" -> this.paternalOrganismId
+          "paternalOrganismName" -> this.paternalOrganismName
+          "hybridType" -> this.hybridType
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -793,6 +956,23 @@ public data class SubstanceSourceMaterial(
       /** The order of an organism shall be specified,. */
       public val order: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.organism.organismGeneral"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSourceMaterialOrganismOrganismGeneralElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "kingdom" -> this.kingdom
+          "phylum" -> this.phylum
+          "class" -> this.`class`
+          "order" -> this.order
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1012,6 +1192,21 @@ public data class SubstanceSourceMaterial(
      */
     public val partLocation: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSourceMaterial.partDescription"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceSourceMaterialPartDescriptionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "part" -> this.part
+        "partLocation" -> this.partLocation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

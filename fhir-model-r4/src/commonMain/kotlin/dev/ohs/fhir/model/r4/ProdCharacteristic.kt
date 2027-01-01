@@ -22,10 +22,29 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.ProdCharacteristicSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val prodCharacteristicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "height",
+    "width",
+    "depth",
+    "weight",
+    "nominalVolume",
+    "externalDiameter",
+    "shape",
+    "color",
+    "imprint",
+    "image",
+    "scoring",
+  )
 
 /**
  * Base StructureDefinition for ProdCharacteristic Type: The marketing status describes the date
@@ -130,6 +149,29 @@ public data class ProdCharacteristic(
    */
   public val scoring: CodeableConcept? = null,
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "ProdCharacteristic"
+
+  override fun elementNames(): List<kotlin.String> = prodCharacteristicElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "height" -> this.height
+      "width" -> this.width
+      "depth" -> this.depth
+      "weight" -> this.weight
+      "nominalVolume" -> this.nominalVolume
+      "externalDiameter" -> this.externalDiameter
+      "shape" -> this.shape
+      "color" -> this.color
+      "imprint" -> this.imprint
+      "image" -> this.image
+      "scoring" -> this.scoring
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -24,11 +24,51 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.ImmunizationRecommendationRecommendationDateCriterionSerializer
 import dev.ohs.fhir.model.r4.serializers.ImmunizationRecommendationRecommendationSerializer
 import dev.ohs.fhir.model.r4.serializers.ImmunizationRecommendationSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val immunizationRecommendationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "patient",
+    "date",
+    "authority",
+    "recommendation",
+  )
+
+private val immunizationRecommendationRecommendationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "vaccineCode",
+    "targetDisease",
+    "contraindicatedVaccineCode",
+    "forecastStatus",
+    "forecastReason",
+    "dateCriterion",
+    "description",
+    "series",
+    "doseNumber",
+    "seriesDoses",
+    "supportingImmunization",
+    "supportingPatientInformation",
+  )
+
+private val immunizationRecommendationRecommendationDateCriterionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
 
 /**
  * A patient's point-in-time set of recommendations (i.e. forecasting) according to a published
@@ -144,6 +184,28 @@ public data class ImmunizationRecommendation(
   /** Vaccine administration recommendations. */
   public val recommendation: List<Recommendation>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ImmunizationRecommendation"
+
+  override fun elementNames(): List<kotlin.String> = immunizationRecommendationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "patient" -> this.patient
+      "date" -> this.date
+      "authority" -> this.authority
+      "recommendation" -> this.recommendation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -249,6 +311,31 @@ public data class ImmunizationRecommendation(
      */
     public val supportingPatientInformation: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImmunizationRecommendation.recommendation"
+
+    override fun elementNames(): List<kotlin.String> =
+      immunizationRecommendationRecommendationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "vaccineCode" -> this.vaccineCode
+        "targetDisease" -> this.targetDisease
+        "contraindicatedVaccineCode" -> this.contraindicatedVaccineCode
+        "forecastStatus" -> this.forecastStatus
+        "forecastReason" -> this.forecastReason
+        "dateCriterion" -> this.dateCriterion
+        "description" -> this.description
+        "series" -> this.series
+        "doseNumber" -> this.doseNumber
+        "seriesDoses" -> this.seriesDoses
+        "supportingImmunization" -> this.supportingImmunization
+        "supportingPatientInformation" -> this.supportingPatientInformation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(forecastStatus.toBuilder())
       builder.id = id
@@ -319,6 +406,22 @@ public data class ImmunizationRecommendation(
       /** The date whose meaning is specified by dateCriterion.code. */
       public val `value`: DateTime,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "ImmunizationRecommendation.recommendation.dateCriterion"
+
+      override fun elementNames(): List<kotlin.String> =
+        immunizationRecommendationRecommendationDateCriterionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder(), `value`.toBuilder())
         builder.id = id

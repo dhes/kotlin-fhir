@@ -24,11 +24,46 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.ActorDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.ExampleScenarioActorType
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val actorDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "type",
+    "documentation",
+    "reference",
+    "capabilities",
+    "derivedFrom",
+  )
 
 /**
  * The ActorDefinition resource is used to describe an actor - a human or an application that plays
@@ -323,6 +358,45 @@ public data class ActorDefinition(
    */
   public val derivedFrom: List<Canonical> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ActorDefinition"
+
+  override fun elementNames(): List<kotlin.String> = actorDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "type" -> this.type
+      "documentation" -> this.documentation
+      "reference" -> this.reference
+      "capabilities" -> this.capabilities
+      "derivedFrom" -> this.derivedFrom
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

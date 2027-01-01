@@ -26,11 +26,53 @@ import dev.ohs.fhir.model.r4.serializers.SubstanceReferenceInformationGeneElemen
 import dev.ohs.fhir.model.r4.serializers.SubstanceReferenceInformationGeneSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceReferenceInformationSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceReferenceInformationTargetSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceReferenceInformationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "comment",
+    "gene",
+    "geneElement",
+    "classification",
+    "target",
+  )
+
+private val substanceReferenceInformationGeneElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "geneSequenceOrigin", "gene", "source")
+
+private val substanceReferenceInformationGeneElementElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "element", "source")
+
+private val substanceReferenceInformationClassificationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "domain", "classification", "subtype", "source")
+
+private val substanceReferenceInformationTargetElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "target",
+    "type",
+    "interaction",
+    "organism",
+    "organismType",
+    "amount",
+    "amountType",
+    "source",
+  )
 
 /** Todo. */
 @Serializable(with = SubstanceReferenceInformationSerializer::class)
@@ -143,6 +185,28 @@ public data class SubstanceReferenceInformation(
   /** Todo. */
   public val target: List<Target> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstanceReferenceInformation"
+
+  override fun elementNames(): List<kotlin.String> = substanceReferenceInformationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "comment" -> this.comment
+      "gene" -> this.gene
+      "geneElement" -> this.geneElement
+      "classification" -> this.classification
+      "target" -> this.target
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -208,6 +272,21 @@ public data class SubstanceReferenceInformation(
     /** Todo. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceReferenceInformation.gene"
+
+    override fun elementNames(): List<kotlin.String> = substanceReferenceInformationGeneElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "geneSequenceOrigin" -> this.geneSequenceOrigin
+        "gene" -> this.gene
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -328,6 +407,22 @@ public data class SubstanceReferenceInformation(
     /** Todo. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceReferenceInformation.geneElement"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceReferenceInformationGeneElementElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "element" -> this.element
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -450,6 +545,23 @@ public data class SubstanceReferenceInformation(
     /** Todo. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceReferenceInformation.classification"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceReferenceInformationClassificationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "domain" -> this.domain
+        "classification" -> this.classification
+        "subtype" -> this.subtype
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -585,6 +697,27 @@ public data class SubstanceReferenceInformation(
     /** Todo. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceReferenceInformation.target"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceReferenceInformationTargetElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "target" -> this.target
+        "type" -> this.type
+        "interaction" -> this.interaction
+        "organism" -> this.organism
+        "organismType" -> this.organismType
+        "amount" -> this.amount
+        "amountType" -> this.amountType
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

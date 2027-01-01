@@ -25,12 +25,60 @@ import dev.ohs.fhir.model.r5.serializers.BodyStructureIncludedStructureBodyLandm
 import dev.ohs.fhir.model.r5.serializers.BodyStructureIncludedStructureBodyLandmarkOrientationSerializer
 import dev.ohs.fhir.model.r5.serializers.BodyStructureIncludedStructureSerializer
 import dev.ohs.fhir.model.r5.serializers.BodyStructureSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val bodyStructureElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "morphology",
+    "includedStructure",
+    "excludedStructure",
+    "description",
+    "image",
+    "patient",
+  )
+
+private val bodyStructureIncludedStructureElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "structure",
+    "laterality",
+    "bodyLandmarkOrientation",
+    "spatialReference",
+    "qualifier",
+  )
+
+private val bodyStructureIncludedStructureBodyLandmarkOrientationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "landmarkDescription",
+    "clockFacePosition",
+    "distanceFromLandmark",
+    "surfaceOrientation",
+  )
+
+private val bodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLandmarkElementNames:
+  List<String> =
+  listOf("id", "extension", "modifierExtension", "device", "value")
 
 /**
  * Record details about an anatomical structure. This resource may be used when a coded concept does
@@ -173,6 +221,31 @@ public data class BodyStructure(
   /** The person to which the body site belongs. */
   public val patient: Reference,
 ) : DomainResource() {
+  override fun fhirType(): String = "BodyStructure"
+
+  override fun elementNames(): List<String> = bodyStructureElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "morphology" -> this.morphology
+      "includedStructure" -> this.includedStructure
+      "excludedStructure" -> this.excludedStructure
+      "description" -> this.description
+      "image" -> this.image
+      "patient" -> this.patient
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -249,6 +322,23 @@ public data class BodyStructure(
     /** Code that represents the included structure qualifier. */
     public val qualifier: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "BodyStructure.includedStructure"
+
+    override fun elementNames(): List<String> = bodyStructureIncludedStructureElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "structure" -> this.structure
+        "laterality" -> this.laterality
+        "bodyLandmarkOrientation" -> this.bodyLandmarkOrientation
+        "spatialReference" -> this.spatialReference
+        "qualifier" -> this.qualifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(structure.toBuilder())
       builder.id = id
@@ -315,6 +405,23 @@ public data class BodyStructure(
       /** The surface area a body location is in relation to a landmark. */
       public val surfaceOrientation: List<CodeableConcept> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "BodyStructure.includedStructure.bodyLandmarkOrientation"
+
+      override fun elementNames(): List<String> =
+        bodyStructureIncludedStructureBodyLandmarkOrientationElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "landmarkDescription" -> this.landmarkDescription
+          "clockFacePosition" -> this.clockFacePosition
+          "distanceFromLandmark" -> this.distanceFromLandmark
+          "surfaceOrientation" -> this.surfaceOrientation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -375,6 +482,22 @@ public data class BodyStructure(
         /** The measured distance (e.g., in cm) from a body landmark. */
         public val `value`: List<Quantity> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): String =
+          "BodyStructure.includedStructure.bodyLandmarkOrientation.distanceFromLandmark"
+
+        override fun elementNames(): List<String> =
+          bodyStructureIncludedStructureBodyLandmarkOrientationDistanceFromLandmarkElementNames
+
+        override fun getElement(name: String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "device" -> this.device
+            "value" -> this.`value`
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id

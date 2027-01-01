@@ -27,11 +27,63 @@ import dev.ohs.fhir.model.r4.serializers.ObservationDefinitionSerializer
 import dev.ohs.fhir.model.r4.terminologies.AdministrativeGender
 import dev.ohs.fhir.model.r4.terminologies.ObservationDataType
 import dev.ohs.fhir.model.r4.terminologies.ObservationRangeCategory
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val observationDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "category",
+    "code",
+    "identifier",
+    "permittedDataType",
+    "multipleResultsAllowed",
+    "method",
+    "preferredReportName",
+    "quantitativeDetails",
+    "qualifiedInterval",
+    "validCodedValueSet",
+    "normalCodedValueSet",
+    "abnormalCodedValueSet",
+    "criticalCodedValueSet",
+  )
+
+private val observationDefinitionQuantitativeDetailsElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "customaryUnit",
+    "unit",
+    "conversionFactor",
+    "decimalPrecision",
+  )
+
+private val observationDefinitionQualifiedIntervalElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "category",
+    "range",
+    "context",
+    "appliesTo",
+    "gender",
+    "age",
+    "gestationalAge",
+    "condition",
+  )
 
 /**
  * Set of definitional characteristics for a kind of observation or measurement produced or consumed
@@ -196,6 +248,36 @@ public data class ObservationDefinition(
    */
   public val criticalCodedValueSet: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ObservationDefinition"
+
+  override fun elementNames(): List<kotlin.String> = observationDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "category" -> this.category
+      "code" -> this.code
+      "identifier" -> this.identifier
+      "permittedDataType" -> this.permittedDataType
+      "multipleResultsAllowed" -> this.multipleResultsAllowed
+      "method" -> this.method
+      "preferredReportName" -> this.preferredReportName
+      "quantitativeDetails" -> this.quantitativeDetails
+      "qualifiedInterval" -> this.qualifiedInterval
+      "validCodedValueSet" -> this.validCodedValueSet
+      "normalCodedValueSet" -> this.normalCodedValueSet
+      "abnormalCodedValueSet" -> this.abnormalCodedValueSet
+      "criticalCodedValueSet" -> this.criticalCodedValueSet
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(code.toBuilder())
     builder.id = id
@@ -281,6 +363,23 @@ public data class ObservationDefinition(
      */
     public val decimalPrecision: Integer? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ObservationDefinition.quantitativeDetails"
+
+    override fun elementNames(): List<kotlin.String> =
+      observationDefinitionQuantitativeDetailsElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "customaryUnit" -> this.customaryUnit
+        "unit" -> this.unit
+        "conversionFactor" -> this.conversionFactor
+        "decimalPrecision" -> this.decimalPrecision
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -447,6 +546,27 @@ public data class ObservationDefinition(
     /** Text based condition for which the reference range is valid. */
     public val condition: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ObservationDefinition.qualifiedInterval"
+
+    override fun elementNames(): List<kotlin.String> =
+      observationDefinitionQualifiedIntervalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "range" -> this.range
+        "context" -> this.context
+        "appliesTo" -> this.appliesTo
+        "gender" -> this.gender
+        "age" -> this.age
+        "gestationalAge" -> this.gestationalAge
+        "condition" -> this.condition
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

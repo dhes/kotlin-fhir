@@ -28,11 +28,76 @@ import dev.ohs.fhir.model.r5.serializers.GenomicStudyAnalysisPerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.GenomicStudyAnalysisSerializer
 import dev.ohs.fhir.model.r5.serializers.GenomicStudySerializer
 import dev.ohs.fhir.model.r5.terminologies.GenomicStudyStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val genomicStudyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "subject",
+    "encounter",
+    "startDate",
+    "basedOn",
+    "referrer",
+    "interpreter",
+    "reason",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "note",
+    "description",
+    "analysis",
+  )
+
+private val genomicStudyAnalysisElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "methodType",
+    "changeType",
+    "genomeBuild",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "title",
+    "focus",
+    "specimen",
+    "date",
+    "note",
+    "protocolPerformed",
+    "regionsStudied",
+    "regionsCalled",
+    "input",
+    "output",
+    "performer",
+    "device",
+  )
+
+private val genomicStudyAnalysisInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "file", "type", "generatedBy")
+
+private val genomicStudyAnalysisOutputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "file", "type")
+
+private val genomicStudyAnalysisPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "actor", "role")
+
+private val genomicStudyAnalysisDeviceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "device", "function")
 
 /** A set of analyses performed to analyze and generate genomic data. */
 @Serializable(with = GenomicStudySerializer::class)
@@ -170,6 +235,38 @@ public data class GenomicStudy(
   /** The details about a specific analysis that was performed in this GenomicStudy. */
   public val analysis: List<Analysis> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "GenomicStudy"
+
+  override fun elementNames(): List<kotlin.String> = genomicStudyElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "startDate" -> this.startDate
+      "basedOn" -> this.basedOn
+      "referrer" -> this.referrer
+      "interpreter" -> this.interpreter
+      "reason" -> this.reason
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "note" -> this.note
+      "description" -> this.description
+      "analysis" -> this.analysis
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -292,6 +389,36 @@ public data class GenomicStudy(
      */
     public val device: List<Device> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "GenomicStudy.analysis"
+
+    override fun elementNames(): List<kotlin.String> = genomicStudyAnalysisElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "methodType" -> this.methodType
+        "changeType" -> this.changeType
+        "genomeBuild" -> this.genomeBuild
+        "instantiatesCanonical" -> this.instantiatesCanonical
+        "instantiatesUri" -> this.instantiatesUri
+        "title" -> this.title
+        "focus" -> this.focus
+        "specimen" -> this.specimen
+        "date" -> this.date
+        "note" -> this.note
+        "protocolPerformed" -> this.protocolPerformed
+        "regionsStudied" -> this.regionsStudied
+        "regionsCalled" -> this.regionsCalled
+        "input" -> this.input
+        "output" -> this.output
+        "performer" -> this.performer
+        "device" -> this.device
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -365,6 +492,21 @@ public data class GenomicStudy(
       /** The analysis event or other GenomicStudy that generated this input file. */
       public val generatedBy: GeneratedBy? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GenomicStudy.analysis.input"
+
+      override fun elementNames(): List<kotlin.String> = genomicStudyAnalysisInputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "file" -> this.`file`
+          "type" -> this.type
+          "generatedBy" -> this.generatedBy
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -506,6 +648,20 @@ public data class GenomicStudy(
       /** Type of output data, e.g., VCF, MAF, or BAM. */
       public val type: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GenomicStudy.analysis.output"
+
+      override fun elementNames(): List<kotlin.String> = genomicStudyAnalysisOutputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "file" -> this.`file`
+          "type" -> this.type
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -622,6 +778,20 @@ public data class GenomicStudy(
       /** Role of the actor for this analysis. */
       public val role: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GenomicStudy.analysis.performer"
+
+      override fun elementNames(): List<kotlin.String> = genomicStudyAnalysisPerformerElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "actor" -> this.actor
+          "role" -> this.role
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -740,6 +910,20 @@ public data class GenomicStudy(
       /** Specific function for the device used for the analysis. */
       public val function: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GenomicStudy.analysis.device"
+
+      override fun elementNames(): List<kotlin.String> = genomicStudyAnalysisDeviceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "device" -> this.device
+          "function" -> this.function
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

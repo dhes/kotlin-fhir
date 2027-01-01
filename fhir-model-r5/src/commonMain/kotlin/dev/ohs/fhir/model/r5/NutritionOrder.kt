@@ -35,11 +35,109 @@ import dev.ohs.fhir.model.r5.serializers.NutritionOrderSupplementSerializer
 import dev.ohs.fhir.model.r5.terminologies.RequestIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val nutritionOrderElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "instantiates",
+    "basedOn",
+    "groupIdentifier",
+    "status",
+    "intent",
+    "priority",
+    "subject",
+    "encounter",
+    "supportingInformation",
+    "dateTime",
+    "orderer",
+    "performer",
+    "allergyIntolerance",
+    "foodPreferenceModifier",
+    "excludeFoodModifier",
+    "outsideFoodAllowed",
+    "oralDiet",
+    "supplement",
+    "enteralFormula",
+    "note",
+  )
+
+private val nutritionOrderOralDietElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "schedule",
+    "nutrient",
+    "texture",
+    "fluidConsistencyType",
+    "instruction",
+  )
+
+private val nutritionOrderOralDietScheduleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "timing", "asNeeded", "asNeededFor")
+
+private val nutritionOrderOralDietNutrientElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "modifier", "amount")
+
+private val nutritionOrderOralDietTextureElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "modifier", "foodType")
+
+private val nutritionOrderSupplementElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "productName",
+    "schedule",
+    "quantity",
+    "instruction",
+  )
+
+private val nutritionOrderSupplementScheduleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "timing", "asNeeded", "asNeededFor")
+
+private val nutritionOrderEnteralFormulaElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "baseFormulaType",
+    "baseFormulaProductName",
+    "deliveryDevice",
+    "additive",
+    "caloricDensity",
+    "routeOfAdministration",
+    "administration",
+    "maxVolumeToDeliver",
+    "administrationInstruction",
+  )
+
+private val nutritionOrderEnteralFormulaAdditiveElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "productName", "quantity")
+
+private val nutritionOrderEnteralFormulaAdministrationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "schedule", "quantity", "rate")
+
+private val nutritionOrderEnteralFormulaAdministrationScheduleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "timing", "asNeeded", "asNeededFor")
 
 /**
  * A request to supply a diet, formula feeding (enteral) or oral nutritional supplement to a
@@ -291,6 +389,46 @@ public data class NutritionOrder(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "NutritionOrder"
+
+  override fun elementNames(): List<kotlin.String> = nutritionOrderElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "instantiates" -> this.instantiates
+      "basedOn" -> this.basedOn
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "dateTime" -> this.dateTime
+      "orderer" -> this.orderer
+      "performer" -> this.performer
+      "allergyIntolerance" -> this.allergyIntolerance
+      "foodPreferenceModifier" -> this.foodPreferenceModifier
+      "excludeFoodModifier" -> this.excludeFoodModifier
+      "outsideFoodAllowed" -> this.outsideFoodAllowed
+      "oralDiet" -> this.oralDiet
+      "supplement" -> this.supplement
+      "enteralFormula" -> this.enteralFormula
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -396,6 +534,24 @@ public data class NutritionOrder(
      */
     public val instruction: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionOrder.oralDiet"
+
+    override fun elementNames(): List<kotlin.String> = nutritionOrderOralDietElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "schedule" -> this.schedule
+        "nutrient" -> this.nutrient
+        "texture" -> this.texture
+        "fluidConsistencyType" -> this.fluidConsistencyType
+        "instruction" -> this.instruction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -464,6 +620,21 @@ public data class NutritionOrder(
        */
       public val asNeededFor: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.oralDiet.schedule"
+
+      override fun elementNames(): List<kotlin.String> = nutritionOrderOralDietScheduleElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "timing" -> this.timing
+          "asNeeded" -> this.asNeeded
+          "asNeededFor" -> this.asNeededFor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -594,6 +765,20 @@ public data class NutritionOrder(
       /** The quantity of the specified nutrient to include in diet. */
       public val amount: Quantity? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.oralDiet.nutrient"
+
+      override fun elementNames(): List<kotlin.String> = nutritionOrderOralDietNutrientElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "modifier" -> this.modifier
+          "amount" -> this.amount
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -720,6 +905,20 @@ public data class NutritionOrder(
        */
       public val foodType: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.oralDiet.texture"
+
+      override fun elementNames(): List<kotlin.String> = nutritionOrderOralDietTextureElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "modifier" -> this.modifier
+          "foodType" -> this.foodType
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -948,6 +1147,23 @@ public data class NutritionOrder(
      */
     public val instruction: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionOrder.supplement"
+
+    override fun elementNames(): List<kotlin.String> = nutritionOrderSupplementElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "productName" -> this.productName
+        "schedule" -> this.schedule
+        "quantity" -> this.quantity
+        "instruction" -> this.instruction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1017,6 +1233,22 @@ public data class NutritionOrder(
        */
       public val asNeededFor: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.supplement.schedule"
+
+      override fun elementNames(): List<kotlin.String> =
+        nutritionOrderSupplementScheduleElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "timing" -> this.timing
+          "asNeeded" -> this.asNeeded
+          "asNeededFor" -> this.asNeededFor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1273,6 +1505,27 @@ public data class NutritionOrder(
      */
     public val administrationInstruction: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionOrder.enteralFormula"
+
+    override fun elementNames(): List<kotlin.String> = nutritionOrderEnteralFormulaElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "baseFormulaType" -> this.baseFormulaType
+        "baseFormulaProductName" -> this.baseFormulaProductName
+        "deliveryDevice" -> this.deliveryDevice
+        "additive" -> this.additive
+        "caloricDensity" -> this.caloricDensity
+        "routeOfAdministration" -> this.routeOfAdministration
+        "administration" -> this.administration
+        "maxVolumeToDeliver" -> this.maxVolumeToDeliver
+        "administrationInstruction" -> this.administrationInstruction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1340,6 +1593,22 @@ public data class NutritionOrder(
       /** The amount of additive to be given in addition or to be mixed in with the base formula. */
       public val quantity: Quantity? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.enteralFormula.additive"
+
+      override fun elementNames(): List<kotlin.String> =
+        nutritionOrderEnteralFormulaAdditiveElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "productName" -> this.productName
+          "quantity" -> this.quantity
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1481,6 +1750,22 @@ public data class NutritionOrder(
        */
       public val rate: Rate? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "NutritionOrder.enteralFormula.administration"
+
+      override fun elementNames(): List<kotlin.String> =
+        nutritionOrderEnteralFormulaAdministrationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "schedule" -> this.schedule
+          "quantity" -> this.quantity
+          "rate" -> this.rate
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1549,6 +1834,23 @@ public data class NutritionOrder(
          */
         public val asNeededFor: CodeableConcept? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "NutritionOrder.enteralFormula.administration.schedule"
+
+        override fun elementNames(): List<kotlin.String> =
+          nutritionOrderEnteralFormulaAdministrationScheduleElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "timing" -> this.timing
+            "asNeeded" -> this.asNeeded
+            "asNeededFor" -> this.asNeededFor
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id

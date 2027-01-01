@@ -32,11 +32,92 @@ import dev.ohs.fhir.model.r5.terminologies.InteractionTrigger
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.SearchComparator
 import dev.ohs.fhir.model.r5.terminologies.SearchModifierCode
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val subscriptionTopicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "derivedFrom",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "resourceTrigger",
+    "eventTrigger",
+    "canFilterBy",
+    "notificationShape",
+  )
+
+private val subscriptionTopicResourceTriggerElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "resource",
+    "supportedInteraction",
+    "queryCriteria",
+    "fhirPathCriteria",
+  )
+
+private val subscriptionTopicResourceTriggerQueryCriteriaElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "previous",
+    "resultForCreate",
+    "current",
+    "resultForDelete",
+    "requireBoth",
+  )
+
+private val subscriptionTopicEventTriggerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "event", "resource")
+
+private val subscriptionTopicCanFilterByElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "resource",
+    "filterParameter",
+    "filterDefinition",
+    "comparator",
+    "modifier",
+  )
+
+private val subscriptionTopicNotificationShapeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "resource", "include", "revInclude")
 
 /**
  * Describes a stream of resource state changes identified by trigger criteria and annotated with
@@ -366,6 +447,48 @@ public data class SubscriptionTopic(
    */
   public val notificationShape: List<NotificationShape> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubscriptionTopic"
+
+  override fun elementNames(): List<kotlin.String> = subscriptionTopicElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "derivedFrom" -> this.derivedFrom
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "resourceTrigger" -> this.resourceTrigger
+      "eventTrigger" -> this.eventTrigger
+      "canFilterBy" -> this.canFilterBy
+      "notificationShape" -> this.notificationShape
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -486,6 +609,23 @@ public data class SubscriptionTopic(
      */
     public val fhirPathCriteria: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubscriptionTopic.resourceTrigger"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionTopicResourceTriggerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "resource" -> this.resource
+        "supportedInteraction" -> this.supportedInteraction
+        "queryCriteria" -> this.queryCriteria
+        "fhirPathCriteria" -> this.fhirPathCriteria
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(resource.toBuilder())
       builder.id = id
@@ -586,6 +726,24 @@ public data class SubscriptionTopic(
        */
       public val requireBoth: Boolean? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubscriptionTopic.resourceTrigger.queryCriteria"
+
+      override fun elementNames(): List<kotlin.String> =
+        subscriptionTopicResourceTriggerQueryCriteriaElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "previous" -> this.previous
+          "resultForCreate" -> this.resultForCreate
+          "current" -> this.current
+          "resultForDelete" -> this.resultForDelete
+          "requireBoth" -> this.requireBoth
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -860,6 +1018,21 @@ public data class SubscriptionTopic(
      */
     public val resource: Uri,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubscriptionTopic.eventTrigger"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionTopicEventTriggerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "event" -> this.event
+        "resource" -> this.resource
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(event.toBuilder(), resource.toBuilder())
       builder.id = id
@@ -1034,6 +1207,24 @@ public data class SubscriptionTopic(
      */
     public val modifier: List<Enumeration<SearchModifierCode>> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubscriptionTopic.canFilterBy"
+
+    override fun elementNames(): List<kotlin.String> = subscriptionTopicCanFilterByElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "resource" -> this.resource
+        "filterParameter" -> this.filterParameter
+        "filterDefinition" -> this.filterDefinition
+        "comparator" -> this.comparator
+        "modifier" -> this.modifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(filterParameter.toBuilder())
       builder.id = id
@@ -1226,6 +1417,22 @@ public data class SubscriptionTopic(
      */
     public val revInclude: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubscriptionTopic.notificationShape"
+
+    override fun elementNames(): List<kotlin.String> =
+      subscriptionTopicNotificationShapeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "resource" -> this.resource
+        "include" -> this.include
+        "revInclude" -> this.revInclude
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(resource.toBuilder())
       builder.id = id

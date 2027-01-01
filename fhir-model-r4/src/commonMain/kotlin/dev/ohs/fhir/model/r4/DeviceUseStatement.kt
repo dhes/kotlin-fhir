@@ -23,12 +23,38 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.DeviceUseStatementSerializer
 import dev.ohs.fhir.model.r4.terminologies.DeviceUseStatementStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceUseStatementElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "status",
+    "subject",
+    "derivedFrom",
+    "timing",
+    "recordedOn",
+    "source",
+    "device",
+    "reasonCode",
+    "reasonReference",
+    "bodySite",
+    "note",
+  )
 
 /**
  * A record of a device being used by a patient where the record is the result of a report from the
@@ -185,6 +211,36 @@ public data class DeviceUseStatement(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceUseStatement"
+
+  override fun elementNames(): List<String> = deviceUseStatementElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "status" -> this.status
+      "subject" -> this.subject
+      "derivedFrom" -> this.derivedFrom
+      "timing" -> this.timing
+      "recordedOn" -> this.recordedOn
+      "source" -> this.source
+      "device" -> this.device
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "bodySite" -> this.bodySite
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

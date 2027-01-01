@@ -38,11 +38,109 @@ import dev.ohs.fhir.model.r5.terminologies.GuidePageGeneration
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.ResourceType
 import dev.ohs.fhir.model.r5.terminologies.SPDXLicense
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val implementationGuideElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "packageId",
+    "license",
+    "fhirVersion",
+    "dependsOn",
+    "global",
+    "definition",
+    "manifest",
+  )
+
+private val implementationGuideDependsOnElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "uri", "packageId", "version", "reason")
+
+private val implementationGuideGlobalElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "profile")
+
+private val implementationGuideDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "grouping",
+    "resource",
+    "page",
+    "parameter",
+    "template",
+  )
+
+private val implementationGuideDefinitionGroupingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "description")
+
+private val implementationGuideDefinitionResourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "reference",
+    "fhirVersion",
+    "name",
+    "description",
+    "isExample",
+    "profile",
+    "groupingId",
+  )
+
+private val implementationGuideDefinitionPageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "source", "name", "title", "generation", "page")
+
+private val implementationGuideDefinitionParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
+
+private val implementationGuideDefinitionTemplateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "source", "scope")
+
+private val implementationGuideManifestElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "rendering", "resource", "page", "image", "other")
+
+private val implementationGuideManifestResourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "reference",
+    "isExample",
+    "profile",
+    "relativePath",
+  )
+
+private val implementationGuideManifestPageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "title", "anchor")
 
 /**
  * A set of rules of how a particular interoperability or standards problem is solved - typically
@@ -377,6 +475,47 @@ public data class ImplementationGuide(
   /** Information about an assembled implementation guide, created by the publication tooling. */
   public val manifest: Manifest? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ImplementationGuide"
+
+  override fun elementNames(): List<kotlin.String> = implementationGuideElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "packageId" -> this.packageId
+      "license" -> this.license
+      "fhirVersion" -> this.fhirVersion
+      "dependsOn" -> this.dependsOn
+      "global" -> this.global
+      "definition" -> this.definition
+      "manifest" -> this.manifest
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -483,6 +622,22 @@ public data class ImplementationGuide(
      */
     public val reason: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImplementationGuide.dependsOn"
+
+    override fun elementNames(): List<kotlin.String> = implementationGuideDependsOnElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "uri" -> this.uri
+        "packageId" -> this.packageId
+        "version" -> this.version
+        "reason" -> this.reason
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(uri.toBuilder())
       builder.id = id
@@ -626,6 +781,20 @@ public data class ImplementationGuide(
     /** A reference to the profile that all instances must conform to. */
     public val profile: Canonical,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImplementationGuide.global"
+
+    override fun elementNames(): List<kotlin.String> = implementationGuideGlobalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "profile" -> this.profile
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -773,6 +942,23 @@ public data class ImplementationGuide(
     /** A template for building resources. */
     public val template: List<Template> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImplementationGuide.definition"
+
+    override fun elementNames(): List<kotlin.String> = implementationGuideDefinitionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "grouping" -> this.grouping
+        "resource" -> this.resource
+        "page" -> this.page
+        "parameter" -> this.parameter
+        "template" -> this.template
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -834,6 +1020,21 @@ public data class ImplementationGuide(
       /** Human readable text describing the package. */
       public val description: Markdown? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.definition.grouping"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideDefinitionGroupingElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "description" -> this.description
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(name.toBuilder())
         builder.id = id
@@ -1003,6 +1204,26 @@ public data class ImplementationGuide(
        */
       public val groupingId: Id? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.definition.resource"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideDefinitionResourceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "reference" -> this.reference
+          "fhirVersion" -> this.fhirVersion
+          "name" -> this.name
+          "description" -> this.description
+          "isExample" -> this.isExample
+          "profile" -> this.profile
+          "groupingId" -> this.groupingId
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(reference.toBuilder())
         builder.id = id
@@ -1208,6 +1429,24 @@ public data class ImplementationGuide(
        */
       public val page: List<Page> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.definition.page"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideDefinitionPageElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "source" -> this.source
+          "name" -> this.name
+          "title" -> this.title
+          "generation" -> this.generation
+          "page" -> this.page
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -1384,6 +1623,21 @@ public data class ImplementationGuide(
       /** Value for named type. */
       public val `value`: String,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.definition.parameter"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideDefinitionParameterElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder(), `value`.toBuilder())
         builder.id = id
@@ -1496,6 +1750,22 @@ public data class ImplementationGuide(
       /** The scope in which the template applies. */
       public val scope: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.definition.template"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideDefinitionTemplateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "source" -> this.source
+          "scope" -> this.scope
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder(), source.toBuilder())
         builder.id = id
@@ -1715,6 +1985,23 @@ public data class ImplementationGuide(
      */
     public val other: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImplementationGuide.manifest"
+
+    override fun elementNames(): List<kotlin.String> = implementationGuideManifestElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "rendering" -> this.rendering
+        "resource" -> this.resource
+        "page" -> this.page
+        "image" -> this.image
+        "other" -> this.other
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(resource.toBuilderList())
       builder.id = id
@@ -1800,6 +2087,23 @@ public data class ImplementationGuide(
        */
       public val relativePath: Url? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.manifest.resource"
+
+      override fun elementNames(): List<kotlin.String> =
+        implementationGuideManifestResourceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "reference" -> this.reference
+          "isExample" -> this.isExample
+          "profile" -> this.profile
+          "relativePath" -> this.relativePath
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(reference.toBuilder())
         builder.id = id
@@ -1952,6 +2256,21 @@ public data class ImplementationGuide(
        */
       public val anchor: List<String> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImplementationGuide.manifest.page"
+
+      override fun elementNames(): List<kotlin.String> = implementationGuideManifestPageElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "title" -> this.title
+          "anchor" -> this.anchor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(name.toBuilder())
         builder.id = id

@@ -33,11 +33,98 @@ import dev.ohs.fhir.model.r4b.serializers.ExampleScenarioSerializer
 import dev.ohs.fhir.model.r4b.terminologies.ExampleScenarioActorType
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ResourceType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val exampleScenarioElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "useContext",
+    "jurisdiction",
+    "copyright",
+    "purpose",
+    "actor",
+    "instance",
+    "process",
+    "workflow",
+  )
+
+private val exampleScenarioActorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "actorId", "type", "name", "description")
+
+private val exampleScenarioInstanceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "resourceId",
+    "resourceType",
+    "name",
+    "description",
+    "version",
+    "containedInstance",
+  )
+
+private val exampleScenarioInstanceVersionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "versionId", "description")
+
+private val exampleScenarioInstanceContainedInstanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "resourceId", "versionId")
+
+private val exampleScenarioProcessElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "title",
+    "description",
+    "preConditions",
+    "postConditions",
+    "step",
+  )
+
+private val exampleScenarioProcessStepElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "process", "pause", "operation", "alternative")
+
+private val exampleScenarioProcessStepOperationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "number",
+    "type",
+    "name",
+    "initiator",
+    "receiver",
+    "description",
+    "initiatorActive",
+    "receiverActive",
+    "request",
+    "response",
+  )
+
+private val exampleScenarioProcessStepAlternativeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "description", "step")
 
 /** Example of workflow instance. */
 @Serializable(with = ExampleScenarioSerializer::class)
@@ -272,6 +359,40 @@ public data class ExampleScenario(
   /** Another nested workflow. */
   public val workflow: List<Canonical> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ExampleScenario"
+
+  override fun elementNames(): List<kotlin.String> = exampleScenarioElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "copyright" -> this.copyright
+      "purpose" -> this.purpose
+      "actor" -> this.actor
+      "instance" -> this.instance
+      "process" -> this.process
+      "workflow" -> this.workflow
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -362,6 +483,22 @@ public data class ExampleScenario(
      */
     public val description: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ExampleScenario.actor"
+
+    override fun elementNames(): List<kotlin.String> = exampleScenarioActorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "actorId" -> this.actorId
+        "type" -> this.type
+        "name" -> this.name
+        "description" -> this.description
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -506,6 +643,24 @@ public data class ExampleScenario(
     /** Resources contained in the instance (e.g. the observations contained in a bundle). */
     public val containedInstance: List<ContainedInstance> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ExampleScenario.instance"
+
+    override fun elementNames(): List<kotlin.String> = exampleScenarioInstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "resourceId" -> this.resourceId
+        "resourceType" -> this.resourceType
+        "name" -> this.name
+        "description" -> this.description
+        "version" -> this.version
+        "containedInstance" -> this.containedInstance
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -567,6 +722,20 @@ public data class ExampleScenario(
       /** The description of the resource version. */
       public val description: Markdown,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ExampleScenario.instance.version"
+
+      override fun elementNames(): List<kotlin.String> = exampleScenarioInstanceVersionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "versionId" -> this.versionId
+          "description" -> this.description
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(versionId.toBuilder(), description.toBuilder())
         builder.id = id
@@ -677,6 +846,21 @@ public data class ExampleScenario(
       /** A specific version of a resource contained in the instance. */
       public val versionId: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ExampleScenario.instance.containedInstance"
+
+      override fun elementNames(): List<kotlin.String> =
+        exampleScenarioInstanceContainedInstanceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "resourceId" -> this.resourceId
+          "versionId" -> this.versionId
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(resourceId.toBuilder())
         builder.id = id
@@ -868,6 +1052,23 @@ public data class ExampleScenario(
     /** Each step of the process. */
     public val step: List<Step> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ExampleScenario.process"
+
+    override fun elementNames(): List<kotlin.String> = exampleScenarioProcessElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "title" -> this.title
+        "description" -> this.description
+        "preConditions" -> this.preConditions
+        "postConditions" -> this.postConditions
+        "step" -> this.step
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(title.toBuilder())
       builder.id = id
@@ -932,6 +1133,22 @@ public data class ExampleScenario(
        */
       public val alternative: List<Alternative> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ExampleScenario.process.step"
+
+      override fun elementNames(): List<kotlin.String> = exampleScenarioProcessStepElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "process" -> this.process
+          "pause" -> this.pause
+          "operation" -> this.operation
+          "alternative" -> this.alternative
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1005,6 +1222,29 @@ public data class ExampleScenario(
         /** Each resource instance used by the responder. */
         public val response: Instance.ContainedInstance? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ExampleScenario.process.step.operation"
+
+        override fun elementNames(): List<kotlin.String> =
+          exampleScenarioProcessStepOperationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "number" -> this.number
+            "type" -> this.type
+            "name" -> this.name
+            "initiator" -> this.initiator
+            "receiver" -> this.`receiver`
+            "description" -> this.description
+            "initiatorActive" -> this.initiatorActive
+            "receiverActive" -> this.receiverActive
+            "request" -> this.request
+            "response" -> this.response
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(number.toBuilder())
           builder.id = id
@@ -1168,6 +1408,22 @@ public data class ExampleScenario(
         /** What happens in each alternative option. */
         public val step: List<Step> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ExampleScenario.process.step.alternative"
+
+        override fun elementNames(): List<kotlin.String> =
+          exampleScenarioProcessStepAlternativeElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "title" -> this.title
+            "description" -> this.description
+            "step" -> this.step
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(title.toBuilder())
           builder.id = id

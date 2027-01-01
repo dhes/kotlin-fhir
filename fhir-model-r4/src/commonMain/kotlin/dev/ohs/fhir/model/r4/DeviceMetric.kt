@@ -28,12 +28,38 @@ import dev.ohs.fhir.model.r4.terminologies.DeviceMetricCalibrationType
 import dev.ohs.fhir.model.r4.terminologies.DeviceMetricCategory
 import dev.ohs.fhir.model.r4.terminologies.DeviceMetricColor
 import dev.ohs.fhir.model.r4.terminologies.DeviceMetricOperationalStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceMetricElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "unit",
+    "source",
+    "parent",
+    "operationalStatus",
+    "color",
+    "category",
+    "measurementPeriod",
+    "calibration",
+  )
+
+private val deviceMetricCalibrationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "state", "time")
 
 /** Describes a measurement, calculation or setting capability of a medical device. */
 @Serializable(with = DeviceMetricSerializer::class)
@@ -196,6 +222,33 @@ public data class DeviceMetric(
   /** Describes the calibrations that have been performed or that are required to be performed. */
   public val calibration: List<Calibration> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceMetric"
+
+  override fun elementNames(): List<String> = deviceMetricElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "unit" -> this.unit
+      "source" -> this.source
+      "parent" -> this.parent
+      "operationalStatus" -> this.operationalStatus
+      "color" -> this.color
+      "category" -> this.category
+      "measurementPeriod" -> this.measurementPeriod
+      "calibration" -> this.calibration
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -268,6 +321,21 @@ public data class DeviceMetric(
     /** Describes the time last calibration has been performed. */
     public val time: Instant? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "DeviceMetric.calibration"
+
+    override fun elementNames(): List<String> = deviceMetricCalibrationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "state" -> this.state
+        "time" -> this.time
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

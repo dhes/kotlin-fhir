@@ -24,12 +24,41 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.EncounterHistoryLocationSerializer
 import dev.ohs.fhir.model.r5.serializers.EncounterHistorySerializer
 import dev.ohs.fhir.model.r5.terminologies.EncounterStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val encounterHistoryElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "encounter",
+    "identifier",
+    "status",
+    "class",
+    "type",
+    "serviceType",
+    "subject",
+    "subjectStatus",
+    "actualPeriod",
+    "plannedStartDate",
+    "plannedEndDate",
+    "length",
+    "location",
+  )
+
+private val encounterHistoryLocationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "location", "form")
 
 /** A record of significant events/milestones key data throughout the history of an Encounter */
 @Serializable(with = EncounterHistorySerializer::class)
@@ -213,6 +242,36 @@ public data class EncounterHistory(
    */
   public val location: List<Location> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "EncounterHistory"
+
+  override fun elementNames(): List<String> = encounterHistoryElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "encounter" -> this.encounter
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "class" -> this.`class`
+      "type" -> this.type
+      "serviceType" -> this.serviceType
+      "subject" -> this.subject
+      "subjectStatus" -> this.subjectStatus
+      "actualPeriod" -> this.actualPeriod
+      "plannedStartDate" -> this.plannedStartDate
+      "plannedEndDate" -> this.plannedEndDate
+      "length" -> this.length
+      "location" -> this.location
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -298,6 +357,20 @@ public data class EncounterHistory(
      */
     public val form: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "EncounterHistory.location"
+
+    override fun elementNames(): List<String> = encounterHistoryLocationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "location" -> this.location
+        "form" -> this.form
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(location.toBuilder())
       builder.id = id

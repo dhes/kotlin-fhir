@@ -26,11 +26,66 @@ import dev.ohs.fhir.model.r5.serializers.PackagedProductDefinitionPackagingConta
 import dev.ohs.fhir.model.r5.serializers.PackagedProductDefinitionPackagingPropertySerializer
 import dev.ohs.fhir.model.r5.serializers.PackagedProductDefinitionPackagingSerializer
 import dev.ohs.fhir.model.r5.serializers.PackagedProductDefinitionSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val packagedProductDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "name",
+    "type",
+    "packageFor",
+    "status",
+    "statusDate",
+    "containedItemQuantity",
+    "description",
+    "legalStatusOfSupply",
+    "marketingStatus",
+    "copackagedIndicator",
+    "manufacturer",
+    "attachedDocument",
+    "packaging",
+    "characteristic",
+  )
+
+private val packagedProductDefinitionLegalStatusOfSupplyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "jurisdiction")
+
+private val packagedProductDefinitionPackagingElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "componentPart",
+    "quantity",
+    "material",
+    "alternateMaterial",
+    "shelfLifeStorage",
+    "manufacturer",
+    "property",
+    "containedItem",
+    "packaging",
+  )
+
+private val packagedProductDefinitionPackagingPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val packagedProductDefinitionPackagingContainedItemElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item", "amount")
 
 /** A medically related item or items, in a container or package. */
 @Serializable(with = PackagedProductDefinitionSerializer::class)
@@ -207,6 +262,38 @@ public data class PackagedProductDefinition(
    */
   public val characteristic: List<Packaging.Property> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "PackagedProductDefinition"
+
+  override fun elementNames(): List<kotlin.String> = packagedProductDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "name" -> this.name
+      "type" -> this.type
+      "packageFor" -> this.packageFor
+      "status" -> this.status
+      "statusDate" -> this.statusDate
+      "containedItemQuantity" -> this.containedItemQuantity
+      "description" -> this.description
+      "legalStatusOfSupply" -> this.legalStatusOfSupply
+      "marketingStatus" -> this.marketingStatus
+      "copackagedIndicator" -> this.copackagedIndicator
+      "manufacturer" -> this.manufacturer
+      "attachedDocument" -> this.attachedDocument
+      "packaging" -> this.packaging
+      "characteristic" -> this.characteristic
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -286,6 +373,21 @@ public data class PackagedProductDefinition(
      */
     public val jurisdiction: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PackagedProductDefinition.legalStatusOfSupply"
+
+    override fun elementNames(): List<kotlin.String> =
+      packagedProductDefinitionLegalStatusOfSupplyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "jurisdiction" -> this.jurisdiction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -449,6 +551,30 @@ public data class PackagedProductDefinition(
      */
     public val packaging: List<Packaging> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PackagedProductDefinition.packaging"
+
+    override fun elementNames(): List<kotlin.String> =
+      packagedProductDefinitionPackagingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "componentPart" -> this.componentPart
+        "quantity" -> this.quantity
+        "material" -> this.material
+        "alternateMaterial" -> this.alternateMaterial
+        "shelfLifeStorage" -> this.shelfLifeStorage
+        "manufacturer" -> this.manufacturer
+        "property" -> this.`property`
+        "containedItem" -> this.containedItem
+        "packaging" -> this.packaging
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -513,6 +639,21 @@ public data class PackagedProductDefinition(
       /** A value for the characteristic. */
       public val `value`: Value? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PackagedProductDefinition.packaging.property"
+
+      override fun elementNames(): List<kotlin.String> =
+        packagedProductDefinitionPackagingPropertyElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder())
         builder.id = id
@@ -677,6 +818,21 @@ public data class PackagedProductDefinition(
        */
       public val amount: Quantity? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PackagedProductDefinition.packaging.containedItem"
+
+      override fun elementNames(): List<kotlin.String> =
+        packagedProductDefinitionPackagingContainedItemElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "item" -> this.item
+          "amount" -> this.amount
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(item.toBuilder())
         builder.id = id

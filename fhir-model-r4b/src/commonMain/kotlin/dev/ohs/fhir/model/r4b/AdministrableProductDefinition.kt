@@ -27,11 +27,59 @@ import dev.ohs.fhir.model.r4b.serializers.AdministrableProductDefinitionRouteOfA
 import dev.ohs.fhir.model.r4b.serializers.AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriodSerializer
 import dev.ohs.fhir.model.r4b.serializers.AdministrableProductDefinitionSerializer
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val administrableProductDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "formOf",
+    "administrableDoseForm",
+    "unitOfPresentation",
+    "producedFrom",
+    "ingredient",
+    "device",
+    "property",
+    "routeOfAdministration",
+  )
+
+private val administrableProductDefinitionPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value", "status")
+
+private val administrableProductDefinitionRouteOfAdministrationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "firstDose",
+    "maxSingleDose",
+    "maxDosePerDay",
+    "maxDosePerTreatmentPeriod",
+    "maxTreatmentPeriod",
+    "targetSpecies",
+  )
+
+private val administrableProductDefinitionRouteOfAdministrationTargetSpeciesElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "withdrawalPeriod")
+
+private val administrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriodElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "tissue", "value", "supportingInformation")
 
 /**
  * A medicinal product in the final form which is suitable for administering to a patient (after any
@@ -199,6 +247,33 @@ public data class AdministrableProductDefinition(
    */
   public val routeOfAdministration: List<RouteOfAdministration>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "AdministrableProductDefinition"
+
+  override fun elementNames(): List<kotlin.String> = administrableProductDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "formOf" -> this.formOf
+      "administrableDoseForm" -> this.administrableDoseForm
+      "unitOfPresentation" -> this.unitOfPresentation
+      "producedFrom" -> this.producedFrom
+      "ingredient" -> this.ingredient
+      "device" -> this.device
+      "property" -> this.`property`
+      "routeOfAdministration" -> this.routeOfAdministration
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -271,6 +346,22 @@ public data class AdministrableProductDefinition(
     /** The status of characteristic e.g. assigned or pending. */
     public val status: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "AdministrableProductDefinition.property"
+
+    override fun elementNames(): List<kotlin.String> =
+      administrableProductDefinitionPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        "status" -> this.status
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id
@@ -452,6 +543,26 @@ public data class AdministrableProductDefinition(
     /** A species for which this route applies. */
     public val targetSpecies: List<TargetSpecies> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "AdministrableProductDefinition.routeOfAdministration"
+
+    override fun elementNames(): List<kotlin.String> =
+      administrableProductDefinitionRouteOfAdministrationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "firstDose" -> this.firstDose
+        "maxSingleDose" -> this.maxSingleDose
+        "maxDosePerDay" -> this.maxDosePerDay
+        "maxDosePerTreatmentPeriod" -> this.maxDosePerTreatmentPeriod
+        "maxTreatmentPeriod" -> this.maxTreatmentPeriod
+        "targetSpecies" -> this.targetSpecies
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -513,6 +624,22 @@ public data class AdministrableProductDefinition(
       /** A species specific time during which consumption of animal product is not appropriate. */
       public val withdrawalPeriod: List<WithdrawalPeriod> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "AdministrableProductDefinition.routeOfAdministration.targetSpecies"
+
+      override fun elementNames(): List<kotlin.String> =
+        administrableProductDefinitionRouteOfAdministrationTargetSpeciesElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "withdrawalPeriod" -> this.withdrawalPeriod
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder())
         builder.id = id
@@ -575,6 +702,23 @@ public data class AdministrableProductDefinition(
         /** Extra information about the withdrawal period. */
         public val supportingInformation: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "AdministrableProductDefinition.routeOfAdministration.targetSpecies.withdrawalPeriod"
+
+        override fun elementNames(): List<kotlin.String> =
+          administrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriodElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "tissue" -> this.tissue
+            "value" -> this.`value`
+            "supportingInformation" -> this.supportingInformation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(tissue.toBuilder(), `value`.toBuilder())
           builder.id = id

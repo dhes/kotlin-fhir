@@ -25,12 +25,42 @@ import dev.ohs.fhir.model.r5.serializers.PractitionerCommunicationSerializer
 import dev.ohs.fhir.model.r5.serializers.PractitionerQualificationSerializer
 import dev.ohs.fhir.model.r5.serializers.PractitionerSerializer
 import dev.ohs.fhir.model.r5.terminologies.AdministrativeGender
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val practitionerElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "name",
+    "telecom",
+    "gender",
+    "birthDate",
+    "deceased",
+    "address",
+    "photo",
+    "qualification",
+    "communication",
+  )
+
+private val practitionerQualificationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "code", "period", "issuer")
+
+private val practitionerCommunicationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "language", "preferred")
 
 /**
  * A person who is directly or indirectly involved in the provisioning of healthcare or related
@@ -223,6 +253,34 @@ public data class Practitioner(
    */
   public val communication: List<Communication> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Practitioner"
+
+  override fun elementNames(): List<String> = practitionerElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "name" -> this.name
+      "telecom" -> this.telecom
+      "gender" -> this.gender
+      "birthDate" -> this.birthDate
+      "deceased" -> this.deceased
+      "address" -> this.address
+      "photo" -> this.photo
+      "qualification" -> this.qualification
+      "communication" -> this.communication
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -303,6 +361,22 @@ public data class Practitioner(
     /** Organization that regulates and issues the qualification. */
     public val issuer: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Practitioner.qualification"
+
+    override fun elementNames(): List<String> = practitionerQualificationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "code" -> this.code
+        "period" -> this.period
+        "issuer" -> this.issuer
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -445,6 +519,20 @@ public data class Practitioner(
      */
     public val preferred: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Practitioner.communication"
+
+    override fun elementNames(): List<String> = practitionerCommunicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "language" -> this.language
+        "preferred" -> this.preferred
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(language.toBuilder())
       builder.id = id

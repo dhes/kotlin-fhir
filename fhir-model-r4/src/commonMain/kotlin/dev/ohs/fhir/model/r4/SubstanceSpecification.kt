@@ -32,11 +32,149 @@ import dev.ohs.fhir.model.r4.serializers.SubstanceSpecificationStructureIsotopeM
 import dev.ohs.fhir.model.r4.serializers.SubstanceSpecificationStructureIsotopeSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceSpecificationStructureRepresentationSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceSpecificationStructureSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceSpecificationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "status",
+    "domain",
+    "description",
+    "source",
+    "comment",
+    "moiety",
+    "property",
+    "referenceInformation",
+    "structure",
+    "code",
+    "name",
+    "molecularWeight",
+    "relationship",
+    "nucleicAcid",
+    "polymer",
+    "protein",
+    "sourceMaterial",
+  )
+
+private val substanceSpecificationMoietyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "role",
+    "identifier",
+    "name",
+    "stereochemistry",
+    "opticalActivity",
+    "molecularFormula",
+    "amount",
+  )
+
+private val substanceSpecificationPropertyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "category",
+    "code",
+    "parameters",
+    "definingSubstance",
+    "amount",
+  )
+
+private val substanceSpecificationStructureElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "stereochemistry",
+    "opticalActivity",
+    "molecularFormula",
+    "molecularFormulaByMoiety",
+    "isotope",
+    "molecularWeight",
+    "source",
+    "representation",
+  )
+
+private val substanceSpecificationStructureIsotopeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "name",
+    "substitution",
+    "halfLife",
+    "molecularWeight",
+  )
+
+private val substanceSpecificationStructureIsotopeMolecularWeightElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "method", "type", "amount")
+
+private val substanceSpecificationStructureRepresentationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "representation", "attachment")
+
+private val substanceSpecificationCodeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "status",
+    "statusDate",
+    "comment",
+    "source",
+  )
+
+private val substanceSpecificationNameElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "name",
+    "type",
+    "status",
+    "preferred",
+    "language",
+    "domain",
+    "jurisdiction",
+    "synonym",
+    "translation",
+    "official",
+    "source",
+  )
+
+private val substanceSpecificationNameOfficialElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "authority", "status", "date")
+
+private val substanceSpecificationRelationshipElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "substance",
+    "relationship",
+    "isDefining",
+    "amount",
+    "amountRatioLowLimit",
+    "amountType",
+    "source",
+  )
 
 /**
  * The detailed description of a substance, typically at a level beyond what is used for
@@ -180,6 +318,42 @@ public data class SubstanceSpecification(
   /** Material or taxonomic/anatomical source for the substance. */
   public val sourceMaterial: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstanceSpecification"
+
+  override fun elementNames(): List<kotlin.String> = substanceSpecificationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "status" -> this.status
+      "domain" -> this.domain
+      "description" -> this.description
+      "source" -> this.source
+      "comment" -> this.comment
+      "moiety" -> this.moiety
+      "property" -> this.`property`
+      "referenceInformation" -> this.referenceInformation
+      "structure" -> this.structure
+      "code" -> this.code
+      "name" -> this.name
+      "molecularWeight" -> this.molecularWeight
+      "relationship" -> this.relationship
+      "nucleicAcid" -> this.nucleicAcid
+      "polymer" -> this.polymer
+      "protein" -> this.protein
+      "sourceMaterial" -> this.sourceMaterial
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -267,6 +441,25 @@ public data class SubstanceSpecification(
     /** Quantitative value for this moiety. */
     public val amount: Amount? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.moiety"
+
+    override fun elementNames(): List<kotlin.String> = substanceSpecificationMoietyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "identifier" -> this.identifier
+        "name" -> this.name
+        "stereochemistry" -> this.stereochemistry
+        "opticalActivity" -> this.opticalActivity
+        "molecularFormula" -> this.molecularFormula
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -438,6 +631,23 @@ public data class SubstanceSpecification(
     /** Quantitative value for this property. */
     public val amount: Amount? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.property"
+
+    override fun elementNames(): List<kotlin.String> = substanceSpecificationPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "code" -> this.code
+        "parameters" -> this.parameters
+        "definingSubstance" -> this.definingSubstance
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -634,6 +844,26 @@ public data class SubstanceSpecification(
     /** Molecular structural representation. */
     public val representation: List<Representation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.structure"
+
+    override fun elementNames(): List<kotlin.String> = substanceSpecificationStructureElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "stereochemistry" -> this.stereochemistry
+        "opticalActivity" -> this.opticalActivity
+        "molecularFormula" -> this.molecularFormula
+        "molecularFormulaByMoiety" -> this.molecularFormulaByMoiety
+        "isotope" -> this.isotope
+        "molecularWeight" -> this.molecularWeight
+        "source" -> this.source
+        "representation" -> this.representation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -703,6 +933,24 @@ public data class SubstanceSpecification(
       /** The molecular weight or weight range (for proteins, polymers or nucleic acids). */
       public val molecularWeight: MolecularWeight? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSpecification.structure.isotope"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSpecificationStructureIsotopeElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "identifier" -> this.identifier
+          "name" -> this.name
+          "substitution" -> this.substitution
+          "halfLife" -> this.halfLife
+          "molecularWeight" -> this.molecularWeight
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -770,6 +1018,23 @@ public data class SubstanceSpecification(
          */
         public val amount: Quantity? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "SubstanceSpecification.structure.isotope.molecularWeight"
+
+        override fun elementNames(): List<kotlin.String> =
+          substanceSpecificationStructureIsotopeMolecularWeightElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "method" -> this.method
+            "type" -> this.type
+            "amount" -> this.amount
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -969,6 +1234,22 @@ public data class SubstanceSpecification(
       /** An attached file with the structural representation. */
       public val attachment: Attachment? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSpecification.structure.representation"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSpecificationStructureRepresentationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "representation" -> this.representation
+          "attachment" -> this.attachment
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1184,6 +1465,23 @@ public data class SubstanceSpecification(
     /** Supporting literature. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.code"
+
+    override fun elementNames(): List<kotlin.String> = substanceSpecificationCodeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "status" -> this.status
+        "statusDate" -> this.statusDate
+        "comment" -> this.comment
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1333,6 +1631,29 @@ public data class SubstanceSpecification(
     /** Supporting literature. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.name"
+
+    override fun elementNames(): List<kotlin.String> = substanceSpecificationNameElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "type" -> this.type
+        "status" -> this.status
+        "preferred" -> this.preferred
+        "language" -> this.language
+        "domain" -> this.domain
+        "jurisdiction" -> this.jurisdiction
+        "synonym" -> this.synonym
+        "translation" -> this.translation
+        "official" -> this.official
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id
@@ -1398,6 +1719,22 @@ public data class SubstanceSpecification(
       /** Date of official name change. */
       public val date: DateTime? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceSpecification.name.official"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceSpecificationNameOfficialElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "authority" -> this.authority
+          "status" -> this.status
+          "date" -> this.date
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1629,6 +1966,26 @@ public data class SubstanceSpecification(
     /** Supporting literature. */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceSpecification.relationship"
+
+    override fun elementNames(): List<kotlin.String> =
+      substanceSpecificationRelationshipElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "substance" -> this.substance
+        "relationship" -> this.relationship
+        "isDefining" -> this.isDefining
+        "amount" -> this.amount
+        "amountRatioLowLimit" -> this.amountRatioLowLimit
+        "amountType" -> this.amountType
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

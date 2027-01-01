@@ -24,10 +24,14 @@ package dev.ohs.fhir.model.r4b
 import dev.ohs.fhir.model.r4b.serializers.ParameterDefinitionSerializer
 import dev.ohs.fhir.model.r4b.terminologies.FHIRAllTypes
 import dev.ohs.fhir.model.r4b.terminologies.OperationParameterUse
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val parameterDefinitionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "name", "use", "min", "max", "documentation", "type", "profile")
 
 /**
  * Base StructureDefinition for ParameterDefinition Type: The parameters to the module. This
@@ -76,6 +80,24 @@ public data class ParameterDefinition(
    */
   public val profile: Canonical? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "ParameterDefinition"
+
+  override fun elementNames(): List<kotlin.String> = parameterDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "name" -> this.name
+      "use" -> this.use
+      "min" -> this.min
+      "max" -> this.max
+      "documentation" -> this.documentation
+      "type" -> this.type
+      "profile" -> this.profile
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

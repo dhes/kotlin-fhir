@@ -29,11 +29,68 @@ import dev.ohs.fhir.model.r4b.terminologies.CharacteristicCombination
 import dev.ohs.fhir.model.r4b.terminologies.EvidenceVariableHandling
 import dev.ohs.fhir.model.r4b.terminologies.GroupMeasure
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val evidenceVariableElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "shortTitle",
+    "subtitle",
+    "status",
+    "date",
+    "description",
+    "note",
+    "useContext",
+    "publisher",
+    "contact",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "actual",
+    "characteristicCombination",
+    "characteristic",
+    "handling",
+    "category",
+  )
+
+private val evidenceVariableCharacteristicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "definition",
+    "method",
+    "device",
+    "exclude",
+    "timeFromStart",
+    "groupMeasure",
+  )
+
+private val evidenceVariableCharacteristicTimeFromStartElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "quantity", "range", "note")
+
+private val evidenceVariableCategoryElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "value")
 
 /** The EvidenceVariable resource describes an element that knowledge (Evidence) is about. */
 @Serializable(with = EvidenceVariableSerializer::class)
@@ -323,6 +380,47 @@ public data class EvidenceVariable(
    */
   public val category: List<Category> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EvidenceVariable"
+
+  override fun elementNames(): List<kotlin.String> = evidenceVariableElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "shortTitle" -> this.shortTitle
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "date" -> this.date
+      "description" -> this.description
+      "note" -> this.note
+      "useContext" -> this.useContext
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "actual" -> this.`actual`
+      "characteristicCombination" -> this.characteristicCombination
+      "characteristic" -> this.characteristic
+      "handling" -> this.handling
+      "category" -> this.category
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -424,6 +522,25 @@ public data class EvidenceVariable(
     /** Indicates how elements are aggregated within the study effective period. */
     public val groupMeasure: Enumeration<GroupMeasure>? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceVariable.characteristic"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "definition" -> this.definition
+        "method" -> this.method
+        "device" -> this.device
+        "exclude" -> this.exclude
+        "timeFromStart" -> this.timeFromStart
+        "groupMeasure" -> this.groupMeasure
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(definition)
       builder.id = id
@@ -487,6 +604,23 @@ public data class EvidenceVariable(
       /** A human-readable string to clarify or explain concepts about the resource. */
       public val note: List<Annotation> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "EvidenceVariable.characteristic.timeFromStart"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceVariableCharacteristicTimeFromStartElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "description" -> this.description
+          "quantity" -> this.quantity
+          "range" -> this.range
+          "note" -> this.note
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -736,6 +870,20 @@ public data class EvidenceVariable(
     /** Value or set of values that define the grouping. */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceVariable.category"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableCategoryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

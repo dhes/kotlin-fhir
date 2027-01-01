@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.AnnotationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val annotationElementNames: List<String> =
+  listOf("id", "extension", "author", "time", "text")
 
 /**
  * Base StructureDefinition for Annotation Type: A text note which also contains information about
@@ -63,6 +67,20 @@ public data class Annotation(
   /** The text of the annotation in markdown format. */
   public val text: Markdown,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "Annotation"
+
+  override fun elementNames(): List<String> = annotationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "author" -> this.author
+      "time" -> this.time
+      "text" -> this.text
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(text.toBuilder())
     builder.id = id

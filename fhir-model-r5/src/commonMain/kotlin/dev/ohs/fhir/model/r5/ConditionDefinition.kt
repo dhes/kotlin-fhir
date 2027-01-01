@@ -30,11 +30,68 @@ import dev.ohs.fhir.model.r5.serializers.ConditionDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.ConditionPreconditionType
 import dev.ohs.fhir.model.r5.terminologies.ConditionQuestionnairePurpose
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val conditionDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "subtitle",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "code",
+    "severity",
+    "bodySite",
+    "stage",
+    "hasSeverity",
+    "hasBodySite",
+    "hasStage",
+    "definition",
+    "observation",
+    "medication",
+    "precondition",
+    "team",
+    "questionnaire",
+    "plan",
+  )
+
+private val conditionDefinitionObservationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "code")
+
+private val conditionDefinitionMedicationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "code")
+
+private val conditionDefinitionPreconditionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "code", "value")
+
+private val conditionDefinitionQuestionnaireElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "purpose", "reference")
+
+private val conditionDefinitionPlanElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "role", "reference")
 
 /** A definition of a condition and information relevant to managing it. */
 @Serializable(with = ConditionDefinitionSerializer::class)
@@ -340,6 +397,52 @@ public data class ConditionDefinition(
   /** Plan that is appropriate. */
   public val plan: List<Plan> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ConditionDefinition"
+
+  override fun elementNames(): List<kotlin.String> = conditionDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "code" -> this.code
+      "severity" -> this.severity
+      "bodySite" -> this.bodySite
+      "stage" -> this.stage
+      "hasSeverity" -> this.hasSeverity
+      "hasBodySite" -> this.hasBodySite
+      "hasStage" -> this.hasStage
+      "definition" -> this.definition
+      "observation" -> this.observation
+      "medication" -> this.medication
+      "precondition" -> this.precondition
+      "team" -> this.team
+      "questionnaire" -> this.questionnaire
+      "plan" -> this.plan
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -429,6 +532,20 @@ public data class ConditionDefinition(
     /** Code for relevant Observation. */
     public val code: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConditionDefinition.observation"
+
+    override fun elementNames(): List<kotlin.String> = conditionDefinitionObservationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "code" -> this.code
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -542,6 +659,20 @@ public data class ConditionDefinition(
     /** Code for relevant Medication. */
     public val code: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConditionDefinition.medication"
+
+    override fun elementNames(): List<kotlin.String> = conditionDefinitionMedicationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "code" -> this.code
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -657,6 +788,21 @@ public data class ConditionDefinition(
     /** Value of Observation. */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConditionDefinition.precondition"
+
+    override fun elementNames(): List<kotlin.String> = conditionDefinitionPreconditionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "code" -> this.code
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -799,6 +945,20 @@ public data class ConditionDefinition(
     /** Specific Questionnaire. */
     public val reference: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConditionDefinition.questionnaire"
+
+    override fun elementNames(): List<kotlin.String> = conditionDefinitionQuestionnaireElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "purpose" -> this.purpose
+        "reference" -> this.reference
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -913,6 +1073,20 @@ public data class ConditionDefinition(
     /** The actual plan. */
     public val reference: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConditionDefinition.plan"
+
+    override fun elementNames(): List<kotlin.String> = conditionDefinitionPlanElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "reference" -> this.reference
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(reference.toBuilder())
       builder.id = id

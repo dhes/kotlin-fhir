@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.ExtendedContactDetailSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val extendedContactDetailElementNames: List<String> =
+  listOf("id", "extension", "purpose", "name", "telecom", "address", "organization", "period")
 
 /**
  * ExtendedContactDetail Type: Specifies contact information for a specific purpose over a period of
@@ -86,6 +90,23 @@ public data class ExtendedContactDetail(
    */
   public val period: Period? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "ExtendedContactDetail"
+
+  override fun elementNames(): List<String> = extendedContactDetailElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "purpose" -> this.purpose
+      "name" -> this.name
+      "telecom" -> this.telecom
+      "address" -> this.address
+      "organization" -> this.organization
+      "period" -> this.period
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -25,12 +25,50 @@ import dev.ohs.fhir.model.r4b.serializers.CommunicationRequestPayloadSerializer
 import dev.ohs.fhir.model.r4b.serializers.CommunicationRequestSerializer
 import dev.ohs.fhir.model.r4b.terminologies.RequestPriority
 import dev.ohs.fhir.model.r4b.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val communicationRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "replaces",
+    "groupIdentifier",
+    "status",
+    "statusReason",
+    "category",
+    "priority",
+    "doNotPerform",
+    "medium",
+    "subject",
+    "about",
+    "encounter",
+    "payload",
+    "occurrence",
+    "authoredOn",
+    "requester",
+    "recipient",
+    "sender",
+    "reasonCode",
+    "reasonReference",
+    "note",
+  )
+
+private val communicationRequestPayloadElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "content")
 
 /**
  * A request to convey information; e.g. the CDS system proposes that an alert be sent to a
@@ -256,6 +294,45 @@ public data class CommunicationRequest(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "CommunicationRequest"
+
+  override fun elementNames(): List<String> = communicationRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "category" -> this.category
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "medium" -> this.medium
+      "subject" -> this.subject
+      "about" -> this.about
+      "encounter" -> this.encounter
+      "payload" -> this.payload
+      "occurrence" -> this.occurrence
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "recipient" -> this.recipient
+      "sender" -> this.sender
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -336,6 +413,19 @@ public data class CommunicationRequest(
      */
     public val content: Content,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "CommunicationRequest.payload"
+
+    override fun elementNames(): List<String> = communicationRequestPayloadElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "content" -> this.content
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(content)
       builder.id = id

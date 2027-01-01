@@ -23,11 +23,18 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.ParametersParameterSerializer
 import dev.ohs.fhir.model.r4.serializers.ParametersSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val parametersElementNames: List<kotlin.String> =
+  listOf("id", "meta", "implicitRules", "language", "parameter")
+
+private val parametersParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "value", "resource", "part")
 
 /**
  * This resource is a non-persisted resource used to pass information into and back from an
@@ -79,6 +86,20 @@ public data class Parameters(
   /** A parameter passed to or received from the operation. */
   public val parameter: List<Parameter> = listOf(),
 ) : Resource() {
+  override fun fhirType(): kotlin.String = "Parameters"
+
+  override fun elementNames(): List<kotlin.String> = parametersElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "parameter" -> this.parameter
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -148,6 +169,22 @@ public data class Parameters(
      */
     public val part: List<Parameter> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Parameters.parameter"
+
+    override fun elementNames(): List<kotlin.String> = parametersParameterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "value" -> this.`value`
+        "resource" -> this.resource
+        "part" -> this.part
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id

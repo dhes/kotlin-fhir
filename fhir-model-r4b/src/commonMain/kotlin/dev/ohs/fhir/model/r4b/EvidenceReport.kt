@@ -29,11 +29,70 @@ import dev.ohs.fhir.model.r4b.serializers.EvidenceReportSubjectSerializer
 import dev.ohs.fhir.model.r4b.terminologies.ListMode
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ReportRelationshipType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val evidenceReportElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "status",
+    "useContext",
+    "identifier",
+    "relatedIdentifier",
+    "citeAs",
+    "type",
+    "note",
+    "relatedArtifact",
+    "subject",
+    "publisher",
+    "contact",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatesTo",
+    "section",
+  )
+
+private val evidenceReportSubjectElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "characteristic", "note")
+
+private val evidenceReportSubjectCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value", "exclude", "period")
+
+private val evidenceReportRelatesToElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "target")
+
+private val evidenceReportSectionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "title",
+    "focus",
+    "focusReference",
+    "author",
+    "text",
+    "mode",
+    "orderedBy",
+    "entryClassifier",
+    "entryReference",
+    "entryQuantity",
+    "emptyReason",
+    "section",
+  )
 
 /**
  * The EvidenceReport Resource is a specialized container for a collection of resources and codable
@@ -263,6 +322,41 @@ public data class EvidenceReport(
   /** The root of the sections that make up the composition. */
   public val section: List<Section> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EvidenceReport"
+
+  override fun elementNames(): List<kotlin.String> = evidenceReportElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "status" -> this.status
+      "useContext" -> this.useContext
+      "identifier" -> this.identifier
+      "relatedIdentifier" -> this.relatedIdentifier
+      "citeAs" -> this.citeAs
+      "type" -> this.type
+      "note" -> this.note
+      "relatedArtifact" -> this.relatedArtifact
+      "subject" -> this.subject
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatesTo" -> this.relatesTo
+      "section" -> this.section
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -341,6 +435,20 @@ public data class EvidenceReport(
     /** Used for general notes and annotations not coded elsewhere. */
     public val note: List<Annotation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceReport.subject"
+
+    override fun elementNames(): List<kotlin.String> = evidenceReportSubjectElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "characteristic" -> this.characteristic
+        "note" -> this.note
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -409,6 +517,23 @@ public data class EvidenceReport(
       /** Timeframe for the characteristic. */
       public val period: Period? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "EvidenceReport.subject.characteristic"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceReportSubjectCharacteristicElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          "exclude" -> this.exclude
+          "period" -> this.period
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -649,6 +774,20 @@ public data class EvidenceReport(
     /** The target composition/document of this relationship. */
     public val target: Target,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceReport.relatesTo"
+
+    override fun elementNames(): List<kotlin.String> = evidenceReportRelatesToElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "target" -> this.target
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -872,6 +1011,30 @@ public data class EvidenceReport(
      */
     public val section: List<Section> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceReport.section"
+
+    override fun elementNames(): List<kotlin.String> = evidenceReportSectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "title" -> this.title
+        "focus" -> this.focus
+        "focusReference" -> this.focusReference
+        "author" -> this.author
+        "text" -> this.text
+        "mode" -> this.mode
+        "orderedBy" -> this.orderedBy
+        "entryClassifier" -> this.entryClassifier
+        "entryReference" -> this.entryReference
+        "entryQuantity" -> this.entryQuantity
+        "emptyReason" -> this.emptyReason
+        "section" -> this.section
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

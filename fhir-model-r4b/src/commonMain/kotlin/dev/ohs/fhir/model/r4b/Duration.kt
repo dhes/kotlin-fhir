@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.DurationSerializer
 import dev.ohs.fhir.model.r4b.terminologies.QuantityComparator
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val durationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "value", "comparator", "unit", "system", "code")
 
 /** Base StructureDefinition for Duration Type: A length of time. */
 @Serializable(with = DurationSerializer::class)
@@ -75,6 +79,22 @@ public data class Duration(
    */
   override val code: Code? = null,
 ) : Quantity() {
+  override fun fhirType(): kotlin.String = "Duration"
+
+  override fun elementNames(): List<kotlin.String> = durationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "comparator" -> this.comparator
+      "unit" -> this.unit
+      "system" -> this.system
+      "code" -> this.code
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

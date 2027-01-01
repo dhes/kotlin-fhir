@@ -40,11 +40,228 @@ import dev.ohs.fhir.model.r5.serializers.ClaimResponseTotalSerializer
 import dev.ohs.fhir.model.r5.terminologies.ClaimProcessingCodes
 import dev.ohs.fhir.model.r5.terminologies.FinancialResourceStatusCodes
 import dev.ohs.fhir.model.r5.terminologies.Use
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val claimResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "traceNumber",
+    "status",
+    "type",
+    "subType",
+    "use",
+    "patient",
+    "created",
+    "insurer",
+    "requestor",
+    "request",
+    "outcome",
+    "decision",
+    "disposition",
+    "preAuthRef",
+    "preAuthPeriod",
+    "event",
+    "payeeType",
+    "encounter",
+    "diagnosisRelatedGroup",
+    "item",
+    "addItem",
+    "adjudication",
+    "total",
+    "payment",
+    "fundsReserve",
+    "formCode",
+    "form",
+    "processNote",
+    "communicationRequest",
+    "insurance",
+    "error",
+  )
+
+private val claimResponseEventElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "when")
+
+private val claimResponseItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "itemSequence",
+    "traceNumber",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+    "detail",
+  )
+
+private val claimResponseItemReviewOutcomeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "decision",
+    "reason",
+    "preAuthRef",
+    "preAuthPeriod",
+  )
+
+private val claimResponseItemAdjudicationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "reason", "amount", "quantity")
+
+private val claimResponseItemDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "detailSequence",
+    "traceNumber",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+    "subDetail",
+  )
+
+private val claimResponseItemDetailSubDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "subDetailSequence",
+    "traceNumber",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+  )
+
+private val claimResponseAddItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "itemSequence",
+    "detailSequence",
+    "subdetailSequence",
+    "traceNumber",
+    "provider",
+    "revenue",
+    "productOrService",
+    "productOrServiceEnd",
+    "request",
+    "modifier",
+    "programCode",
+    "serviced",
+    "location",
+    "quantity",
+    "unitPrice",
+    "factor",
+    "tax",
+    "net",
+    "bodySite",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+    "detail",
+  )
+
+private val claimResponseAddItemBodySiteElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "site", "subSite")
+
+private val claimResponseAddItemDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "traceNumber",
+    "revenue",
+    "productOrService",
+    "productOrServiceEnd",
+    "modifier",
+    "quantity",
+    "unitPrice",
+    "factor",
+    "tax",
+    "net",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+    "subDetail",
+  )
+
+private val claimResponseAddItemDetailSubDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "traceNumber",
+    "revenue",
+    "productOrService",
+    "productOrServiceEnd",
+    "modifier",
+    "quantity",
+    "unitPrice",
+    "factor",
+    "tax",
+    "net",
+    "noteNumber",
+    "reviewOutcome",
+    "adjudication",
+  )
+
+private val claimResponseTotalElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "amount")
+
+private val claimResponsePaymentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "adjustment",
+    "adjustmentReason",
+    "date",
+    "amount",
+    "identifier",
+  )
+
+private val claimResponseProcessNoteElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "number", "type", "text", "language")
+
+private val claimResponseInsuranceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "focal",
+    "coverage",
+    "businessArrangement",
+    "claimResponse",
+  )
+
+private val claimResponseErrorElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "itemSequence",
+    "detailSequence",
+    "subDetailSequence",
+    "code",
+    "expression",
+  )
 
 /** This resource provides the adjudication details from the processing of a Claim resource. */
 @Serializable(with = ClaimResponseSerializer::class)
@@ -332,6 +549,55 @@ public data class ClaimResponse(
    */
   public val error: List<Error> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ClaimResponse"
+
+  override fun elementNames(): List<kotlin.String> = claimResponseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "traceNumber" -> this.traceNumber
+      "status" -> this.status
+      "type" -> this.type
+      "subType" -> this.subType
+      "use" -> this.use
+      "patient" -> this.patient
+      "created" -> this.created
+      "insurer" -> this.insurer
+      "requestor" -> this.requestor
+      "request" -> this.request
+      "outcome" -> this.outcome
+      "decision" -> this.decision
+      "disposition" -> this.disposition
+      "preAuthRef" -> this.preAuthRef
+      "preAuthPeriod" -> this.preAuthPeriod
+      "event" -> this.event
+      "payeeType" -> this.payeeType
+      "encounter" -> this.encounter
+      "diagnosisRelatedGroup" -> this.diagnosisRelatedGroup
+      "item" -> this.item
+      "addItem" -> this.addItem
+      "adjudication" -> this.adjudication
+      "total" -> this.total
+      "payment" -> this.payment
+      "fundsReserve" -> this.fundsReserve
+      "formCode" -> this.formCode
+      "form" -> this.form
+      "processNote" -> this.processNote
+      "communicationRequest" -> this.communicationRequest
+      "insurance" -> this.insurance
+      "error" -> this.error
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -427,6 +693,20 @@ public data class ClaimResponse(
      */
     public val `when`: When,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.event"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseEventElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "when" -> this.`when`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -586,6 +866,24 @@ public data class ClaimResponse(
      */
     public val detail: List<Detail> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.item"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "itemSequence" -> this.itemSequence
+        "traceNumber" -> this.traceNumber
+        "noteNumber" -> this.noteNumber
+        "reviewOutcome" -> this.reviewOutcome
+        "adjudication" -> this.adjudication
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(itemSequence.toBuilder())
       builder.id = id
@@ -664,6 +962,22 @@ public data class ClaimResponse(
       /** The time frame during which this authorization is effective. */
       public val preAuthPeriod: Period? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ClaimResponse.item.reviewOutcome"
+
+      override fun elementNames(): List<kotlin.String> = claimResponseItemReviewOutcomeElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "decision" -> this.decision
+          "reason" -> this.reason
+          "preAuthRef" -> this.preAuthRef
+          "preAuthPeriod" -> this.preAuthPeriod
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -833,6 +1147,22 @@ public data class ClaimResponse(
        */
       public val quantity: Quantity? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ClaimResponse.item.adjudication"
+
+      override fun elementNames(): List<kotlin.String> = claimResponseItemAdjudicationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "category" -> this.category
+          "reason" -> this.reason
+          "amount" -> this.amount
+          "quantity" -> this.quantity
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(category.toBuilder())
         builder.id = id
@@ -990,6 +1320,24 @@ public data class ClaimResponse(
       /** A sub-detail adjudication of a simple product or service. */
       public val subDetail: List<SubDetail> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ClaimResponse.item.detail"
+
+      override fun elementNames(): List<kotlin.String> = claimResponseItemDetailElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "detailSequence" -> this.detailSequence
+          "traceNumber" -> this.traceNumber
+          "noteNumber" -> this.noteNumber
+          "reviewOutcome" -> this.reviewOutcome
+          "adjudication" -> this.adjudication
+          "subDetail" -> this.subDetail
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(detailSequence.toBuilder())
         builder.id = id
@@ -1057,6 +1405,24 @@ public data class ClaimResponse(
         /** The adjudication results. */
         public val adjudication: List<Adjudication> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ClaimResponse.item.detail.subDetail"
+
+        override fun elementNames(): List<kotlin.String> =
+          claimResponseItemDetailSubDetailElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "subDetailSequence" -> this.subDetailSequence
+            "traceNumber" -> this.traceNumber
+            "noteNumber" -> this.noteNumber
+            "reviewOutcome" -> this.reviewOutcome
+            "adjudication" -> this.adjudication
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(subDetailSequence.toBuilder())
           builder.id = id
@@ -1440,6 +1806,41 @@ public data class ClaimResponse(
     /** The second-tier service adjudications for payor added services. */
     public val detail: List<Detail> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.addItem"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseAddItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "itemSequence" -> this.itemSequence
+        "detailSequence" -> this.detailSequence
+        "subdetailSequence" -> this.subdetailSequence
+        "traceNumber" -> this.traceNumber
+        "provider" -> this.provider
+        "revenue" -> this.revenue
+        "productOrService" -> this.productOrService
+        "productOrServiceEnd" -> this.productOrServiceEnd
+        "request" -> this.request
+        "modifier" -> this.modifier
+        "programCode" -> this.programCode
+        "serviced" -> this.serviced
+        "location" -> this.location
+        "quantity" -> this.quantity
+        "unitPrice" -> this.unitPrice
+        "factor" -> this.factor
+        "tax" -> this.tax
+        "net" -> this.net
+        "bodySite" -> this.bodySite
+        "noteNumber" -> this.noteNumber
+        "reviewOutcome" -> this.reviewOutcome
+        "adjudication" -> this.adjudication
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1521,6 +1922,20 @@ public data class ClaimResponse(
       /** A region or surface of the bodySite, e.g. limb region or tooth surface(s). */
       public val subSite: List<CodeableConcept> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ClaimResponse.addItem.bodySite"
+
+      override fun elementNames(): List<kotlin.String> = claimResponseAddItemBodySiteElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "site" -> this.site
+          "subSite" -> this.subSite
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(site.toBuilderList())
         builder.id = id
@@ -1701,6 +2116,32 @@ public data class ClaimResponse(
       /** The third-tier service adjudications for payor added services. */
       public val subDetail: List<SubDetail> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ClaimResponse.addItem.detail"
+
+      override fun elementNames(): List<kotlin.String> = claimResponseAddItemDetailElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "traceNumber" -> this.traceNumber
+          "revenue" -> this.revenue
+          "productOrService" -> this.productOrService
+          "productOrServiceEnd" -> this.productOrServiceEnd
+          "modifier" -> this.modifier
+          "quantity" -> this.quantity
+          "unitPrice" -> this.unitPrice
+          "factor" -> this.factor
+          "tax" -> this.tax
+          "net" -> this.net
+          "noteNumber" -> this.noteNumber
+          "reviewOutcome" -> this.reviewOutcome
+          "adjudication" -> this.adjudication
+          "subDetail" -> this.subDetail
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1831,6 +2272,32 @@ public data class ClaimResponse(
         /** The adjudication results. */
         public val adjudication: List<Item.Adjudication> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ClaimResponse.addItem.detail.subDetail"
+
+        override fun elementNames(): List<kotlin.String> =
+          claimResponseAddItemDetailSubDetailElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "traceNumber" -> this.traceNumber
+            "revenue" -> this.revenue
+            "productOrService" -> this.productOrService
+            "productOrServiceEnd" -> this.productOrServiceEnd
+            "modifier" -> this.modifier
+            "quantity" -> this.quantity
+            "unitPrice" -> this.unitPrice
+            "factor" -> this.factor
+            "tax" -> this.tax
+            "net" -> this.net
+            "noteNumber" -> this.noteNumber
+            "reviewOutcome" -> this.reviewOutcome
+            "adjudication" -> this.adjudication
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -2437,6 +2904,20 @@ public data class ClaimResponse(
     /** Monetary total amount associated with the category. */
     public val amount: Money,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.total"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseTotalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(category.toBuilder(), amount.toBuilder())
       builder.id = id
@@ -2573,6 +3054,24 @@ public data class ClaimResponse(
      */
     public val identifier: Identifier? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.payment"
+
+    override fun elementNames(): List<kotlin.String> = claimResponsePaymentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "adjustment" -> this.adjustment
+        "adjustmentReason" -> this.adjustmentReason
+        "date" -> this.date
+        "amount" -> this.amount
+        "identifier" -> this.identifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder(), amount.toBuilder())
       builder.id = id
@@ -2722,6 +3221,22 @@ public data class ClaimResponse(
      */
     public val language: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.processNote"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseProcessNoteElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "number" -> this.number
+        "type" -> this.type
+        "text" -> this.text
+        "language" -> this.language
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(text.toBuilder())
       builder.id = id
@@ -2882,6 +3397,23 @@ public data class ClaimResponse(
      */
     public val claimResponse: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.insurance"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseInsuranceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "sequence" -> this.sequence
+        "focal" -> this.focal
+        "coverage" -> this.coverage
+        "businessArrangement" -> this.businessArrangement
+        "claimResponse" -> this.claimResponse
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(sequence.toBuilder(), focal.toBuilder(), coverage.toBuilder())
       builder.id = id
@@ -3056,6 +3588,23 @@ public data class ClaimResponse(
      */
     public val expression: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClaimResponse.error"
+
+    override fun elementNames(): List<kotlin.String> = claimResponseErrorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "itemSequence" -> this.itemSequence
+        "detailSequence" -> this.detailSequence
+        "subDetailSequence" -> this.subDetailSequence
+        "code" -> this.code
+        "expression" -> this.expression
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

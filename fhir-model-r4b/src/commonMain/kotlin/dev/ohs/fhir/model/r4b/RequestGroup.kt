@@ -35,11 +35,74 @@ import dev.ohs.fhir.model.r4b.terminologies.ActionSelectionBehavior
 import dev.ohs.fhir.model.r4b.terminologies.RequestIntent
 import dev.ohs.fhir.model.r4b.terminologies.RequestPriority
 import dev.ohs.fhir.model.r4b.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val requestGroupElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "groupIdentifier",
+    "status",
+    "intent",
+    "priority",
+    "code",
+    "subject",
+    "encounter",
+    "authoredOn",
+    "author",
+    "reasonCode",
+    "reasonReference",
+    "note",
+    "action",
+  )
+
+private val requestGroupActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "prefix",
+    "title",
+    "description",
+    "textEquivalent",
+    "priority",
+    "code",
+    "documentation",
+    "condition",
+    "relatedAction",
+    "timing",
+    "participant",
+    "type",
+    "groupingBehavior",
+    "selectionBehavior",
+    "requiredBehavior",
+    "precheckBehavior",
+    "cardinalityBehavior",
+    "resource",
+    "action",
+  )
+
+private val requestGroupActionConditionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "kind", "expression")
+
+private val requestGroupActionRelatedActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "actionId", "relationship", "offset")
 
 /**
  * A group of related requests that can be used to capture intended activities that have
@@ -213,6 +276,41 @@ public data class RequestGroup(
   /** The actions, if any, produced by the evaluation of the artifact. */
   public val action: List<Action> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "RequestGroup"
+
+  override fun elementNames(): List<kotlin.String> = requestGroupElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "authoredOn" -> this.authoredOn
+      "author" -> this.author
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "note" -> this.note
+      "action" -> this.action
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -346,6 +444,37 @@ public data class RequestGroup(
     /** Sub actions. */
     public val action: List<Action> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RequestGroup.action"
+
+    override fun elementNames(): List<kotlin.String> = requestGroupActionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "prefix" -> this.prefix
+        "title" -> this.title
+        "description" -> this.description
+        "textEquivalent" -> this.textEquivalent
+        "priority" -> this.priority
+        "code" -> this.code
+        "documentation" -> this.documentation
+        "condition" -> this.condition
+        "relatedAction" -> this.relatedAction
+        "timing" -> this.timing
+        "participant" -> this.participant
+        "type" -> this.type
+        "groupingBehavior" -> this.groupingBehavior
+        "selectionBehavior" -> this.selectionBehavior
+        "requiredBehavior" -> this.requiredBehavior
+        "precheckBehavior" -> this.precheckBehavior
+        "cardinalityBehavior" -> this.cardinalityBehavior
+        "resource" -> this.resource
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -432,6 +561,20 @@ public data class RequestGroup(
        */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestGroup.action.condition"
+
+      override fun elementNames(): List<kotlin.String> = requestGroupActionConditionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "kind" -> this.kind
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(kind)
         builder.id = id
@@ -561,6 +704,21 @@ public data class RequestGroup(
        */
       public val offset: Offset? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestGroup.action.relatedAction"
+
+      override fun elementNames(): List<kotlin.String> = requestGroupActionRelatedActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "actionId" -> this.actionId
+          "relationship" -> this.relationship
+          "offset" -> this.offset
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

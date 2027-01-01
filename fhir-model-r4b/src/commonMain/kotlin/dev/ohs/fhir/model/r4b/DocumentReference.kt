@@ -28,11 +28,60 @@ import dev.ohs.fhir.model.r4b.serializers.DocumentReferenceSerializer
 import dev.ohs.fhir.model.r4b.terminologies.CompositionStatus
 import dev.ohs.fhir.model.r4b.terminologies.DocumentReferenceStatus
 import dev.ohs.fhir.model.r4b.terminologies.DocumentRelationshipType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val documentReferenceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "masterIdentifier",
+    "identifier",
+    "status",
+    "docStatus",
+    "type",
+    "category",
+    "subject",
+    "date",
+    "author",
+    "authenticator",
+    "custodian",
+    "relatesTo",
+    "description",
+    "securityLabel",
+    "content",
+    "context",
+  )
+
+private val documentReferenceRelatesToElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "target")
+
+private val documentReferenceContentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "attachment", "format")
+
+private val documentReferenceContextElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "encounter",
+    "event",
+    "period",
+    "facilityType",
+    "practiceSetting",
+    "sourcePatientInfo",
+    "related",
+  )
 
 /**
  * A reference to a document of any kind for any purpose. Provides metadata about the document so
@@ -262,6 +311,39 @@ public data class DocumentReference(
    */
   public val context: Context? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "DocumentReference"
+
+  override fun elementNames(): List<kotlin.String> = documentReferenceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "masterIdentifier" -> this.masterIdentifier
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "docStatus" -> this.docStatus
+      "type" -> this.type
+      "category" -> this.category
+      "subject" -> this.subject
+      "date" -> this.date
+      "author" -> this.author
+      "authenticator" -> this.authenticator
+      "custodian" -> this.custodian
+      "relatesTo" -> this.relatesTo
+      "description" -> this.description
+      "securityLabel" -> this.securityLabel
+      "content" -> this.content
+      "context" -> this.context
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -343,6 +425,20 @@ public data class DocumentReference(
     /** The target document of this relationship. */
     public val target: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DocumentReference.relatesTo"
+
+    override fun elementNames(): List<kotlin.String> = documentReferenceRelatesToElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "target" -> this.target
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -474,6 +570,20 @@ public data class DocumentReference(
      */
     public val format: Coding? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DocumentReference.content"
+
+    override fun elementNames(): List<kotlin.String> = documentReferenceContentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "attachment" -> this.attachment
+        "format" -> this.format
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(attachment.toBuilder())
       builder.id = id
@@ -633,6 +743,25 @@ public data class DocumentReference(
      */
     public val related: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DocumentReference.context"
+
+    override fun elementNames(): List<kotlin.String> = documentReferenceContextElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "encounter" -> this.encounter
+        "event" -> this.event
+        "period" -> this.period
+        "facilityType" -> this.facilityType
+        "practiceSetting" -> this.practiceSetting
+        "sourcePatientInfo" -> this.sourcePatientInfo
+        "related" -> this.related
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

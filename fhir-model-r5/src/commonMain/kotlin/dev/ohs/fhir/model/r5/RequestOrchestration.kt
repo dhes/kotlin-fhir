@@ -40,11 +40,112 @@ import dev.ohs.fhir.model.r5.terminologies.ActionSelectionBehavior
 import dev.ohs.fhir.model.r5.terminologies.RequestIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val requestOrchestrationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "groupIdentifier",
+    "status",
+    "intent",
+    "priority",
+    "code",
+    "subject",
+    "encounter",
+    "authoredOn",
+    "author",
+    "reason",
+    "goal",
+    "note",
+    "action",
+  )
+
+private val requestOrchestrationActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "linkId",
+    "prefix",
+    "title",
+    "description",
+    "textEquivalent",
+    "priority",
+    "code",
+    "documentation",
+    "goal",
+    "condition",
+    "input",
+    "output",
+    "relatedAction",
+    "timing",
+    "location",
+    "participant",
+    "type",
+    "groupingBehavior",
+    "selectionBehavior",
+    "requiredBehavior",
+    "precheckBehavior",
+    "cardinalityBehavior",
+    "resource",
+    "definition",
+    "transform",
+    "dynamicValue",
+    "action",
+  )
+
+private val requestOrchestrationActionConditionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "kind", "expression")
+
+private val requestOrchestrationActionInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "requirement", "relatedData")
+
+private val requestOrchestrationActionOutputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "requirement", "relatedData")
+
+private val requestOrchestrationActionRelatedActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "targetId",
+    "relationship",
+    "endRelationship",
+    "offset",
+  )
+
+private val requestOrchestrationActionParticipantElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "typeCanonical",
+    "typeReference",
+    "role",
+    "function",
+    "actor",
+  )
+
+private val requestOrchestrationActionDynamicValueElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "path", "expression")
 
 /**
  * A set of related requests that can be used to capture intended activities that have
@@ -225,6 +326,41 @@ public data class RequestOrchestration(
   /** The actions, if any, produced by the evaluation of the artifact. */
   public val action: List<Action> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "RequestOrchestration"
+
+  override fun elementNames(): List<kotlin.String> = requestOrchestrationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "authoredOn" -> this.authoredOn
+      "author" -> this.author
+      "reason" -> this.reason
+      "goal" -> this.goal
+      "note" -> this.note
+      "action" -> this.action
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -425,6 +561,45 @@ public data class RequestOrchestration(
     /** Sub actions. */
     public val action: List<Action> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RequestOrchestration.action"
+
+    override fun elementNames(): List<kotlin.String> = requestOrchestrationActionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "linkId" -> this.linkId
+        "prefix" -> this.prefix
+        "title" -> this.title
+        "description" -> this.description
+        "textEquivalent" -> this.textEquivalent
+        "priority" -> this.priority
+        "code" -> this.code
+        "documentation" -> this.documentation
+        "goal" -> this.goal
+        "condition" -> this.condition
+        "input" -> this.input
+        "output" -> this.output
+        "relatedAction" -> this.relatedAction
+        "timing" -> this.timing
+        "location" -> this.location
+        "participant" -> this.participant
+        "type" -> this.type
+        "groupingBehavior" -> this.groupingBehavior
+        "selectionBehavior" -> this.selectionBehavior
+        "requiredBehavior" -> this.requiredBehavior
+        "precheckBehavior" -> this.precheckBehavior
+        "cardinalityBehavior" -> this.cardinalityBehavior
+        "resource" -> this.resource
+        "definition" -> this.definition
+        "transform" -> this.transform
+        "dynamicValue" -> this.dynamicValue
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -519,6 +694,21 @@ public data class RequestOrchestration(
        */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.condition"
+
+      override fun elementNames(): List<kotlin.String> =
+        requestOrchestrationActionConditionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "kind" -> this.kind
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(kind)
         builder.id = id
@@ -655,6 +845,21 @@ public data class RequestOrchestration(
        */
       public val relatedData: Id? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.input"
+
+      override fun elementNames(): List<kotlin.String> = requestOrchestrationActionInputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "title" -> this.title
+          "requirement" -> this.requirement
+          "relatedData" -> this.relatedData
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -795,6 +1000,22 @@ public data class RequestOrchestration(
        */
       public val relatedData: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.output"
+
+      override fun elementNames(): List<kotlin.String> =
+        requestOrchestrationActionOutputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "title" -> this.title
+          "requirement" -> this.requirement
+          "relatedData" -> this.relatedData
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -930,6 +1151,23 @@ public data class RequestOrchestration(
        */
       public val offset: Offset? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.relatedAction"
+
+      override fun elementNames(): List<kotlin.String> =
+        requestOrchestrationActionRelatedActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "targetId" -> this.targetId
+          "relationship" -> this.relationship
+          "endRelationship" -> this.endRelationship
+          "offset" -> this.offset
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -1093,6 +1331,25 @@ public data class RequestOrchestration(
       /** A reference to the actual participant. */
       public val actor: Actor? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.participant"
+
+      override fun elementNames(): List<kotlin.String> =
+        requestOrchestrationActionParticipantElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "typeCanonical" -> this.typeCanonical
+          "typeReference" -> this.typeReference
+          "role" -> this.role
+          "function" -> this.function
+          "actor" -> this.actor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1278,6 +1535,21 @@ public data class RequestOrchestration(
        */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "RequestOrchestration.action.dynamicValue"
+
+      override fun elementNames(): List<kotlin.String> =
+        requestOrchestrationActionDynamicValueElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "path" -> this.path
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

@@ -29,10 +29,38 @@ import dev.ohs.fhir.model.r5.serializers.DataRequirementValueFilterSerializer
 import dev.ohs.fhir.model.r5.terminologies.FHIRTypes
 import dev.ohs.fhir.model.r5.terminologies.SortDirection
 import dev.ohs.fhir.model.r5.terminologies.ValueFilterComparator
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val dataRequirementElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "type",
+    "profile",
+    "subject",
+    "mustSupport",
+    "codeFilter",
+    "dateFilter",
+    "valueFilter",
+    "limit",
+    "sort",
+  )
+
+private val dataRequirementCodeFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "path", "searchParam", "valueSet", "code")
+
+private val dataRequirementDateFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "path", "searchParam", "value")
+
+private val dataRequirementValueFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "path", "searchParam", "comparator", "value")
+
+private val dataRequirementSortElementNames: List<kotlin.String> =
+  listOf("id", "extension", "path", "direction")
 
 /**
  * DataRequirement Type: Describes a required data item for evaluation in terms of the type of data,
@@ -120,6 +148,26 @@ public data class DataRequirement(
    */
   public val sort: List<Sort> = listOf(),
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "DataRequirement"
+
+  override fun elementNames(): List<kotlin.String> = dataRequirementElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "profile" -> this.profile
+      "subject" -> this.subject
+      "mustSupport" -> this.mustSupport
+      "codeFilter" -> this.codeFilter
+      "dateFilter" -> this.dateFilter
+      "valueFilter" -> this.valueFilter
+      "limit" -> this.limit
+      "sort" -> this.sort
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id
@@ -192,6 +240,21 @@ public data class DataRequirement(
      */
     public val code: List<Coding> = listOf(),
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DataRequirement.codeFilter"
+
+    override fun elementNames(): List<kotlin.String> = dataRequirementCodeFilterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "path" -> this.path
+        "searchParam" -> this.searchParam
+        "valueSet" -> this.valueSet
+        "code" -> this.code
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -324,6 +387,20 @@ public data class DataRequirement(
      */
     public val `value`: Value? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DataRequirement.dateFilter"
+
+    override fun elementNames(): List<kotlin.String> = dataRequirementDateFilterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "path" -> this.path
+        "searchParam" -> this.searchParam
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -471,6 +548,21 @@ public data class DataRequirement(
     /** The value of the filter. */
     public val `value`: Value? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DataRequirement.valueFilter"
+
+    override fun elementNames(): List<kotlin.String> = dataRequirementValueFilterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "path" -> this.path
+        "searchParam" -> this.searchParam
+        "comparator" -> this.comparator
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -599,6 +691,19 @@ public data class DataRequirement(
     /** The direction of the sort, ascending or descending. */
     public val direction: Enumeration<SortDirection>,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DataRequirement.sort"
+
+    override fun elementNames(): List<kotlin.String> = dataRequirementSortElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "path" -> this.path
+        "direction" -> this.direction
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

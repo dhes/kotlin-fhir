@@ -25,11 +25,51 @@ import dev.ohs.fhir.model.r5.serializers.MedicationAdministrationDosageSerialize
 import dev.ohs.fhir.model.r5.serializers.MedicationAdministrationPerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationAdministrationSerializer
 import dev.ohs.fhir.model.r5.terminologies.MedicationAdministrationStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationAdministrationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "statusReason",
+    "category",
+    "medication",
+    "subject",
+    "encounter",
+    "supportingInformation",
+    "occurence",
+    "recorded",
+    "isSubPotent",
+    "subPotentReason",
+    "performer",
+    "reason",
+    "request",
+    "device",
+    "note",
+    "dosage",
+    "eventHistory",
+  )
+
+private val medicationAdministrationPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val medicationAdministrationDosageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "text", "site", "route", "method", "dose", "rate")
 
 /**
  * Describes the event of a patient consuming or otherwise being administered a medication. This may
@@ -252,6 +292,44 @@ public data class MedicationAdministration(
    */
   public val eventHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicationAdministration"
+
+  override fun elementNames(): List<kotlin.String> = medicationAdministrationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "category" -> this.category
+      "medication" -> this.medication
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "occurence" -> this.occurence
+      "recorded" -> this.recorded
+      "isSubPotent" -> this.isSubPotent
+      "subPotentReason" -> this.subPotentReason
+      "performer" -> this.performer
+      "reason" -> this.reason
+      "request" -> this.request
+      "device" -> this.device
+      "note" -> this.note
+      "dosage" -> this.dosage
+      "eventHistory" -> this.eventHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -338,6 +416,20 @@ public data class MedicationAdministration(
     /** Indicates who or what performed the medication administration. */
     public val actor: CodeableReference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationAdministration.performer"
+
+    override fun elementNames(): List<kotlin.String> = medicationAdministrationPerformerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -507,6 +599,24 @@ public data class MedicationAdministration(
      */
     public val rate: Rate? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationAdministration.dosage"
+
+    override fun elementNames(): List<kotlin.String> = medicationAdministrationDosageElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "text" -> this.text
+        "site" -> this.site
+        "route" -> this.route
+        "method" -> this.method
+        "dose" -> this.dose
+        "rate" -> this.rate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

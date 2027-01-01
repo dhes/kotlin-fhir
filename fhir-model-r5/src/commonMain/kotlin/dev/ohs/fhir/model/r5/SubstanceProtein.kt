@@ -23,11 +23,43 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.SubstanceProteinSerializer
 import dev.ohs.fhir.model.r5.serializers.SubstanceProteinSubunitSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceProteinElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "sequenceType",
+    "numberOfSubunits",
+    "disulfideLinkage",
+    "subunit",
+  )
+
+private val substanceProteinSubunitElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "subunit",
+    "sequence",
+    "length",
+    "sequenceAttachment",
+    "nTerminalModificationId",
+    "nTerminalModification",
+    "cTerminalModificationId",
+    "cTerminalModification",
+  )
 
 /**
  * A SubstanceProtein is defined as a single unit of a linear amino acid sequence, or a combination
@@ -168,6 +200,27 @@ public data class SubstanceProtein(
    */
   public val subunit: List<Subunit> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstanceProtein"
+
+  override fun elementNames(): List<kotlin.String> = substanceProteinElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "sequenceType" -> this.sequenceType
+      "numberOfSubunits" -> this.numberOfSubunits
+      "disulfideLinkage" -> this.disulfideLinkage
+      "subunit" -> this.subunit
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -275,6 +328,26 @@ public data class SubstanceProtein(
     /** The modification at the C-terminal shall be specified. */
     public val cTerminalModification: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceProtein.subunit"
+
+    override fun elementNames(): List<kotlin.String> = substanceProteinSubunitElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "subunit" -> this.subunit
+        "sequence" -> this.sequence
+        "length" -> this.length
+        "sequenceAttachment" -> this.sequenceAttachment
+        "nTerminalModificationId" -> this.nTerminalModificationId
+        "nTerminalModification" -> this.nTerminalModification
+        "cTerminalModificationId" -> this.cTerminalModificationId
+        "cTerminalModification" -> this.cTerminalModification
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

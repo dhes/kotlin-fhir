@@ -26,12 +26,54 @@ import dev.ohs.fhir.model.r5.serializers.DeviceRequestSerializer
 import dev.ohs.fhir.model.r5.terminologies.RequestIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "groupIdentifier",
+    "status",
+    "intent",
+    "priority",
+    "doNotPerform",
+    "code",
+    "quantity",
+    "parameter",
+    "subject",
+    "encounter",
+    "occurrence",
+    "authoredOn",
+    "requester",
+    "performer",
+    "reason",
+    "asNeeded",
+    "asNeededFor",
+    "insurance",
+    "supportingInfo",
+    "note",
+    "relevantHistory",
+  )
+
+private val deviceRequestParameterElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
 
 /**
  * Represents a request a device to be provided to a specific patient. The device may be an
@@ -254,6 +296,49 @@ public data class DeviceRequest(
    */
   public val relevantHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceRequest"
+
+  override fun elementNames(): List<String> = deviceRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "code" -> this.code
+      "quantity" -> this.quantity
+      "parameter" -> this.parameter
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "performer" -> this.performer
+      "reason" -> this.reason
+      "asNeeded" -> this.asNeeded
+      "asNeededFor" -> this.asNeededFor
+      "insurance" -> this.insurance
+      "supportingInfo" -> this.supportingInfo
+      "note" -> this.note
+      "relevantHistory" -> this.relevantHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -344,6 +429,20 @@ public data class DeviceRequest(
      */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "DeviceRequest.parameter"
+
+    override fun elementNames(): List<String> = deviceRequestParameterElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

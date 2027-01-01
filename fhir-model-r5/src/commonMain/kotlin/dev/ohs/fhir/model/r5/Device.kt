@@ -30,11 +30,81 @@ import dev.ohs.fhir.model.r5.serializers.DeviceVersionSerializer
 import dev.ohs.fhir.model.r5.terminologies.DeviceNameType
 import dev.ohs.fhir.model.r5.terminologies.FHIRDeviceStatus
 import dev.ohs.fhir.model.r5.terminologies.UDIEntryType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "displayName",
+    "definition",
+    "udiCarrier",
+    "status",
+    "availabilityStatus",
+    "biologicalSourceEvent",
+    "manufacturer",
+    "manufactureDate",
+    "expirationDate",
+    "lotNumber",
+    "serialNumber",
+    "name",
+    "modelNumber",
+    "partNumber",
+    "category",
+    "type",
+    "version",
+    "conformsTo",
+    "property",
+    "mode",
+    "cycle",
+    "duration",
+    "owner",
+    "contact",
+    "location",
+    "url",
+    "endpoint",
+    "gateway",
+    "note",
+    "safety",
+    "parent",
+  )
+
+private val deviceUdiCarrierElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "deviceIdentifier",
+    "issuer",
+    "jurisdiction",
+    "carrierAIDC",
+    "carrierHRF",
+    "entryType",
+  )
+
+private val deviceNameElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value", "type", "display")
+
+private val deviceVersionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "component", "installDate", "value")
+
+private val deviceConformsToElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "specification", "version")
+
+private val devicePropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /**
  * This resource describes the properties (regulated, has real time clock, etc.), adminstrative
@@ -329,6 +399,55 @@ public data class Device(
    */
   public val parent: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Device"
+
+  override fun elementNames(): List<kotlin.String> = deviceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "displayName" -> this.displayName
+      "definition" -> this.definition
+      "udiCarrier" -> this.udiCarrier
+      "status" -> this.status
+      "availabilityStatus" -> this.availabilityStatus
+      "biologicalSourceEvent" -> this.biologicalSourceEvent
+      "manufacturer" -> this.manufacturer
+      "manufactureDate" -> this.manufactureDate
+      "expirationDate" -> this.expirationDate
+      "lotNumber" -> this.lotNumber
+      "serialNumber" -> this.serialNumber
+      "name" -> this.name
+      "modelNumber" -> this.modelNumber
+      "partNumber" -> this.partNumber
+      "category" -> this.category
+      "type" -> this.type
+      "version" -> this.version
+      "conformsTo" -> this.conformsTo
+      "property" -> this.`property`
+      "mode" -> this.mode
+      "cycle" -> this.cycle
+      "duration" -> this.duration
+      "owner" -> this.owner
+      "contact" -> this.contact
+      "location" -> this.location
+      "url" -> this.url
+      "endpoint" -> this.endpoint
+      "gateway" -> this.gateway
+      "note" -> this.note
+      "safety" -> this.safety
+      "parent" -> this.parent
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -465,6 +584,24 @@ public data class Device(
     /** A coded entry to indicate how the data was entered. */
     public val entryType: Enumeration<UDIEntryType>? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Device.udiCarrier"
+
+    override fun elementNames(): List<kotlin.String> = deviceUdiCarrierElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "deviceIdentifier" -> this.deviceIdentifier
+        "issuer" -> this.issuer
+        "jurisdiction" -> this.jurisdiction
+        "carrierAIDC" -> this.carrierAIDC
+        "carrierHRF" -> this.carrierHRF
+        "entryType" -> this.entryType
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(deviceIdentifier.toBuilder(), issuer.toBuilder())
       builder.id = id
@@ -636,6 +773,21 @@ public data class Device(
     /** Indicates the default or preferred name to be displayed. */
     public val display: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Device.name"
+
+    override fun elementNames(): List<kotlin.String> = deviceNameElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "value" -> this.`value`
+        "type" -> this.type
+        "display" -> this.display
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -765,6 +917,22 @@ public data class Device(
     /** The version text. */
     public val `value`: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Device.version"
+
+    override fun elementNames(): List<kotlin.String> = deviceVersionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "component" -> this.component
+        "installDate" -> this.installDate
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(`value`.toBuilder())
       builder.id = id
@@ -905,6 +1073,21 @@ public data class Device(
      */
     public val version: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Device.conformsTo"
+
+    override fun elementNames(): List<kotlin.String> = deviceConformsToElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "specification" -> this.specification
+        "version" -> this.version
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(specification.toBuilder())
       builder.id = id
@@ -1041,6 +1224,20 @@ public data class Device(
      */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Device.property"
+
+    override fun elementNames(): List<kotlin.String> = devicePropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

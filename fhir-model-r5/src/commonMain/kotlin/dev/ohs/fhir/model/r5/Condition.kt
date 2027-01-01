@@ -24,12 +24,47 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.ConditionParticipantSerializer
 import dev.ohs.fhir.model.r5.serializers.ConditionSerializer
 import dev.ohs.fhir.model.r5.serializers.ConditionStageSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val conditionElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "clinicalStatus",
+    "verificationStatus",
+    "category",
+    "severity",
+    "code",
+    "bodySite",
+    "subject",
+    "encounter",
+    "onset",
+    "abatement",
+    "recordedDate",
+    "participant",
+    "stage",
+    "evidence",
+    "note",
+  )
+
+private val conditionParticipantElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val conditionStageElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "summary", "assessment", "type")
 
 /**
  * A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept
@@ -285,6 +320,39 @@ public data class Condition(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Condition"
+
+  override fun elementNames(): List<String> = conditionElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "clinicalStatus" -> this.clinicalStatus
+      "verificationStatus" -> this.verificationStatus
+      "category" -> this.category
+      "severity" -> this.severity
+      "code" -> this.code
+      "bodySite" -> this.bodySite
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "onset" -> this.onset
+      "abatement" -> this.abatement
+      "recordedDate" -> this.recordedDate
+      "participant" -> this.participant
+      "stage" -> this.stage
+      "evidence" -> this.evidence
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(clinicalStatus.toBuilder(), subject.toBuilder())
     builder.id = id
@@ -363,6 +431,20 @@ public data class Condition(
     /** Indicates who or what participated in the activities related to the condition. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Condition.participant"
+
+    override fun elementNames(): List<String> = conditionParticipantElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -488,6 +570,21 @@ public data class Condition(
     /** The kind of staging, such as pathological or clinical staging. */
     public val type: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Condition.stage"
+
+    override fun elementNames(): List<String> = conditionStageElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "summary" -> this.summary
+        "assessment" -> this.assessment
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

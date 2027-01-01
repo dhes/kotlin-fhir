@@ -16,10 +16,12 @@
 
 package dev.ohs.fhir.codegen.primitives
 
+import com.squareup.kotlinpoet.ANY
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.MemberName
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
@@ -72,6 +74,36 @@ object ExtensibleEnumerationFileSpecGenerator {
             .addStatement("return null")
             .build()
         )
+        .addSuperinterface(ClassName(packageName, "FhirObject"))
+        .apply {
+          addFunction(
+            FunSpec.builder("fhirType")
+              .addModifiers(KModifier.OVERRIDE)
+              .returns(STRING)
+              .addStatement("return %S", "code")
+              .build()
+          )
+          addFunction(
+            FunSpec.builder("elementNames")
+              .addModifiers(KModifier.OVERRIDE)
+              .returns(LIST.parameterizedBy(STRING))
+              .addStatement("return enumerationElementNames")
+              .build()
+          )
+          addFunction(
+            FunSpec.builder("getElement")
+              .addModifiers(KModifier.OVERRIDE)
+              .addParameter("name", STRING)
+              .returns(ANY.copy(nullable = true))
+              .beginControlFlow("return when (name)")
+              .addStatement("%S -> this.id", "id")
+              .addStatement("%S -> this.extension", "extension")
+              .addStatement("%S -> (this as? Predefined<*>)?.value ?: this.code", "value")
+              .addStatement("else -> null")
+              .endControlFlow()
+              .build()
+          )
+        }
         .addType(
           TypeSpec.classBuilder("Predefined")
             .addModifiers(KModifier.DATA)
@@ -252,6 +284,15 @@ object ExtensibleEnumerationFileSpecGenerator {
         .build()
 
     return FileSpec.builder(packageName, "ExtensibleEnumeration")
+      .addProperty(
+        PropertySpec.builder(
+            "enumerationElementNames",
+            LIST.parameterizedBy(STRING),
+            KModifier.PRIVATE,
+          )
+          .initializer("listOf(%S, %S, %S)", "id", "extension", "value")
+          .build()
+      )
       .addType(extensibleEnumTypeSpec)
       .build()
   }

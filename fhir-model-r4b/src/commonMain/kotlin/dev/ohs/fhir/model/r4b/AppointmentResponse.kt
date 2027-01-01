@@ -23,11 +23,32 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.AppointmentResponseSerializer
 import dev.ohs.fhir.model.r4b.terminologies.ParticipationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val appointmentResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "appointment",
+    "start",
+    "end",
+    "participantType",
+    "actor",
+    "participantStatus",
+    "comment",
+  )
 
 /**
  * A reply to an appointment request for a patient and/or practitioner(s), such as a confirmation or
@@ -185,6 +206,31 @@ public data class AppointmentResponse(
    */
   public val comment: String? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "AppointmentResponse"
+
+  override fun elementNames(): List<kotlin.String> = appointmentResponseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "appointment" -> this.appointment
+      "start" -> this.start
+      "end" -> this.end
+      "participantType" -> this.participantType
+      "actor" -> this.actor
+      "participantStatus" -> this.participantStatus
+      "comment" -> this.comment
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

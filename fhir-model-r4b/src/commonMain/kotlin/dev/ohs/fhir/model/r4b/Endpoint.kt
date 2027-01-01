@@ -23,11 +23,35 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.EndpointSerializer
 import dev.ohs.fhir.model.r4b.terminologies.EndpointStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val endpointElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "connectionType",
+    "name",
+    "managingOrganization",
+    "contact",
+    "period",
+    "payloadType",
+    "payloadMimeType",
+    "address",
+    "header",
+  )
 
 /**
  * The technical details of an endpoint that can be used for electronic services, such as for web
@@ -216,6 +240,34 @@ public data class Endpoint(
    */
   public val `header`: List<String> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Endpoint"
+
+  override fun elementNames(): List<kotlin.String> = endpointElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "connectionType" -> this.connectionType
+      "name" -> this.name
+      "managingOrganization" -> this.managingOrganization
+      "contact" -> this.contact
+      "period" -> this.period
+      "payloadType" -> this.payloadType
+      "payloadMimeType" -> this.payloadMimeType
+      "address" -> this.address
+      "header" -> this.`header`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

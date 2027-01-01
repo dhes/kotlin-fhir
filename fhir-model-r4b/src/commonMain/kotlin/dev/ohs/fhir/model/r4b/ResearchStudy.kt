@@ -25,11 +25,54 @@ import dev.ohs.fhir.model.r4b.serializers.ResearchStudyArmSerializer
 import dev.ohs.fhir.model.r4b.serializers.ResearchStudyObjectiveSerializer
 import dev.ohs.fhir.model.r4b.serializers.ResearchStudySerializer
 import dev.ohs.fhir.model.r4b.terminologies.ResearchStudyStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val researchStudyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "title",
+    "protocol",
+    "partOf",
+    "status",
+    "primaryPurposeType",
+    "phase",
+    "category",
+    "focus",
+    "condition",
+    "contact",
+    "relatedArtifact",
+    "keyword",
+    "location",
+    "description",
+    "enrollment",
+    "period",
+    "sponsor",
+    "principalInvestigator",
+    "site",
+    "reasonStopped",
+    "note",
+    "arm",
+    "objective",
+  )
+
+private val researchStudyArmElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "type", "description")
+
+private val researchStudyObjectiveElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "type")
 
 /**
  * A process where a researcher or organization plans and then executes a series of steps intended
@@ -222,6 +265,47 @@ public data class ResearchStudy(
    */
   public val objective: List<Objective> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ResearchStudy"
+
+  override fun elementNames(): List<kotlin.String> = researchStudyElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "title" -> this.title
+      "protocol" -> this.protocol
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "primaryPurposeType" -> this.primaryPurposeType
+      "phase" -> this.phase
+      "category" -> this.category
+      "focus" -> this.focus
+      "condition" -> this.condition
+      "contact" -> this.contact
+      "relatedArtifact" -> this.relatedArtifact
+      "keyword" -> this.keyword
+      "location" -> this.location
+      "description" -> this.description
+      "enrollment" -> this.enrollment
+      "period" -> this.period
+      "sponsor" -> this.sponsor
+      "principalInvestigator" -> this.principalInvestigator
+      "site" -> this.site
+      "reasonStopped" -> this.reasonStopped
+      "note" -> this.note
+      "arm" -> this.arm
+      "objective" -> this.objective
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -311,6 +395,21 @@ public data class ResearchStudy(
      */
     public val description: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ResearchStudy.arm"
+
+    override fun elementNames(): List<kotlin.String> = researchStudyArmElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "type" -> this.type
+        "description" -> this.description
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id
@@ -434,6 +533,20 @@ public data class ResearchStudy(
     /** The kind of study objective. */
     public val type: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ResearchStudy.objective"
+
+    override fun elementNames(): List<kotlin.String> = researchStudyObjectiveElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

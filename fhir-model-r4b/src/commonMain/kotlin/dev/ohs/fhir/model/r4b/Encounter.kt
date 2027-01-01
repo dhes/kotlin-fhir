@@ -30,12 +30,79 @@ import dev.ohs.fhir.model.r4b.serializers.EncounterSerializer
 import dev.ohs.fhir.model.r4b.serializers.EncounterStatusHistorySerializer
 import dev.ohs.fhir.model.r4b.terminologies.EncounterLocationStatus
 import dev.ohs.fhir.model.r4b.terminologies.EncounterStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val encounterElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "statusHistory",
+    "class",
+    "classHistory",
+    "type",
+    "serviceType",
+    "priority",
+    "subject",
+    "episodeOfCare",
+    "basedOn",
+    "participant",
+    "appointment",
+    "period",
+    "length",
+    "reasonCode",
+    "reasonReference",
+    "diagnosis",
+    "account",
+    "hospitalization",
+    "location",
+    "serviceProvider",
+    "partOf",
+  )
+
+private val encounterStatusHistoryElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "status", "period")
+
+private val encounterClassHistoryElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "class", "period")
+
+private val encounterParticipantElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "period", "individual")
+
+private val encounterDiagnosisElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "condition", "use", "rank")
+
+private val encounterHospitalizationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "preAdmissionIdentifier",
+    "origin",
+    "admitSource",
+    "reAdmission",
+    "dietPreference",
+    "specialCourtesy",
+    "specialArrangement",
+    "destination",
+    "dischargeDisposition",
+  )
+
+private val encounterLocationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "location", "status", "physicalType", "period")
 
 /**
  * An interaction between a patient and healthcare provider(s) for the purpose of providing
@@ -281,6 +348,46 @@ public data class Encounter(
    */
   public val partOf: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "Encounter"
+
+  override fun elementNames(): List<String> = encounterElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "statusHistory" -> this.statusHistory
+      "class" -> this.`class`
+      "classHistory" -> this.classHistory
+      "type" -> this.type
+      "serviceType" -> this.serviceType
+      "priority" -> this.priority
+      "subject" -> this.subject
+      "episodeOfCare" -> this.episodeOfCare
+      "basedOn" -> this.basedOn
+      "participant" -> this.participant
+      "appointment" -> this.appointment
+      "period" -> this.period
+      "length" -> this.length
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "diagnosis" -> this.diagnosis
+      "account" -> this.account
+      "hospitalization" -> this.hospitalization
+      "location" -> this.location
+      "serviceProvider" -> this.serviceProvider
+      "partOf" -> this.partOf
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -367,6 +474,20 @@ public data class Encounter(
     /** The time that the episode was in the specified status. */
     public val period: Period,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.statusHistory"
+
+    override fun elementNames(): List<String> = encounterStatusHistoryElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "status" -> this.status
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -488,6 +609,20 @@ public data class Encounter(
     /** The time that the episode was in the specified class. */
     public val period: Period,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.classHistory"
+
+    override fun elementNames(): List<String> = encounterClassHistoryElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "class" -> this.`class`
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(`class`.toBuilder(), period.toBuilder())
       builder.id = id
@@ -611,6 +746,21 @@ public data class Encounter(
     /** Persons involved in the encounter other than the patient. */
     public val individual: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.participant"
+
+    override fun elementNames(): List<String> = encounterParticipantElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "period" -> this.period
+        "individual" -> this.individual
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -750,6 +900,21 @@ public data class Encounter(
     /** Ranking of the diagnosis (for each role type). */
     public val rank: PositiveInt? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.diagnosis"
+
+    override fun elementNames(): List<String> = encounterDiagnosisElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "condition" -> this.condition
+        "use" -> this.use
+        "rank" -> this.rank
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(condition.toBuilder())
       builder.id = id
@@ -899,6 +1064,27 @@ public data class Encounter(
     /** Category or kind of location after discharge. */
     public val dischargeDisposition: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.hospitalization"
+
+    override fun elementNames(): List<String> = encounterHospitalizationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "preAdmissionIdentifier" -> this.preAdmissionIdentifier
+        "origin" -> this.origin
+        "admitSource" -> this.admitSource
+        "reAdmission" -> this.reAdmission
+        "dietPreference" -> this.dietPreference
+        "specialCourtesy" -> this.specialCourtesy
+        "specialArrangement" -> this.specialArrangement
+        "destination" -> this.destination
+        "dischargeDisposition" -> this.dischargeDisposition
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1075,6 +1261,22 @@ public data class Encounter(
     /** Time period during which the patient was present at the location. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Encounter.location"
+
+    override fun elementNames(): List<String> = encounterLocationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "location" -> this.location
+        "status" -> this.status
+        "physicalType" -> this.physicalType
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(location.toBuilder())
       builder.id = id

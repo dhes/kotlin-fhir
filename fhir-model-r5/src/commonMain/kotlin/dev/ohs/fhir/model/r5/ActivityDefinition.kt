@@ -29,11 +29,88 @@ import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.RequestIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.RequestResourceTypes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val activityDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "subtitle",
+    "status",
+    "experimental",
+    "subject",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "usage",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "library",
+    "kind",
+    "profile",
+    "code",
+    "intent",
+    "priority",
+    "doNotPerform",
+    "timing",
+    "asNeeded",
+    "location",
+    "participant",
+    "product",
+    "quantity",
+    "dosage",
+    "bodySite",
+    "specimenRequirement",
+    "observationRequirement",
+    "observationResultRequirement",
+    "transform",
+    "dynamicValue",
+  )
+
+private val activityDefinitionParticipantElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "typeCanonical",
+    "typeReference",
+    "role",
+    "function",
+  )
+
+private val activityDefinitionDynamicValueElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "path", "expression")
 
 /**
  * This resource allows for the definition of some activity to be performed, independent of a
@@ -537,6 +614,72 @@ public data class ActivityDefinition(
    */
   public val dynamicValue: List<DynamicValue> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ActivityDefinition"
+
+  override fun elementNames(): List<kotlin.String> = activityDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subject" -> this.subject
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "usage" -> this.usage
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "library" -> this.library
+      "kind" -> this.kind
+      "profile" -> this.profile
+      "code" -> this.code
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "timing" -> this.timing
+      "asNeeded" -> this.asNeeded
+      "location" -> this.location
+      "participant" -> this.participant
+      "product" -> this.product
+      "quantity" -> this.quantity
+      "dosage" -> this.dosage
+      "bodySite" -> this.bodySite
+      "specimenRequirement" -> this.specimenRequirement
+      "observationRequirement" -> this.observationRequirement
+      "observationResultRequirement" -> this.observationResultRequirement
+      "transform" -> this.transform
+      "dynamicValue" -> this.dynamicValue
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -654,6 +797,23 @@ public data class ActivityDefinition(
     /** Indicates how the actor will be involved in the action - author, reviewer, witness, etc. */
     public val function: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ActivityDefinition.participant"
+
+    override fun elementNames(): List<kotlin.String> = activityDefinitionParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "typeCanonical" -> this.typeCanonical
+        "typeReference" -> this.typeReference
+        "role" -> this.role
+        "function" -> this.function
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -810,6 +970,20 @@ public data class ActivityDefinition(
      */
     public val expression: Expression,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ActivityDefinition.dynamicValue"
+
+    override fun elementNames(): List<kotlin.String> = activityDefinitionDynamicValueElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "path" -> this.path
+        "expression" -> this.expression
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(path.toBuilder(), expression.toBuilder())
       builder.id = id

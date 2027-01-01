@@ -26,11 +26,77 @@ import dev.ohs.fhir.model.r5.serializers.VerificationResultPrimarySourceSerializ
 import dev.ohs.fhir.model.r5.serializers.VerificationResultSerializer
 import dev.ohs.fhir.model.r5.serializers.VerificationResultValidatorSerializer
 import dev.ohs.fhir.model.r5.terminologies.VerificationResultStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val verificationResultElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "target",
+    "targetLocation",
+    "need",
+    "status",
+    "statusDate",
+    "validationType",
+    "validationProcess",
+    "frequency",
+    "lastPerformed",
+    "nextScheduled",
+    "failureAction",
+    "primarySource",
+    "attestation",
+    "validator",
+  )
+
+private val verificationResultPrimarySourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "who",
+    "type",
+    "communicationMethod",
+    "validationStatus",
+    "validationDate",
+    "canPushUpdates",
+    "pushTypeAvailable",
+  )
+
+private val verificationResultAttestationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "who",
+    "onBehalfOf",
+    "communicationMethod",
+    "date",
+    "sourceIdentityCertificate",
+    "proxyIdentityCertificate",
+    "proxySignature",
+    "sourceSignature",
+  )
+
+private val verificationResultValidatorElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "organization",
+    "identityCertificate",
+    "attestationSignature",
+  )
 
 /** Describes validation requirements, source(s), status and dates for one or more elements. */
 @Serializable(with = VerificationResultSerializer::class)
@@ -169,6 +235,37 @@ public data class VerificationResult(
   /** Information about the entity validating information. */
   public val validator: List<Validator> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "VerificationResult"
+
+  override fun elementNames(): List<kotlin.String> = verificationResultElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "target" -> this.target
+      "targetLocation" -> this.targetLocation
+      "need" -> this.need
+      "status" -> this.status
+      "statusDate" -> this.statusDate
+      "validationType" -> this.validationType
+      "validationProcess" -> this.validationProcess
+      "frequency" -> this.frequency
+      "lastPerformed" -> this.lastPerformed
+      "nextScheduled" -> this.nextScheduled
+      "failureAction" -> this.failureAction
+      "primarySource" -> this.primarySource
+      "attestation" -> this.attestation
+      "validator" -> this.validator
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -260,6 +357,25 @@ public data class VerificationResult(
      */
     public val pushTypeAvailable: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "VerificationResult.primarySource"
+
+    override fun elementNames(): List<kotlin.String> = verificationResultPrimarySourceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "who" -> this.who
+        "type" -> this.type
+        "communicationMethod" -> this.communicationMethod
+        "validationStatus" -> this.validationStatus
+        "validationDate" -> this.validationDate
+        "canPushUpdates" -> this.canPushUpdates
+        "pushTypeAvailable" -> this.pushTypeAvailable
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -426,6 +542,26 @@ public data class VerificationResult(
     /** Signed assertion by the attestation source that they have attested to the information. */
     public val sourceSignature: Signature? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "VerificationResult.attestation"
+
+    override fun elementNames(): List<kotlin.String> = verificationResultAttestationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "who" -> this.who
+        "onBehalfOf" -> this.onBehalfOf
+        "communicationMethod" -> this.communicationMethod
+        "date" -> this.date
+        "sourceIdentityCertificate" -> this.sourceIdentityCertificate
+        "proxyIdentityCertificate" -> this.proxyIdentityCertificate
+        "proxySignature" -> this.proxySignature
+        "sourceSignature" -> this.sourceSignature
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -577,6 +713,21 @@ public data class VerificationResult(
     /** Signed assertion by the validator that they have validated the information. */
     public val attestationSignature: Signature? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "VerificationResult.validator"
+
+    override fun elementNames(): List<kotlin.String> = verificationResultValidatorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "organization" -> this.organization
+        "identityCertificate" -> this.identityCertificate
+        "attestationSignature" -> this.attestationSignature
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(organization.toBuilder())
       builder.id = id

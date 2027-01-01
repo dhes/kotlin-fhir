@@ -23,11 +23,15 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.MonetaryComponentSerializer
 import dev.ohs.fhir.model.r5.terminologies.PriceComponentType
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val monetaryComponentElementNames: List<String> =
+  listOf("id", "extension", "type", "code", "factor", "amount")
 
 /** MonetaryComponent Type: Availability data for an {item}. */
 @Serializable(with = MonetaryComponentSerializer::class)
@@ -59,6 +63,21 @@ public data class MonetaryComponent(
   /** Explicit value amount to be used. */
   public val amount: Money? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "MonetaryComponent"
+
+  override fun elementNames(): List<String> = monetaryComponentElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "code" -> this.code
+      "factor" -> this.factor
+      "amount" -> this.amount
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id

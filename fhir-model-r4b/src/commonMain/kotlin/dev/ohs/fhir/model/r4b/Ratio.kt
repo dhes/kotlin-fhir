@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.RatioSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val ratioElementNames: List<String> = listOf("id", "extension", "numerator", "denominator")
 
 /**
  * Base StructureDefinition for Ratio Type: A relationship of two Quantity values - expressed as a
@@ -57,6 +60,19 @@ public data class Ratio(
   /** The value of the denominator. */
   public val denominator: Quantity? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "Ratio"
+
+  override fun elementNames(): List<String> = ratioElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "numerator" -> this.numerator
+      "denominator" -> this.denominator
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

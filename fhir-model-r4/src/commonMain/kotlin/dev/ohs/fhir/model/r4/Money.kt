@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MoneySerializer
 import dev.ohs.fhir.model.r4.terminologies.Currencies
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val moneyElementNames: List<String> = listOf("id", "extension", "value", "currency")
 
 /**
  * Base StructureDefinition for Money Type: An amount of economic utility in some recognized
@@ -63,6 +66,19 @@ public data class Money(
   /** ISO 4217 Currency Code. */
   public val currency: Enumeration<Currencies>? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "Money"
+
+  override fun elementNames(): List<String> = moneyElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "currency" -> this.currency
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

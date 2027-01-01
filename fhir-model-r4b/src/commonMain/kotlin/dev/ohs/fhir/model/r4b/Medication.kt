@@ -25,11 +25,38 @@ import dev.ohs.fhir.model.r4b.serializers.MedicationBatchSerializer
 import dev.ohs.fhir.model.r4b.serializers.MedicationIngredientSerializer
 import dev.ohs.fhir.model.r4b.serializers.MedicationSerializer
 import dev.ohs.fhir.model.r4b.terminologies.MedicationStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "code",
+    "status",
+    "manufacturer",
+    "form",
+    "amount",
+    "ingredient",
+    "batch",
+  )
+
+private val medicationIngredientElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item", "isActive", "strength")
+
+private val medicationBatchElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "lotNumber", "expirationDate")
 
 /**
  * This resource is primarily used for the identification and definition of a medication for the
@@ -200,6 +227,31 @@ public data class Medication(
   /** Information that only applies to packages (not products). */
   public val batch: Batch? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Medication"
+
+  override fun elementNames(): List<kotlin.String> = medicationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "code" -> this.code
+      "status" -> this.status
+      "manufacturer" -> this.manufacturer
+      "form" -> this.form
+      "amount" -> this.amount
+      "ingredient" -> this.ingredient
+      "batch" -> this.batch
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -275,6 +327,21 @@ public data class Medication(
      */
     public val strength: Ratio? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Medication.ingredient"
+
+    override fun elementNames(): List<kotlin.String> = medicationIngredientElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        "isActive" -> this.isActive
+        "strength" -> this.strength
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id
@@ -422,6 +489,20 @@ public data class Medication(
     /** When this specific batch of product will expire. */
     public val expirationDate: DateTime? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Medication.batch"
+
+    override fun elementNames(): List<kotlin.String> = medicationBatchElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "lotNumber" -> this.lotNumber
+        "expirationDate" -> this.expirationDate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

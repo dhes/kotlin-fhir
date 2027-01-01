@@ -29,11 +29,79 @@ import dev.ohs.fhir.model.r5.serializers.AccountProcedureSerializer
 import dev.ohs.fhir.model.r5.serializers.AccountRelatedAccountSerializer
 import dev.ohs.fhir.model.r5.serializers.AccountSerializer
 import dev.ohs.fhir.model.r5.terminologies.AccountStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val accountElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "billingStatus",
+    "type",
+    "name",
+    "subject",
+    "servicePeriod",
+    "coverage",
+    "owner",
+    "description",
+    "guarantor",
+    "diagnosis",
+    "procedure",
+    "relatedAccount",
+    "currency",
+    "balance",
+    "calculatedAt",
+  )
+
+private val accountCoverageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "coverage", "priority")
+
+private val accountGuarantorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "party", "onHold", "period")
+
+private val accountDiagnosisElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "condition",
+    "dateOfDiagnosis",
+    "type",
+    "onAdmission",
+    "packageCode",
+  )
+
+private val accountProcedureElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "code",
+    "dateOfService",
+    "type",
+    "packageCode",
+    "device",
+  )
+
+private val accountRelatedAccountElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "relationship", "account")
+
+private val accountBalanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "aggregate", "term", "estimate", "amount")
 
 /**
  * A financial tool for tracking value accrued for a particular purpose. In the healthcare field,
@@ -229,6 +297,40 @@ public data class Account(
    */
   public val calculatedAt: Instant? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Account"
+
+  override fun elementNames(): List<kotlin.String> = accountElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "billingStatus" -> this.billingStatus
+      "type" -> this.type
+      "name" -> this.name
+      "subject" -> this.subject
+      "servicePeriod" -> this.servicePeriod
+      "coverage" -> this.coverage
+      "owner" -> this.owner
+      "description" -> this.description
+      "guarantor" -> this.guarantor
+      "diagnosis" -> this.diagnosis
+      "procedure" -> this.procedure
+      "relatedAccount" -> this.relatedAccount
+      "currency" -> this.currency
+      "balance" -> this.balance
+      "calculatedAt" -> this.calculatedAt
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -318,6 +420,20 @@ public data class Account(
      */
     public val priority: PositiveInt? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.coverage"
+
+    override fun elementNames(): List<kotlin.String> = accountCoverageElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "coverage" -> this.coverage
+        "priority" -> this.priority
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(coverage.toBuilder())
       builder.id = id
@@ -446,6 +562,21 @@ public data class Account(
     /** The timeframe during which the guarantor accepts responsibility for the account. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.guarantor"
+
+    override fun elementNames(): List<kotlin.String> = accountGuarantorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "party" -> this.party
+        "onHold" -> this.onHold
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(party.toBuilder())
       builder.id = id
@@ -583,6 +714,24 @@ public data class Account(
      */
     public val packageCode: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.diagnosis"
+
+    override fun elementNames(): List<kotlin.String> = accountDiagnosisElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "sequence" -> this.sequence
+        "condition" -> this.condition
+        "dateOfDiagnosis" -> this.dateOfDiagnosis
+        "type" -> this.type
+        "onAdmission" -> this.onAdmission
+        "packageCode" -> this.packageCode
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(condition.toBuilder())
       builder.id = id
@@ -739,6 +888,24 @@ public data class Account(
     /** Any devices that were associated with the procedure relevant to the account. */
     public val device: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.procedure"
+
+    override fun elementNames(): List<kotlin.String> = accountProcedureElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "sequence" -> this.sequence
+        "code" -> this.code
+        "dateOfService" -> this.dateOfService
+        "type" -> this.type
+        "packageCode" -> this.packageCode
+        "device" -> this.device
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -877,6 +1044,20 @@ public data class Account(
     /** Reference to an associated Account. */
     public val account: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.relatedAccount"
+
+    override fun elementNames(): List<kotlin.String> = accountRelatedAccountElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "relationship" -> this.relationship
+        "account" -> this.account
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(account.toBuilder())
       builder.id = id
@@ -1004,6 +1185,22 @@ public data class Account(
     /** The actual balance value calculated for the age defined in the term property. */
     public val amount: Money,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.balance"
+
+    override fun elementNames(): List<kotlin.String> = accountBalanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "aggregate" -> this.aggregate
+        "term" -> this.term
+        "estimate" -> this.estimate
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(amount.toBuilder())
       builder.id = id

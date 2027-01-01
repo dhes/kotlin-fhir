@@ -23,12 +23,51 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.RegulatedAuthorizationCaseSerializer
 import dev.ohs.fhir.model.r4b.serializers.RegulatedAuthorizationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val regulatedAuthorizationElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "subject",
+    "type",
+    "description",
+    "region",
+    "status",
+    "statusDate",
+    "validityPeriod",
+    "indication",
+    "intendedUse",
+    "basis",
+    "holder",
+    "regulator",
+    "case",
+  )
+
+private val regulatedAuthorizationCaseElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "status",
+    "date",
+    "application",
+  )
 
 /**
  * Regulatory approval, clearance or licencing related to a regulated product, treatment, facility
@@ -190,6 +229,37 @@ public data class RegulatedAuthorization(
    */
   public val case: Case? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "RegulatedAuthorization"
+
+  override fun elementNames(): List<String> = regulatedAuthorizationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "subject" -> this.subject
+      "type" -> this.type
+      "description" -> this.description
+      "region" -> this.region
+      "status" -> this.status
+      "statusDate" -> this.statusDate
+      "validityPeriod" -> this.validityPeriod
+      "indication" -> this.indication
+      "intendedUse" -> this.intendedUse
+      "basis" -> this.basis
+      "holder" -> this.holder
+      "regulator" -> this.regulator
+      "case" -> this.case
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -279,6 +349,23 @@ public data class RegulatedAuthorization(
      */
     public val application: List<Case> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "RegulatedAuthorization.case"
+
+    override fun elementNames(): List<String> = regulatedAuthorizationCaseElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "status" -> this.status
+        "date" -> this.date
+        "application" -> this.application
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

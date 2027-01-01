@@ -23,11 +23,37 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.OrganizationQualificationSerializer
 import dev.ohs.fhir.model.r5.serializers.OrganizationSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val organizationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "type",
+    "name",
+    "alias",
+    "description",
+    "contact",
+    "partOf",
+    "endpoint",
+    "qualification",
+  )
+
+private val organizationQualificationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "code", "period", "issuer")
 
 /**
  * A formally or informally recognized grouping of people or organizations formed for the purpose of
@@ -213,6 +239,33 @@ public data class Organization(
    */
   public val qualification: List<Qualification> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Organization"
+
+  override fun elementNames(): List<kotlin.String> = organizationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "type" -> this.type
+      "name" -> this.name
+      "alias" -> this.alias
+      "description" -> this.description
+      "contact" -> this.contact
+      "partOf" -> this.partOf
+      "endpoint" -> this.endpoint
+      "qualification" -> this.qualification
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -291,6 +344,22 @@ public data class Organization(
     /** Organization that regulates and issues the qualification. */
     public val issuer: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Organization.qualification"
+
+    override fun elementNames(): List<kotlin.String> = organizationQualificationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "code" -> this.code
+        "period" -> this.period
+        "issuer" -> this.issuer
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

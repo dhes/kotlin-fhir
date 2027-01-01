@@ -22,10 +22,14 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.CodeableConceptSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val codeableConceptElementNames: List<kotlin.String> =
+  listOf("id", "extension", "coding", "text")
 
 /**
  * Base StructureDefinition for CodeableConcept Type: A concept that may be defined by a formal
@@ -68,6 +72,19 @@ public data class CodeableConcept(
    */
   public val text: String? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "CodeableConcept"
+
+  override fun elementNames(): List<kotlin.String> = codeableConceptElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "coding" -> this.coding
+      "text" -> this.text
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

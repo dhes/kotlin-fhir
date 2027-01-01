@@ -29,11 +29,69 @@ import dev.ohs.fhir.model.r4b.serializers.CoverageEligibilityResponseSerializer
 import dev.ohs.fhir.model.r4b.terminologies.EligibilityResponsePurpose
 import dev.ohs.fhir.model.r4b.terminologies.FinancialResourceStatusCodes
 import dev.ohs.fhir.model.r4b.terminologies.RemittanceOutcome
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val coverageEligibilityResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "purpose",
+    "patient",
+    "serviced",
+    "created",
+    "requestor",
+    "request",
+    "outcome",
+    "disposition",
+    "insurer",
+    "insurance",
+    "preAuthRef",
+    "form",
+    "error",
+  )
+
+private val coverageEligibilityResponseInsuranceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "coverage", "inforce", "benefitPeriod", "item")
+
+private val coverageEligibilityResponseInsuranceItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "category",
+    "productOrService",
+    "modifier",
+    "provider",
+    "excluded",
+    "name",
+    "description",
+    "network",
+    "unit",
+    "term",
+    "benefit",
+    "authorizationRequired",
+    "authorizationSupporting",
+    "authorizationUrl",
+  )
+
+private val coverageEligibilityResponseInsuranceItemBenefitElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "allowed", "used")
+
+private val coverageEligibilityResponseErrorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code")
 
 /**
  * This resource provides eligibility and plan details from the processing of an
@@ -211,6 +269,38 @@ public data class CoverageEligibilityResponse(
   /** Errors encountered during the processing of the request. */
   public val error: List<Error> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "CoverageEligibilityResponse"
+
+  override fun elementNames(): List<kotlin.String> = coverageEligibilityResponseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "purpose" -> this.purpose
+      "patient" -> this.patient
+      "serviced" -> this.serviced
+      "created" -> this.created
+      "requestor" -> this.requestor
+      "request" -> this.request
+      "outcome" -> this.outcome
+      "disposition" -> this.disposition
+      "insurer" -> this.insurer
+      "insurance" -> this.insurance
+      "preAuthRef" -> this.preAuthRef
+      "form" -> this.form
+      "error" -> this.error
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -299,6 +389,23 @@ public data class CoverageEligibilityResponse(
      */
     public val item: List<Item> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CoverageEligibilityResponse.insurance"
+
+    override fun elementNames(): List<kotlin.String> =
+      coverageEligibilityResponseInsuranceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "coverage" -> this.coverage
+        "inforce" -> this.inforce
+        "benefitPeriod" -> this.benefitPeriod
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(coverage.toBuilder())
       builder.id = id
@@ -423,6 +530,33 @@ public data class CoverageEligibilityResponse(
        */
       public val authorizationUrl: Uri? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CoverageEligibilityResponse.insurance.item"
+
+      override fun elementNames(): List<kotlin.String> =
+        coverageEligibilityResponseInsuranceItemElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "category" -> this.category
+          "productOrService" -> this.productOrService
+          "modifier" -> this.modifier
+          "provider" -> this.provider
+          "excluded" -> this.excluded
+          "name" -> this.name
+          "description" -> this.description
+          "network" -> this.network
+          "unit" -> this.unit
+          "term" -> this.term
+          "benefit" -> this.benefit
+          "authorizationRequired" -> this.authorizationRequired
+          "authorizationSupporting" -> this.authorizationSupporting
+          "authorizationUrl" -> this.authorizationUrl
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -496,6 +630,23 @@ public data class CoverageEligibilityResponse(
         /** The quantity of the benefit which have been consumed to date. */
         public val used: Used? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "CoverageEligibilityResponse.insurance.item.benefit"
+
+        override fun elementNames(): List<kotlin.String> =
+          coverageEligibilityResponseInsuranceItemBenefitElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "allowed" -> this.allowed
+            "used" -> this.used
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(type.toBuilder())
           builder.id = id
@@ -897,6 +1048,19 @@ public data class CoverageEligibilityResponse(
      */
     public val code: CodeableConcept,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CoverageEligibilityResponse.error"
+
+    override fun elementNames(): List<kotlin.String> = coverageEligibilityResponseErrorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

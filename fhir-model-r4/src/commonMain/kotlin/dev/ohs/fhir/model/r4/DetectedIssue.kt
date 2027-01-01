@@ -26,11 +26,42 @@ import dev.ohs.fhir.model.r4.serializers.DetectedIssueMitigationSerializer
 import dev.ohs.fhir.model.r4.serializers.DetectedIssueSerializer
 import dev.ohs.fhir.model.r4.terminologies.DetectedIssueSeverity
 import dev.ohs.fhir.model.r4.terminologies.ObservationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val detectedIssueElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "code",
+    "severity",
+    "patient",
+    "identified",
+    "author",
+    "implicated",
+    "evidence",
+    "detail",
+    "reference",
+    "mitigation",
+  )
+
+private val detectedIssueEvidenceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "detail")
+
+private val detectedIssueMitigationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "action", "date", "author")
 
 /**
  * Indicates an actual or potential clinical issue with or between one or more active or proposed
@@ -194,6 +225,35 @@ public data class DetectedIssue(
    */
   public val mitigation: List<Mitigation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "DetectedIssue"
+
+  override fun elementNames(): List<kotlin.String> = detectedIssueElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "code" -> this.code
+      "severity" -> this.severity
+      "patient" -> this.patient
+      "identified" -> this.identified
+      "author" -> this.author
+      "implicated" -> this.implicated
+      "evidence" -> this.evidence
+      "detail" -> this.detail
+      "reference" -> this.reference
+      "mitigation" -> this.mitigation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -269,6 +329,20 @@ public data class DetectedIssue(
      */
     public val detail: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DetectedIssue.evidence"
+
+    override fun elementNames(): List<kotlin.String> = detectedIssueEvidenceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -403,6 +477,21 @@ public data class DetectedIssue(
      */
     public val author: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DetectedIssue.mitigation"
+
+    override fun elementNames(): List<kotlin.String> = detectedIssueMitigationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        "date" -> this.date
+        "author" -> this.author
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilder())
       builder.id = id

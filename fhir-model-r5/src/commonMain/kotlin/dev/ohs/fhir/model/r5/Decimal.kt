@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.DecimalSerializer
 import dev.ohs.fhir.model.r5.serializers.FhirDecimalSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val decimalElementNames: List<String> = listOf("id", "extension", "value")
 
 /** decimal Type: A rational number with implicit precision */
 @Serializable(with = DecimalSerializer::class)
@@ -50,6 +53,18 @@ public data class Decimal(
   /** The actual value */
   @Serializable(with = FhirDecimalSerializer::class) public val `value`: FhirDecimal? = null,
 ) : PrimitiveType(), FhirBuildable {
+  override fun fhirType(): String = "decimal"
+
+  override fun elementNames(): List<String> = decimalElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

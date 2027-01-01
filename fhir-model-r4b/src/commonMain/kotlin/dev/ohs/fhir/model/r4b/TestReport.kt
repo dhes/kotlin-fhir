@@ -35,11 +35,63 @@ import dev.ohs.fhir.model.r4b.terminologies.TestReportActionResult
 import dev.ohs.fhir.model.r4b.terminologies.TestReportParticipantType
 import dev.ohs.fhir.model.r4b.terminologies.TestReportResult
 import dev.ohs.fhir.model.r4b.terminologies.TestReportStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val testReportElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "name",
+    "status",
+    "testScript",
+    "result",
+    "score",
+    "tester",
+    "issued",
+    "participant",
+    "setup",
+    "test",
+    "teardown",
+  )
+
+private val testReportParticipantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "uri", "display")
+
+private val testReportSetupElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "action")
+
+private val testReportSetupActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation", "assert")
+
+private val testReportSetupActionOperationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "result", "message", "detail")
+
+private val testReportSetupActionAssertElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "result", "message", "detail")
+
+private val testReportTestElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "description", "action")
+
+private val testReportTestActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation", "assert")
+
+private val testReportTeardownElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "action")
+
+private val testReportTeardownActionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "operation")
 
 /** A summary of information based on the results of executing a TestScript. */
 @Serializable(with = TestReportSerializer::class)
@@ -200,6 +252,35 @@ public data class TestReport(
    */
   public val teardown: Teardown? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "TestReport"
+
+  override fun elementNames(): List<kotlin.String> = testReportElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "name" -> this.name
+      "status" -> this.status
+      "testScript" -> this.testScript
+      "result" -> this.result
+      "score" -> this.score
+      "tester" -> this.tester
+      "issued" -> this.issued
+      "participant" -> this.participant
+      "setup" -> this.setup
+      "test" -> this.test
+      "teardown" -> this.teardown
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -274,6 +355,21 @@ public data class TestReport(
     /** The display name of the participant. */
     public val display: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestReport.participant"
+
+    override fun elementNames(): List<kotlin.String> = testReportParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "uri" -> this.uri
+        "display" -> this.display
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -396,6 +492,19 @@ public data class TestReport(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestReport.setup"
+
+    override fun elementNames(): List<kotlin.String> = testReportSetupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -449,6 +558,20 @@ public data class TestReport(
       /** The results of the assertion performed on the previous operations. */
       public val assert: Assert? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestReport.setup.action"
+
+      override fun elementNames(): List<kotlin.String> = testReportSetupActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          "assert" -> this.assert
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -506,6 +629,22 @@ public data class TestReport(
         /** A link to further details on the result. */
         public val detail: Uri? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TestReport.setup.action.operation"
+
+        override fun elementNames(): List<kotlin.String> =
+          testReportSetupActionOperationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "result" -> this.result
+            "message" -> this.message
+            "detail" -> this.detail
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(result)
           builder.id = id
@@ -625,6 +764,21 @@ public data class TestReport(
         /** A link to further details on the result. */
         public val detail: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TestReport.setup.action.assert"
+
+        override fun elementNames(): List<kotlin.String> = testReportSetupActionAssertElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "result" -> this.result
+            "message" -> this.message
+            "detail" -> this.detail
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(result)
           builder.id = id
@@ -866,6 +1020,21 @@ public data class TestReport(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestReport.test"
+
+    override fun elementNames(): List<kotlin.String> = testReportTestElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "description" -> this.description
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -921,6 +1090,20 @@ public data class TestReport(
       /** The results of the assertion performed on the previous operations. */
       public val assert: Setup.Action.Assert? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestReport.test.action"
+
+      override fun elementNames(): List<kotlin.String> = testReportTestActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          "assert" -> this.assert
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1109,6 +1292,19 @@ public data class TestReport(
      */
     public val action: List<Action>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestReport.teardown"
+
+    override fun elementNames(): List<kotlin.String> = testReportTeardownElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(action.toBuilderList())
       builder.id = id
@@ -1160,6 +1356,19 @@ public data class TestReport(
       /** An operation would involve a REST request to a server. */
       public val operation: Setup.Action.Operation,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestReport.teardown.action"
+
+      override fun elementNames(): List<kotlin.String> = testReportTeardownActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "operation" -> this.operation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(operation.toBuilder())
         builder.id = id

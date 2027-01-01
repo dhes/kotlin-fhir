@@ -31,12 +31,47 @@ import dev.ohs.fhir.model.r5.terminologies.ConsentDataMeaning
 import dev.ohs.fhir.model.r5.terminologies.ConsentProvisionType
 import dev.ohs.fhir.model.r5.terminologies.PermissionRuleCombining
 import dev.ohs.fhir.model.r5.terminologies.PermissionStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val permissionElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "status",
+    "asserter",
+    "date",
+    "validity",
+    "justification",
+    "combining",
+    "rule",
+  )
+
+private val permissionJustificationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "basis", "evidence")
+
+private val permissionRuleElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "data", "activity", "limit")
+
+private val permissionRuleDataElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "resource", "security", "period", "expression")
+
+private val permissionRuleDataResourceElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "meaning", "reference")
+
+private val permissionRuleActivityElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "actor", "action", "purpose")
 
 /** Permission resource holds access rules for a given data and context. */
 @Serializable(with = PermissionSerializer::class)
@@ -160,6 +195,30 @@ public data class Permission(
   /** A set of rules. */
   public val rule: List<Rule> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Permission"
+
+  override fun elementNames(): List<String> = permissionElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "status" -> this.status
+      "asserter" -> this.asserter
+      "date" -> this.date
+      "validity" -> this.validity
+      "justification" -> this.justification
+      "combining" -> this.combining
+      "rule" -> this.rule
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -235,6 +294,20 @@ public data class Permission(
      */
     public val evidence: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Permission.justification"
+
+    override fun elementNames(): List<String> = permissionJustificationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "basis" -> this.basis
+        "evidence" -> this.evidence
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -360,6 +433,22 @@ public data class Permission(
     /** What limits apply to the use of the data. */
     public val limit: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Permission.rule"
+
+    override fun elementNames(): List<String> = permissionRuleElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "data" -> this.`data`
+        "activity" -> this.activity
+        "limit" -> this.limit
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -435,6 +524,22 @@ public data class Permission(
       /** Used when other data selection elements are insufficient. */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "Permission.rule.data"
+
+      override fun elementNames(): List<String> = permissionRuleDataElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "resource" -> this.resource
+          "security" -> this.security
+          "period" -> this.period
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -495,6 +600,20 @@ public data class Permission(
          */
         public val reference: Reference,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): String = "Permission.rule.data.resource"
+
+        override fun elementNames(): List<String> = permissionRuleDataResourceElementNames
+
+        override fun getElement(name: String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "meaning" -> this.meaning
+            "reference" -> this.reference
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -700,6 +819,21 @@ public data class Permission(
       /** The purpose for which the permission is given. */
       public val purpose: List<CodeableConcept> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "Permission.rule.activity"
+
+      override fun elementNames(): List<String> = permissionRuleActivityElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "actor" -> this.actor
+          "action" -> this.action
+          "purpose" -> this.purpose
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

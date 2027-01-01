@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.UsageContextSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val usageContextElementNames: List<String> = listOf("id", "extension", "code", "value")
 
 /**
  * Base StructureDefinition for UsageContext Type: Specifies clinical/business/etc. metadata that
@@ -62,6 +65,19 @@ public data class UsageContext(
    */
   public val `value`: Value,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "UsageContext"
+
+  override fun elementNames(): List<String> = usageContextElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "code" -> this.code
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

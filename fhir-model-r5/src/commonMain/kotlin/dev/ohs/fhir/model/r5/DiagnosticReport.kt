@@ -25,11 +25,51 @@ import dev.ohs.fhir.model.r5.serializers.DiagnosticReportMediaSerializer
 import dev.ohs.fhir.model.r5.serializers.DiagnosticReportSerializer
 import dev.ohs.fhir.model.r5.serializers.DiagnosticReportSupportingInfoSerializer
 import dev.ohs.fhir.model.r5.terminologies.DiagnosticReportStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val diagnosticReportElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "status",
+    "category",
+    "code",
+    "subject",
+    "encounter",
+    "effective",
+    "issued",
+    "performer",
+    "resultsInterpreter",
+    "specimen",
+    "result",
+    "note",
+    "study",
+    "supportingInfo",
+    "media",
+    "composition",
+    "conclusion",
+    "conclusionCode",
+    "presentedForm",
+  )
+
+private val diagnosticReportSupportingInfoElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "reference")
+
+private val diagnosticReportMediaElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "comment", "link")
 
 /**
  * The findings and interpretation of diagnostic tests performed on patients, groups of patients,
@@ -292,6 +332,44 @@ public data class DiagnosticReport(
    */
   public val presentedForm: List<Attachment> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "DiagnosticReport"
+
+  override fun elementNames(): List<kotlin.String> = diagnosticReportElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "effective" -> this.effective
+      "issued" -> this.issued
+      "performer" -> this.performer
+      "resultsInterpreter" -> this.resultsInterpreter
+      "specimen" -> this.specimen
+      "result" -> this.result
+      "note" -> this.note
+      "study" -> this.study
+      "supportingInfo" -> this.supportingInfo
+      "media" -> this.media
+      "composition" -> this.composition
+      "conclusion" -> this.conclusion
+      "conclusionCode" -> this.conclusionCode
+      "presentedForm" -> this.presentedForm
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -376,6 +454,20 @@ public data class DiagnosticReport(
     /** The reference for the supporting information in the diagnostic report. */
     public val reference: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DiagnosticReport.supportingInfo"
+
+    override fun elementNames(): List<kotlin.String> = diagnosticReportSupportingInfoElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "reference" -> this.reference
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder(), reference.toBuilder())
       builder.id = id
@@ -497,6 +589,20 @@ public data class DiagnosticReport(
     /** Reference to the image or data source. */
     public val link: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "DiagnosticReport.media"
+
+    override fun elementNames(): List<kotlin.String> = diagnosticReportMediaElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "comment" -> this.comment
+        "link" -> this.link
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(link.toBuilder())
       builder.id = id

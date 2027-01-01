@@ -27,6 +27,7 @@ import dev.ohs.fhir.codegen.primitives.FhirDateTimeSerializerFileSpecGenerator
 import dev.ohs.fhir.codegen.primitives.FhirDecimalFileSpecGenerator
 import dev.ohs.fhir.codegen.primitives.FhirDecimalSerializerFileSpecGenerator
 import dev.ohs.fhir.codegen.primitives.FhirEnumFileSpecGenerator
+import dev.ohs.fhir.codegen.primitives.FhirObjectFileSpecGenerator
 import dev.ohs.fhir.codegen.primitives.LocalTimeSerializerFileSpecGenerator
 import dev.ohs.fhir.codegen.schema.SearchParameterDefinition
 import dev.ohs.fhir.codegen.schema.StructureDefinition
@@ -184,6 +185,9 @@ abstract class FhirCodegenTask : DefaultTask() {
 
     // Generates a common interface for choice types
     FhirChoiceFileSpecGenerator.generate(packageName).writeTo(outputDir)
+
+    // Generates a common interface for reading the elements of a model object by name
+    FhirObjectFileSpecGenerator.generate(packageName).writeTo(outputDir)
     BuilderHelpersFileSpecGenerator.writeTo(outputDir, packageName)
 
     // Generate custom serializers

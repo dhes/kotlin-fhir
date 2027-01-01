@@ -22,10 +22,30 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.AttachmentSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val attachmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "contentType",
+    "language",
+    "data",
+    "url",
+    "size",
+    "hash",
+    "title",
+    "creation",
+    "height",
+    "width",
+    "frames",
+    "duration",
+    "pages",
+  )
 
 /** Attachment Type: For referring to data content defined in other formats. */
 @Serializable(with = AttachmentSerializer::class)
@@ -121,6 +141,30 @@ public data class Attachment(
   /** The number of pages when printed. */
   public val pages: PositiveInt? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Attachment"
+
+  override fun elementNames(): List<kotlin.String> = attachmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "contentType" -> this.contentType
+      "language" -> this.language
+      "data" -> this.`data`
+      "url" -> this.url
+      "size" -> this.size
+      "hash" -> this.hash
+      "title" -> this.title
+      "creation" -> this.creation
+      "height" -> this.height
+      "width" -> this.width
+      "frames" -> this.frames
+      "duration" -> this.duration
+      "pages" -> this.pages
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

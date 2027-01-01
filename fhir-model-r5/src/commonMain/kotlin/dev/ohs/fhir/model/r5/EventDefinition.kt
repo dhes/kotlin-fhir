@@ -23,11 +23,54 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.EventDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val eventDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "subtitle",
+    "status",
+    "experimental",
+    "subject",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "usage",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "trigger",
+  )
 
 /**
  * The EventDefinition resource provides a reusable description of when a particular event can
@@ -399,6 +442,53 @@ public data class EventDefinition(
    */
   public val trigger: List<TriggerDefinition>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EventDefinition"
+
+  override fun elementNames(): List<kotlin.String> = eventDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subject" -> this.subject
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "usage" -> this.usage
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "trigger" -> this.trigger
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

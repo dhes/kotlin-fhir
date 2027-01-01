@@ -25,11 +25,41 @@ import dev.ohs.fhir.model.r4.serializers.AccountCoverageSerializer
 import dev.ohs.fhir.model.r4.serializers.AccountGuarantorSerializer
 import dev.ohs.fhir.model.r4.serializers.AccountSerializer
 import dev.ohs.fhir.model.r4.terminologies.AccountStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val accountElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "name",
+    "subject",
+    "servicePeriod",
+    "coverage",
+    "owner",
+    "description",
+    "guarantor",
+    "partOf",
+  )
+
+private val accountCoverageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "coverage", "priority")
+
+private val accountGuarantorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "party", "onHold", "period")
 
 /**
  * A financial tool for tracking value accrued for a particular purpose. In the healthcare field,
@@ -190,6 +220,34 @@ public data class Account(
   /** Reference to a parent Account. */
   public val partOf: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Account"
+
+  override fun elementNames(): List<kotlin.String> = accountElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "name" -> this.name
+      "subject" -> this.subject
+      "servicePeriod" -> this.servicePeriod
+      "coverage" -> this.coverage
+      "owner" -> this.owner
+      "description" -> this.description
+      "guarantor" -> this.guarantor
+      "partOf" -> this.partOf
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -273,6 +331,20 @@ public data class Account(
      */
     public val priority: PositiveInt? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.coverage"
+
+    override fun elementNames(): List<kotlin.String> = accountCoverageElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "coverage" -> this.coverage
+        "priority" -> this.priority
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(coverage.toBuilder())
       builder.id = id
@@ -401,6 +473,21 @@ public data class Account(
     /** The timeframe during which the guarantor accepts responsibility for the account. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Account.guarantor"
+
+    override fun elementNames(): List<kotlin.String> = accountGuarantorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "party" -> this.party
+        "onHold" -> this.onHold
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(party.toBuilder())
       builder.id = id

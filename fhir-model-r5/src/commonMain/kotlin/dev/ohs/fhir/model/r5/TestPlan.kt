@@ -30,11 +30,78 @@ import dev.ohs.fhir.model.r5.serializers.TestPlanTestCaseTestDataSerializer
 import dev.ohs.fhir.model.r5.serializers.TestPlanTestCaseTestRunScriptSerializer
 import dev.ohs.fhir.model.r5.serializers.TestPlanTestCaseTestRunSerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val testPlanElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "category",
+    "scope",
+    "testTools",
+    "dependency",
+    "exitCriteria",
+    "testCase",
+  )
+
+private val testPlanDependencyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "predecessor")
+
+private val testPlanTestCaseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "scope",
+    "dependency",
+    "testRun",
+    "testData",
+    "assertion",
+  )
+
+private val testPlanTestCaseDependencyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "predecessor")
+
+private val testPlanTestCaseTestRunElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "narrative", "script")
+
+private val testPlanTestCaseTestRunScriptElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "language", "source")
+
+private val testPlanTestCaseTestDataElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "content", "source")
+
+private val testPlanTestCaseAssertionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "object", "result")
 
 /** A plan for executing testing on an artifact or specifications */
 @Serializable(with = TestPlanSerializer::class)
@@ -329,6 +396,46 @@ public data class TestPlan(
   /** The individual test cases that are part of this plan, when they they are made explicit. */
   public val testCase: List<TestCase> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "TestPlan"
+
+  override fun elementNames(): List<kotlin.String> = testPlanElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "category" -> this.category
+      "scope" -> this.scope
+      "testTools" -> this.testTools
+      "dependency" -> this.dependency
+      "exitCriteria" -> this.exitCriteria
+      "testCase" -> this.testCase
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -415,6 +522,20 @@ public data class TestPlan(
      */
     public val predecessor: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestPlan.dependency"
+
+    override fun elementNames(): List<kotlin.String> = testPlanDependencyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "predecessor" -> this.predecessor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -550,6 +671,24 @@ public data class TestPlan(
      */
     public val assertion: List<Assertion> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TestPlan.testCase"
+
+    override fun elementNames(): List<kotlin.String> = testPlanTestCaseElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "sequence" -> this.sequence
+        "scope" -> this.scope
+        "dependency" -> this.dependency
+        "testRun" -> this.testRun
+        "testData" -> this.testData
+        "assertion" -> this.assertion
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -609,6 +748,20 @@ public data class TestPlan(
       /** Link to predecessor test plans. */
       public val predecessor: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestPlan.testCase.dependency"
+
+      override fun elementNames(): List<kotlin.String> = testPlanTestCaseDependencyElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "description" -> this.description
+          "predecessor" -> this.predecessor
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -722,6 +875,20 @@ public data class TestPlan(
       /** The test cases in a structured language e.g. gherkin, Postman, or FHIR TestScript. */
       public val script: Script? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestPlan.testCase.testRun"
+
+      override fun elementNames(): List<kotlin.String> = testPlanTestCaseTestRunElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "narrative" -> this.narrative
+          "script" -> this.script
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -780,6 +947,20 @@ public data class TestPlan(
          */
         public val source: Source? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TestPlan.testCase.testRun.script"
+
+        override fun elementNames(): List<kotlin.String> = testPlanTestCaseTestRunScriptElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "language" -> this.language
+            "source" -> this.source
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -981,6 +1162,21 @@ public data class TestPlan(
        */
       public val source: Source? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestPlan.testCase.testData"
+
+      override fun elementNames(): List<kotlin.String> = testPlanTestCaseTestDataElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "content" -> this.content
+          "source" -> this.source
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder())
         builder.id = id
@@ -1129,6 +1325,21 @@ public data class TestPlan(
       /** The test assertion - the expected outcome from the test case execution. */
       public val result: List<CodeableReference> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TestPlan.testCase.assertion"
+
+      override fun elementNames(): List<kotlin.String> = testPlanTestCaseAssertionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "object" -> this.`object`
+          "result" -> this.result
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

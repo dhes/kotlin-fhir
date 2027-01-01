@@ -16,8 +16,11 @@
 
 package dev.ohs.fhir.model.r4b
 
+import kotlin.Any
 import kotlin.String
 import kotlin.collections.List
+
+private val enumerationElementNames: List<String> = listOf("id", "extension", "value")
 
 /**
  * A FHIR Enumeration type bound to a specific set of codes. It represents a constrained code value
@@ -47,6 +50,18 @@ public data class Enumeration<T : FhirEnum>(
     }
     return null
   }
+
+  override fun fhirType(): String = "code"
+
+  override fun elementNames(): List<String> = enumerationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.value
+      else -> null
+    }
 
   public companion object {
     public fun <T : FhirEnum> of(`value`: T?, element: Element?): Enumeration<T>? =

@@ -25,11 +25,45 @@ import dev.ohs.fhir.model.r5.serializers.LocationPositionSerializer
 import dev.ohs.fhir.model.r5.serializers.LocationSerializer
 import dev.ohs.fhir.model.r5.terminologies.LocationMode
 import dev.ohs.fhir.model.r5.terminologies.LocationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val locationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "operationalStatus",
+    "name",
+    "alias",
+    "description",
+    "mode",
+    "type",
+    "contact",
+    "address",
+    "form",
+    "position",
+    "managingOrganization",
+    "partOf",
+    "characteristic",
+    "hoursOfOperation",
+    "virtualService",
+    "endpoint",
+  )
+
+private val locationPositionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "longitude", "latitude", "altitude")
 
 /**
  * Details and position information for a place where services are provided and resources and
@@ -256,6 +290,41 @@ public data class Location(
   /** Technical endpoints providing access to services operated for the location. */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Location"
+
+  override fun elementNames(): List<kotlin.String> = locationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "operationalStatus" -> this.operationalStatus
+      "name" -> this.name
+      "alias" -> this.alias
+      "description" -> this.description
+      "mode" -> this.mode
+      "type" -> this.type
+      "contact" -> this.contact
+      "address" -> this.address
+      "form" -> this.form
+      "position" -> this.position
+      "managingOrganization" -> this.managingOrganization
+      "partOf" -> this.partOf
+      "characteristic" -> this.characteristic
+      "hoursOfOperation" -> this.hoursOfOperation
+      "virtualService" -> this.virtualService
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -346,6 +415,21 @@ public data class Location(
      */
     public val altitude: Decimal? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Location.position"
+
+    override fun elementNames(): List<kotlin.String> = locationPositionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "longitude" -> this.longitude
+        "latitude" -> this.latitude
+        "altitude" -> this.altitude
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(longitude.toBuilder(), latitude.toBuilder())
       builder.id = id

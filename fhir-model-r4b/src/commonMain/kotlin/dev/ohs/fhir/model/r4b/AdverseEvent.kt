@@ -25,11 +25,58 @@ import dev.ohs.fhir.model.r4b.serializers.AdverseEventSerializer
 import dev.ohs.fhir.model.r4b.serializers.AdverseEventSuspectEntityCausalitySerializer
 import dev.ohs.fhir.model.r4b.serializers.AdverseEventSuspectEntitySerializer
 import dev.ohs.fhir.model.r4b.terminologies.AdverseEventActuality
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val adverseEventElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "actuality",
+    "category",
+    "event",
+    "subject",
+    "encounter",
+    "date",
+    "detected",
+    "recordedDate",
+    "resultingCondition",
+    "location",
+    "seriousness",
+    "severity",
+    "outcome",
+    "recorder",
+    "contributor",
+    "suspectEntity",
+    "subjectMedicalHistory",
+    "referenceDocument",
+    "study",
+  )
+
+private val adverseEventSuspectEntityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "instance", "causality")
+
+private val adverseEventSuspectEntityCausalityElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "assessment",
+    "productRelatedness",
+    "author",
+    "method",
+  )
 
 /**
  * Actual or potential/avoided event causing unintended physical injury resulting from or
@@ -225,6 +272,43 @@ public data class AdverseEvent(
   /** AdverseEvent.study. */
   public val study: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "AdverseEvent"
+
+  override fun elementNames(): List<kotlin.String> = adverseEventElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "actuality" -> this.actuality
+      "category" -> this.category
+      "event" -> this.event
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "date" -> this.date
+      "detected" -> this.detected
+      "recordedDate" -> this.recordedDate
+      "resultingCondition" -> this.resultingCondition
+      "location" -> this.location
+      "seriousness" -> this.seriousness
+      "severity" -> this.severity
+      "outcome" -> this.outcome
+      "recorder" -> this.recorder
+      "contributor" -> this.contributor
+      "suspectEntity" -> this.suspectEntity
+      "subjectMedicalHistory" -> this.subjectMedicalHistory
+      "referenceDocument" -> this.referenceDocument
+      "study" -> this.study
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -308,6 +392,20 @@ public data class AdverseEvent(
     /** Information on the possible cause of the event. */
     public val causality: List<Causality> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "AdverseEvent.suspectEntity"
+
+    override fun elementNames(): List<kotlin.String> = adverseEventSuspectEntityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "instance" -> this.instance
+        "causality" -> this.causality
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(instance.toBuilder())
       builder.id = id
@@ -366,6 +464,23 @@ public data class AdverseEvent(
       /** ProbabilityScale | Bayesian | Checklist. */
       public val method: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "AdverseEvent.suspectEntity.causality"
+
+      override fun elementNames(): List<kotlin.String> =
+        adverseEventSuspectEntityCausalityElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "assessment" -> this.assessment
+          "productRelatedness" -> this.productRelatedness
+          "author" -> this.author
+          "method" -> this.method
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

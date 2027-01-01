@@ -22,11 +22,33 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.ScheduleSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val scheduleElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "serviceCategory",
+    "serviceType",
+    "specialty",
+    "name",
+    "actor",
+    "planningHorizon",
+    "comment",
+  )
 
 /** A container for slots of time that may be available for booking appointments. */
 @Serializable(with = ScheduleSerializer::class)
@@ -179,6 +201,32 @@ public data class Schedule(
    */
   public val comment: Markdown? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Schedule"
+
+  override fun elementNames(): List<kotlin.String> = scheduleElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "serviceCategory" -> this.serviceCategory
+      "serviceType" -> this.serviceType
+      "specialty" -> this.specialty
+      "name" -> this.name
+      "actor" -> this.actor
+      "planningHorizon" -> this.planningHorizon
+      "comment" -> this.comment
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(actor.toBuilderList())
     builder.id = id

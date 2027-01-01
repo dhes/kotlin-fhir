@@ -26,11 +26,56 @@ import dev.ohs.fhir.model.r4.serializers.MedicinalProductPharmaceuticalRouteOfAd
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriodSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPharmaceuticalSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductPharmaceuticalElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "administrableDoseForm",
+    "unitOfPresentation",
+    "ingredient",
+    "device",
+    "characteristics",
+    "routeOfAdministration",
+  )
+
+private val medicinalProductPharmaceuticalCharacteristicsElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "status")
+
+private val medicinalProductPharmaceuticalRouteOfAdministrationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "firstDose",
+    "maxSingleDose",
+    "maxDosePerDay",
+    "maxDosePerTreatmentPeriod",
+    "maxTreatmentPeriod",
+    "targetSpecies",
+  )
+
+private val medicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "withdrawalPeriod")
+
+private val medicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriodElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "tissue", "value", "supportingInformation")
 
 /** A pharmaceutical product described in terms of its composition and dose form. */
 @Serializable(with = MedicinalProductPharmaceuticalSerializer::class)
@@ -147,6 +192,30 @@ public data class MedicinalProductPharmaceutical(
   /** The path by which the pharmaceutical product is taken into or makes contact with the body. */
   public val routeOfAdministration: List<RouteOfAdministration>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicinalProductPharmaceutical"
+
+  override fun elementNames(): List<kotlin.String> = medicinalProductPharmaceuticalElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "administrableDoseForm" -> this.administrableDoseForm
+      "unitOfPresentation" -> this.unitOfPresentation
+      "ingredient" -> this.ingredient
+      "device" -> this.device
+      "characteristics" -> this.characteristics
+      "routeOfAdministration" -> this.routeOfAdministration
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -214,6 +283,21 @@ public data class MedicinalProductPharmaceutical(
     /** The status of characteristic e.g. assigned or pending. */
     public val status: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductPharmaceutical.characteristics"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductPharmaceuticalCharacteristicsElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "status" -> this.status
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -351,6 +435,26 @@ public data class MedicinalProductPharmaceutical(
     /** A species for which this route applies. */
     public val targetSpecies: List<TargetSpecies> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductPharmaceutical.routeOfAdministration"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductPharmaceuticalRouteOfAdministrationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "firstDose" -> this.firstDose
+        "maxSingleDose" -> this.maxSingleDose
+        "maxDosePerDay" -> this.maxDosePerDay
+        "maxDosePerTreatmentPeriod" -> this.maxDosePerTreatmentPeriod
+        "maxTreatmentPeriod" -> this.maxTreatmentPeriod
+        "targetSpecies" -> this.targetSpecies
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -412,6 +516,22 @@ public data class MedicinalProductPharmaceutical(
       /** A species specific time during which consumption of animal product is not appropriate. */
       public val withdrawalPeriod: List<WithdrawalPeriod> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "MedicinalProductPharmaceutical.routeOfAdministration.targetSpecies"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "withdrawalPeriod" -> this.withdrawalPeriod
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder())
         builder.id = id
@@ -474,6 +594,23 @@ public data class MedicinalProductPharmaceutical(
         /** Extra information about the withdrawal period. */
         public val supportingInformation: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "MedicinalProductPharmaceutical.routeOfAdministration.targetSpecies.withdrawalPeriod"
+
+        override fun elementNames(): List<kotlin.String> =
+          medicinalProductPharmaceuticalRouteOfAdministrationTargetSpeciesWithdrawalPeriodElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "tissue" -> this.tissue
+            "value" -> this.`value`
+            "supportingInformation" -> this.supportingInformation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(tissue.toBuilder(), `value`.toBuilder())
           builder.id = id

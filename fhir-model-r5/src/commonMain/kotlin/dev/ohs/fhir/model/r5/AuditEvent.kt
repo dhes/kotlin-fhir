@@ -29,12 +29,76 @@ import dev.ohs.fhir.model.r5.serializers.AuditEventSerializer
 import dev.ohs.fhir.model.r5.serializers.AuditEventSourceSerializer
 import dev.ohs.fhir.model.r5.terminologies.AuditEventAction
 import dev.ohs.fhir.model.r5.terminologies.AuditEventSeverity
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val auditEventElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "category",
+    "code",
+    "action",
+    "severity",
+    "occurred",
+    "recorded",
+    "outcome",
+    "authorization",
+    "basedOn",
+    "patient",
+    "encounter",
+    "agent",
+    "source",
+    "entity",
+  )
+
+private val auditEventOutcomeElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "detail")
+
+private val auditEventAgentElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "role",
+    "who",
+    "requestor",
+    "location",
+    "policy",
+    "network",
+    "authorization",
+  )
+
+private val auditEventSourceElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "site", "observer", "type")
+
+private val auditEventEntityElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "what",
+    "role",
+    "securityLabel",
+    "query",
+    "detail",
+    "agent",
+  )
+
+private val auditEventEntityDetailElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /**
  * A record of an event relevant for purposes such as operations, privacy, security, maintenance,
@@ -231,6 +295,37 @@ public data class AuditEvent(
    */
   public val entity: List<Entity> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "AuditEvent"
+
+  override fun elementNames(): List<String> = auditEventElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "category" -> this.category
+      "code" -> this.code
+      "action" -> this.action
+      "severity" -> this.severity
+      "occurred" -> this.occurred
+      "recorded" -> this.recorded
+      "outcome" -> this.outcome
+      "authorization" -> this.authorization
+      "basedOn" -> this.basedOn
+      "patient" -> this.patient
+      "encounter" -> this.encounter
+      "agent" -> this.agent
+      "source" -> this.source
+      "entity" -> this.entity
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -319,6 +414,20 @@ public data class AuditEvent(
      */
     public val detail: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AuditEvent.outcome"
+
+    override fun elementNames(): List<String> = auditEventOutcomeElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -497,6 +606,26 @@ public data class AuditEvent(
      */
     public val authorization: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AuditEvent.agent"
+
+    override fun elementNames(): List<String> = auditEventAgentElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "role" -> this.role
+        "who" -> this.who
+        "requestor" -> this.requestor
+        "location" -> this.location
+        "policy" -> this.policy
+        "network" -> this.network
+        "authorization" -> this.authorization
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(who.toBuilder())
       builder.id = id
@@ -714,6 +843,21 @@ public data class AuditEvent(
     /** Code specifying the type of source where event originated. */
     public val type: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AuditEvent.source"
+
+    override fun elementNames(): List<String> = auditEventSourceElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "site" -> this.site
+        "observer" -> this.observer
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(observer.toBuilder())
       builder.id = id
@@ -877,6 +1021,24 @@ public data class AuditEvent(
      */
     public val agent: List<Agent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AuditEvent.entity"
+
+    override fun elementNames(): List<String> = auditEventEntityElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "what" -> this.what
+        "role" -> this.role
+        "securityLabel" -> this.securityLabel
+        "query" -> this.query
+        "detail" -> this.detail
+        "agent" -> this.agent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -936,6 +1098,20 @@ public data class AuditEvent(
       /** The value of the extra detail. */
       public val `value`: Value,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "AuditEvent.entity.detail"
+
+      override fun elementNames(): List<String> = auditEventEntityDetailElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

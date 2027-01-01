@@ -31,11 +31,139 @@ import dev.ohs.fhir.model.r5.serializers.EvidenceStatisticSerializer
 import dev.ohs.fhir.model.r5.serializers.EvidenceVariableDefinitionSerializer
 import dev.ohs.fhir.model.r5.terminologies.EvidenceVariableHandling
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val evidenceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "citeAs",
+    "status",
+    "experimental",
+    "date",
+    "approvalDate",
+    "lastReviewDate",
+    "publisher",
+    "contact",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "useContext",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "relatedArtifact",
+    "description",
+    "assertion",
+    "note",
+    "variableDefinition",
+    "synthesisType",
+    "studyDesign",
+    "statistic",
+    "certainty",
+  )
+
+private val evidenceVariableDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "variableRole",
+    "observed",
+    "intended",
+    "directnessMatch",
+  )
+
+private val evidenceStatisticElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "statisticType",
+    "category",
+    "quantity",
+    "numberOfEvents",
+    "numberAffected",
+    "sampleSize",
+    "attributeEstimate",
+    "modelCharacteristic",
+  )
+
+private val evidenceStatisticSampleSizeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "numberOfStudies",
+    "numberOfParticipants",
+    "knownDataCount",
+  )
+
+private val evidenceStatisticAttributeEstimateElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "type",
+    "quantity",
+    "level",
+    "range",
+    "attributeEstimate",
+  )
+
+private val evidenceStatisticModelCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value", "variable", "attributeEstimate")
+
+private val evidenceStatisticModelCharacteristicVariableElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "variableDefinition",
+    "handling",
+    "valueCategory",
+    "valueQuantity",
+    "valueRange",
+  )
+
+private val evidenceCertaintyElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "type",
+    "rating",
+    "rater",
+    "subcomponent",
+  )
 
 /**
  * The Evidence Resource provides a machine-interpretable expression of an evidence concept
@@ -373,6 +501,54 @@ public data class Evidence(
   /** Assessment of certainty, confidence in the estimates, or quality of the evidence. */
   public val certainty: List<Certainty> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Evidence"
+
+  override fun elementNames(): List<kotlin.String> = evidenceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "citeAs" -> this.citeAs
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "useContext" -> this.useContext
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "relatedArtifact" -> this.relatedArtifact
+      "description" -> this.description
+      "assertion" -> this.assertion
+      "note" -> this.note
+      "variableDefinition" -> this.variableDefinition
+      "synthesisType" -> this.synthesisType
+      "studyDesign" -> this.studyDesign
+      "statistic" -> this.statistic
+      "certainty" -> this.certainty
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -474,6 +650,24 @@ public data class Evidence(
     /** Indication of quality of match between intended variable to actual variable. */
     public val directnessMatch: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Evidence.variableDefinition"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableDefinitionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "note" -> this.note
+        "variableRole" -> this.variableRole
+        "observed" -> this.observed
+        "intended" -> this.intended
+        "directnessMatch" -> this.directnessMatch
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(variableRole.toBuilder())
       builder.id = id
@@ -651,6 +845,28 @@ public data class Evidence(
     /** A component of the method to generate the statistic. */
     public val modelCharacteristic: List<ModelCharacteristic> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Evidence.statistic"
+
+    override fun elementNames(): List<kotlin.String> = evidenceStatisticElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "note" -> this.note
+        "statisticType" -> this.statisticType
+        "category" -> this.category
+        "quantity" -> this.quantity
+        "numberOfEvents" -> this.numberOfEvents
+        "numberAffected" -> this.numberAffected
+        "sampleSize" -> this.sampleSize
+        "attributeEstimate" -> this.attributeEstimate
+        "modelCharacteristic" -> this.modelCharacteristic
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -720,6 +936,23 @@ public data class Evidence(
       /** Number of participants with known results for measured variables. */
       public val knownDataCount: UnsignedInt? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Evidence.statistic.sampleSize"
+
+      override fun elementNames(): List<kotlin.String> = evidenceStatisticSampleSizeElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "description" -> this.description
+          "note" -> this.note
+          "numberOfStudies" -> this.numberOfStudies
+          "numberOfParticipants" -> this.numberOfParticipants
+          "knownDataCount" -> this.knownDataCount
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -867,6 +1100,26 @@ public data class Evidence(
        */
       public val attributeEstimate: List<AttributeEstimate> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Evidence.statistic.attributeEstimate"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceStatisticAttributeEstimateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "description" -> this.description
+          "note" -> this.note
+          "type" -> this.type
+          "quantity" -> this.quantity
+          "level" -> this.level
+          "range" -> this.range
+          "attributeEstimate" -> this.attributeEstimate
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1021,6 +1274,23 @@ public data class Evidence(
       /** An attribute of the statistic used as a model characteristic. */
       public val attributeEstimate: List<AttributeEstimate> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Evidence.statistic.modelCharacteristic"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceStatisticModelCharacteristicElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          "variable" -> this.variable
+          "attributeEstimate" -> this.attributeEstimate
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder())
         builder.id = id
@@ -1083,6 +1353,24 @@ public data class Evidence(
         /** Range of values for grouping of ordinal or polychotomous variables. */
         public val valueRange: List<Range> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Evidence.statistic.modelCharacteristic.variable"
+
+        override fun elementNames(): List<kotlin.String> =
+          evidenceStatisticModelCharacteristicVariableElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "variableDefinition" -> this.variableDefinition
+            "handling" -> this.handling
+            "valueCategory" -> this.valueCategory
+            "valueQuantity" -> this.valueQuantity
+            "valueRange" -> this.valueRange
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(variableDefinition.toBuilder())
           builder.id = id
@@ -1405,6 +1693,24 @@ public data class Evidence(
     /** A domain or subdomain of certainty. */
     public val subcomponent: List<Certainty> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Evidence.certainty"
+
+    override fun elementNames(): List<kotlin.String> = evidenceCertaintyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "note" -> this.note
+        "type" -> this.type
+        "rating" -> this.rating
+        "rater" -> this.rater
+        "subcomponent" -> this.subcomponent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

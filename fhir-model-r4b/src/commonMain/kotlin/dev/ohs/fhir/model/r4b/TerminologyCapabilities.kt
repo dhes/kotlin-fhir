@@ -35,11 +35,97 @@ import dev.ohs.fhir.model.r4b.serializers.TerminologyCapabilitiesValidateCodeSer
 import dev.ohs.fhir.model.r4b.terminologies.CapabilityStatementKind
 import dev.ohs.fhir.model.r4b.terminologies.CodeSearchSupport
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val terminologyCapabilitiesElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "version",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "kind",
+    "software",
+    "implementation",
+    "lockedDate",
+    "codeSystem",
+    "expansion",
+    "codeSearch",
+    "validateCode",
+    "translation",
+    "closure",
+  )
+
+private val terminologyCapabilitiesSoftwareElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "version")
+
+private val terminologyCapabilitiesImplementationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "url")
+
+private val terminologyCapabilitiesCodeSystemElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "uri", "version", "subsumption")
+
+private val terminologyCapabilitiesCodeSystemVersionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "isDefault",
+    "compositional",
+    "language",
+    "filter",
+    "property",
+  )
+
+private val terminologyCapabilitiesCodeSystemVersionFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "op")
+
+private val terminologyCapabilitiesExpansionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "hierarchical",
+    "paging",
+    "incomplete",
+    "parameter",
+    "textFilter",
+  )
+
+private val terminologyCapabilitiesExpansionParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "documentation")
+
+private val terminologyCapabilitiesValidateCodeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "translations")
+
+private val terminologyCapabilitiesTranslationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "needsMap")
+
+private val terminologyCapabilitiesClosureElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "translation")
 
 /**
  * A TerminologyCapabilities resource documents a set of capabilities (behaviors) of a FHIR
@@ -334,6 +420,47 @@ public data class TerminologyCapabilities(
   /** Whether the $closure operation is supported. */
   public val closure: Closure? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "TerminologyCapabilities"
+
+  override fun elementNames(): List<kotlin.String> = terminologyCapabilitiesElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "kind" -> this.kind
+      "software" -> this.software
+      "implementation" -> this.implementation
+      "lockedDate" -> this.lockedDate
+      "codeSystem" -> this.codeSystem
+      "expansion" -> this.expansion
+      "codeSearch" -> this.codeSearch
+      "validateCode" -> this.validateCode
+      "translation" -> this.translation
+      "closure" -> this.closure
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -427,6 +554,20 @@ public data class TerminologyCapabilities(
      */
     public val version: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.software"
+
+    override fun elementNames(): List<kotlin.String> = terminologyCapabilitiesSoftwareElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "version" -> this.version
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id
@@ -550,6 +691,21 @@ public data class TerminologyCapabilities(
     /** An absolute base URL for the implementation. */
     public val url: Url? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.implementation"
+
+    override fun elementNames(): List<kotlin.String> =
+      terminologyCapabilitiesImplementationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "url" -> this.url
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(description.toBuilder())
       builder.id = id
@@ -675,6 +831,21 @@ public data class TerminologyCapabilities(
     /** True if subsumption is supported for this version of the code system. */
     public val subsumption: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.codeSystem"
+
+    override fun elementNames(): List<kotlin.String> = terminologyCapabilitiesCodeSystemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "uri" -> this.uri
+        "version" -> this.version
+        "subsumption" -> this.subsumption
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -739,6 +910,25 @@ public data class TerminologyCapabilities(
       /** Properties supported for $lookup. */
       public val `property`: List<Code> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TerminologyCapabilities.codeSystem.version"
+
+      override fun elementNames(): List<kotlin.String> =
+        terminologyCapabilitiesCodeSystemVersionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "isDefault" -> this.isDefault
+          "compositional" -> this.compositional
+          "language" -> this.language
+          "filter" -> this.filter
+          "property" -> this.`property`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -798,6 +988,21 @@ public data class TerminologyCapabilities(
         /** Operations supported for the property. */
         public val op: List<Code>,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "TerminologyCapabilities.codeSystem.version.filter"
+
+        override fun elementNames(): List<kotlin.String> =
+          terminologyCapabilitiesCodeSystemVersionFilterElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "op" -> this.op
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -1064,6 +1269,23 @@ public data class TerminologyCapabilities(
      */
     public val textFilter: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.expansion"
+
+    override fun elementNames(): List<kotlin.String> = terminologyCapabilitiesExpansionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "hierarchical" -> this.hierarchical
+        "paging" -> this.paging
+        "incomplete" -> this.incomplete
+        "parameter" -> this.parameter
+        "textFilter" -> this.textFilter
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1122,6 +1344,21 @@ public data class TerminologyCapabilities(
       /** Description of support for parameter. */
       public val documentation: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "TerminologyCapabilities.expansion.parameter"
+
+      override fun elementNames(): List<kotlin.String> =
+        terminologyCapabilitiesExpansionParameterElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "documentation" -> this.documentation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(name.toBuilder())
         builder.id = id
@@ -1311,6 +1548,20 @@ public data class TerminologyCapabilities(
     /** Whether translations are validated. */
     public val translations: Boolean,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.validateCode"
+
+    override fun elementNames(): List<kotlin.String> =
+      terminologyCapabilitiesValidateCodeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "translations" -> this.translations
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(translations.toBuilder())
       builder.id = id
@@ -1418,6 +1669,20 @@ public data class TerminologyCapabilities(
     /** Whether the client must identify the map. */
     public val needsMap: Boolean,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.translation"
+
+    override fun elementNames(): List<kotlin.String> =
+      terminologyCapabilitiesTranslationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "needsMap" -> this.needsMap
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(needsMap.toBuilder())
       builder.id = id
@@ -1523,6 +1788,19 @@ public data class TerminologyCapabilities(
     /** If cross-system closure is supported. */
     public val translation: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "TerminologyCapabilities.closure"
+
+    override fun elementNames(): List<kotlin.String> = terminologyCapabilitiesClosureElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "translation" -> this.translation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

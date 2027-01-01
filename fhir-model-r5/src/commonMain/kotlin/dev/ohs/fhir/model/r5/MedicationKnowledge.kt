@@ -41,11 +41,134 @@ import dev.ohs.fhir.model.r5.serializers.MedicationKnowledgeSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationKnowledgeStorageGuidelineEnvironmentalSettingSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationKnowledgeStorageGuidelineSerializer
 import dev.ohs.fhir.model.r5.terminologies.MedicationKnowledgeStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationKnowledgeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "code",
+    "status",
+    "author",
+    "intendedJurisdiction",
+    "name",
+    "relatedMedicationKnowledge",
+    "associatedMedication",
+    "productType",
+    "monograph",
+    "preparationInstruction",
+    "cost",
+    "monitoringProgram",
+    "indicationGuideline",
+    "medicineClassification",
+    "packaging",
+    "clinicalUseIssue",
+    "storageGuideline",
+    "regulatory",
+    "definitional",
+  )
+
+private val medicationKnowledgeRelatedMedicationKnowledgeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "reference")
+
+private val medicationKnowledgeMonographElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "source")
+
+private val medicationKnowledgeCostElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "effectiveDate", "type", "source", "cost")
+
+private val medicationKnowledgeMonitoringProgramElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "name")
+
+private val medicationKnowledgeIndicationGuidelineElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "indication", "dosingGuideline")
+
+private val medicationKnowledgeIndicationGuidelineDosingGuidelineElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "treatmentIntent",
+    "dosage",
+    "administrationTreatment",
+    "patientCharacteristic",
+  )
+
+private val medicationKnowledgeIndicationGuidelineDosingGuidelineDosageElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "dosage")
+
+private val medicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharacteristicElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val medicationKnowledgeMedicineClassificationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "source", "classification")
+
+private val medicationKnowledgePackagingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "cost", "packagedProduct")
+
+private val medicationKnowledgeStorageGuidelineElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "reference",
+    "note",
+    "stabilityDuration",
+    "environmentalSetting",
+  )
+
+private val medicationKnowledgeStorageGuidelineEnvironmentalSettingElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val medicationKnowledgeRegulatoryElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "regulatoryAuthority",
+    "substitution",
+    "schedule",
+    "maxDispense",
+  )
+
+private val medicationKnowledgeRegulatorySubstitutionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "allowed")
+
+private val medicationKnowledgeRegulatoryMaxDispenseElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "quantity", "period")
+
+private val medicationKnowledgeDefinitionalElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "definition",
+    "doseForm",
+    "intendedRoute",
+    "ingredient",
+    "drugCharacteristic",
+  )
+
+private val medicationKnowledgeDefinitionalIngredientElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item", "type", "strength")
+
+private val medicationKnowledgeDefinitionalDrugCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /** Information about a medication that is used to support knowledge. */
 @Serializable(with = MedicationKnowledgeSerializer::class)
@@ -247,6 +370,43 @@ public data class MedicationKnowledge(
    */
   public val definitional: Definitional? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicationKnowledge"
+
+  override fun elementNames(): List<kotlin.String> = medicationKnowledgeElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "code" -> this.code
+      "status" -> this.status
+      "author" -> this.author
+      "intendedJurisdiction" -> this.intendedJurisdiction
+      "name" -> this.name
+      "relatedMedicationKnowledge" -> this.relatedMedicationKnowledge
+      "associatedMedication" -> this.associatedMedication
+      "productType" -> this.productType
+      "monograph" -> this.monograph
+      "preparationInstruction" -> this.preparationInstruction
+      "cost" -> this.cost
+      "monitoringProgram" -> this.monitoringProgram
+      "indicationGuideline" -> this.indicationGuideline
+      "medicineClassification" -> this.medicineClassification
+      "packaging" -> this.packaging
+      "clinicalUseIssue" -> this.clinicalUseIssue
+      "storageGuideline" -> this.storageGuideline
+      "regulatory" -> this.regulatory
+      "definitional" -> this.definitional
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -329,6 +489,21 @@ public data class MedicationKnowledge(
     /** Associated documentation about the associated medication knowledge. */
     public val reference: List<Reference>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.relatedMedicationKnowledge"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicationKnowledgeRelatedMedicationKnowledgeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "reference" -> this.reference
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -446,6 +621,20 @@ public data class MedicationKnowledge(
     /** Associated documentation about the medication. */
     public val source: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.monograph"
+
+    override fun elementNames(): List<kotlin.String> = medicationKnowledgeMonographElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -572,6 +761,22 @@ public data class MedicationKnowledge(
      */
     public val cost: Cost,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.cost"
+
+    override fun elementNames(): List<kotlin.String> = medicationKnowledgeCostElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "effectiveDate" -> this.effectiveDate
+        "type" -> this.type
+        "source" -> this.source
+        "cost" -> this.cost
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -725,6 +930,21 @@ public data class MedicationKnowledge(
     /** Name of the reviewing program. */
     public val name: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.monitoringProgram"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicationKnowledgeMonitoringProgramElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "name" -> this.name
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -844,6 +1064,21 @@ public data class MedicationKnowledge(
     /** The guidelines for the dosage of the medication for the indication. */
     public val dosingGuideline: List<DosingGuideline> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.indicationGuideline"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicationKnowledgeIndicationGuidelineElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "indication" -> this.indication
+        "dosingGuideline" -> this.dosingGuideline
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -912,6 +1147,24 @@ public data class MedicationKnowledge(
        */
       public val patientCharacteristic: List<PatientCharacteristic> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "MedicationKnowledge.indicationGuideline.dosingGuideline"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeIndicationGuidelineDosingGuidelineElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "treatmentIntent" -> this.treatmentIntent
+          "dosage" -> this.dosage
+          "administrationTreatment" -> this.administrationTreatment
+          "patientCharacteristic" -> this.patientCharacteristic
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -974,6 +1227,22 @@ public data class MedicationKnowledge(
         /** Dosage for the medication for the specific guidelines. */
         public val dosage: List<dev.ohs.fhir.model.r5.Dosage>,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "MedicationKnowledge.indicationGuideline.dosingGuideline.dosage"
+
+        override fun elementNames(): List<kotlin.String> =
+          medicationKnowledgeIndicationGuidelineDosingGuidelineDosageElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "dosage" -> this.dosage
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -1100,6 +1369,22 @@ public data class MedicationKnowledge(
         /** The specific characteristic (e.g. height, weight, gender, etc.). */
         public val `value`: Value? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "MedicationKnowledge.indicationGuideline.dosingGuideline.patientCharacteristic"
+
+        override fun elementNames(): List<kotlin.String> =
+          medicationKnowledgeIndicationGuidelineDosingGuidelinePatientCharacteristicElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "value" -> this.`value`
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(type.toBuilder())
           builder.id = id
@@ -1389,6 +1674,22 @@ public data class MedicationKnowledge(
      */
     public val classification: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.medicineClassification"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicationKnowledgeMedicineClassificationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "source" -> this.source
+        "classification" -> this.classification
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id
@@ -1536,6 +1837,20 @@ public data class MedicationKnowledge(
      */
     public val packagedProduct: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.packaging"
+
+    override fun elementNames(): List<kotlin.String> = medicationKnowledgePackagingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "cost" -> this.cost
+        "packagedProduct" -> this.packagedProduct
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1663,6 +1978,23 @@ public data class MedicationKnowledge(
      */
     public val environmentalSetting: List<EnvironmentalSetting> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.storageGuideline"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicationKnowledgeStorageGuidelineElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "reference" -> this.reference
+        "note" -> this.note
+        "stabilityDuration" -> this.stabilityDuration
+        "environmentalSetting" -> this.environmentalSetting
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1726,6 +2058,22 @@ public data class MedicationKnowledge(
       /** Value associated to the setting. E.g., 40° – 50°F for temperature. */
       public val `value`: Value,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "MedicationKnowledge.storageGuideline.environmentalSetting"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeStorageGuidelineEnvironmentalSettingElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -1948,6 +2296,22 @@ public data class MedicationKnowledge(
     /** The maximum number of units of the medication that can be dispensed in a period. */
     public val maxDispense: MaxDispense? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.regulatory"
+
+    override fun elementNames(): List<kotlin.String> = medicationKnowledgeRegulatoryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "regulatoryAuthority" -> this.regulatoryAuthority
+        "substitution" -> this.substitution
+        "schedule" -> this.schedule
+        "maxDispense" -> this.maxDispense
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(regulatoryAuthority.toBuilder())
       builder.id = id
@@ -2006,6 +2370,21 @@ public data class MedicationKnowledge(
       /** Specifies if regulation allows for changes in the medication when dispensing. */
       public val allowed: Boolean,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicationKnowledge.regulatory.substitution"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeRegulatorySubstitutionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "allowed" -> this.allowed
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder(), allowed.toBuilder())
         builder.id = id
@@ -2116,6 +2495,21 @@ public data class MedicationKnowledge(
       /** The period that applies to the maximum number of units. */
       public val period: Duration? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicationKnowledge.regulatory.maxDispense"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeRegulatoryMaxDispenseElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "quantity" -> this.quantity
+          "period" -> this.period
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(quantity.toBuilder())
         builder.id = id
@@ -2313,6 +2707,23 @@ public data class MedicationKnowledge(
     /** Specifies descriptive properties of the medicine, such as color, shape, imprints, etc. */
     public val drugCharacteristic: List<DrugCharacteristic> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicationKnowledge.definitional"
+
+    override fun elementNames(): List<kotlin.String> = medicationKnowledgeDefinitionalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "definition" -> this.definition
+        "doseForm" -> this.doseForm
+        "intendedRoute" -> this.intendedRoute
+        "ingredient" -> this.ingredient
+        "drugCharacteristic" -> this.drugCharacteristic
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -2378,6 +2789,22 @@ public data class MedicationKnowledge(
        */
       public val strength: Strength? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicationKnowledge.definitional.ingredient"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeDefinitionalIngredientElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "item" -> this.item
+          "type" -> this.type
+          "strength" -> this.strength
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(item.toBuilder())
         builder.id = id
@@ -2537,6 +2964,21 @@ public data class MedicationKnowledge(
        */
       public val `value`: Value? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MedicationKnowledge.definitional.drugCharacteristic"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicationKnowledgeDefinitionalDrugCharacteristicElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

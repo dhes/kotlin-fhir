@@ -30,11 +30,66 @@ import dev.ohs.fhir.model.r5.terminologies.GraphCompartmentRule
 import dev.ohs.fhir.model.r5.terminologies.GraphCompartmentUse
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.VersionIndependentResourceTypesAll
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val graphDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "start",
+    "node",
+    "link",
+  )
+
+private val graphDefinitionNodeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "nodeId", "description", "type", "profile")
+
+private val graphDefinitionLinkElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "min",
+    "max",
+    "sourceId",
+    "path",
+    "sliceName",
+    "targetId",
+    "params",
+    "compartment",
+  )
+
+private val graphDefinitionLinkCompartmentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "use", "rule", "code", "expression", "description")
 
 /**
  * A formal computable definition of a graph of resources - that is, a coherent set of resources
@@ -325,6 +380,43 @@ public data class GraphDefinition(
   /** Links this graph makes rules about. */
   public val link: List<Link> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "GraphDefinition"
+
+  override fun elementNames(): List<kotlin.String> = graphDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "start" -> this.start
+      "node" -> this.node
+      "link" -> this.link
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -409,6 +501,22 @@ public data class GraphDefinition(
     /** Profile for the target resource. */
     public val profile: Canonical? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "GraphDefinition.node"
+
+    override fun elementNames(): List<kotlin.String> = graphDefinitionNodeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "nodeId" -> this.nodeId
+        "description" -> this.description
+        "type" -> this.type
+        "profile" -> this.profile
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -557,6 +665,27 @@ public data class GraphDefinition(
     /** Compartment Consistency Rules. */
     public val compartment: List<Compartment> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "GraphDefinition.link"
+
+    override fun elementNames(): List<kotlin.String> = graphDefinitionLinkElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "min" -> this.min
+        "max" -> this.max
+        "sourceId" -> this.sourceId
+        "path" -> this.path
+        "sliceName" -> this.sliceName
+        "targetId" -> this.targetId
+        "params" -> this.params
+        "compartment" -> this.compartment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(sourceId.toBuilder(), targetId.toBuilder())
       builder.id = id
@@ -628,6 +757,23 @@ public data class GraphDefinition(
       /** Documentation for FHIRPath expression. */
       public val description: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "GraphDefinition.link.compartment"
+
+      override fun elementNames(): List<kotlin.String> = graphDefinitionLinkCompartmentElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "use" -> this.use
+          "rule" -> this.rule
+          "code" -> this.code
+          "expression" -> this.expression
+          "description" -> this.description
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

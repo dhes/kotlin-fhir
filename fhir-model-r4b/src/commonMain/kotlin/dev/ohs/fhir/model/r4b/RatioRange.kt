@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.RatioRangeSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val ratioRangeElementNames: List<String> =
+  listOf("id", "extension", "lowNumerator", "highNumerator", "denominator")
 
 /**
  * Base StructureDefinition for RatioRange Type: A range of ratios expressed as a low and high
@@ -67,6 +71,20 @@ public data class RatioRange(
   /** The value of the denominator. */
   public val denominator: Quantity? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "RatioRange"
+
+  override fun elementNames(): List<String> = ratioRangeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "lowNumerator" -> this.lowNumerator
+      "highNumerator" -> this.highNumerator
+      "denominator" -> this.denominator
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

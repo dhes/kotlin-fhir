@@ -31,11 +31,72 @@ import dev.ohs.fhir.model.r5.terminologies.BundleType
 import dev.ohs.fhir.model.r5.terminologies.HTTPVerb
 import dev.ohs.fhir.model.r5.terminologies.LinkRelationTypes
 import dev.ohs.fhir.model.r5.terminologies.SearchEntryMode
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val bundleElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "identifier",
+    "type",
+    "timestamp",
+    "total",
+    "link",
+    "entry",
+    "signature",
+    "issues",
+  )
+
+private val bundleLinkElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "relation", "url")
+
+private val bundleEntryElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "link",
+    "fullUrl",
+    "resource",
+    "search",
+    "request",
+    "response",
+  )
+
+private val bundleEntrySearchElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "mode", "score")
+
+private val bundleEntryRequestElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "method",
+    "url",
+    "ifNoneMatch",
+    "ifModifiedSince",
+    "ifMatch",
+    "ifNoneExist",
+  )
+
+private val bundleEntryResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "status",
+    "location",
+    "etag",
+    "lastModified",
+    "outcome",
+  )
 
 /** A container for a collection of resources. */
 @Serializable(with = BundleSerializer::class)
@@ -182,6 +243,27 @@ public data class Bundle(
    */
   public val issues: Resource? = null,
 ) : Resource() {
+  override fun fhirType(): kotlin.String = "Bundle"
+
+  override fun elementNames(): List<kotlin.String> = bundleElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "timestamp" -> this.timestamp
+      "total" -> this.total
+      "link" -> this.link
+      "entry" -> this.entry
+      "signature" -> this.signature
+      "issues" -> this.issues
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id
@@ -246,6 +328,20 @@ public data class Bundle(
     /** The reference details for the link. */
     public val url: Uri,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Bundle.link"
+
+    override fun elementNames(): List<kotlin.String> = bundleLinkElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "relation" -> this.relation
+        "url" -> this.url
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -408,6 +504,24 @@ public data class Bundle(
      */
     public val response: Response? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Bundle.entry"
+
+    override fun elementNames(): List<kotlin.String> = bundleEntryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "link" -> this.link
+        "fullUrl" -> this.fullUrl
+        "resource" -> this.resource
+        "search" -> this.search
+        "request" -> this.request
+        "response" -> this.response
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -483,6 +597,20 @@ public data class Bundle(
        */
       public val score: Decimal? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Bundle.entry.search"
+
+      override fun elementNames(): List<kotlin.String> = bundleEntrySearchElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "mode" -> this.mode
+          "score" -> this.score
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -646,6 +774,24 @@ public data class Bundle(
        */
       public val ifNoneExist: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Bundle.entry.request"
+
+      override fun elementNames(): List<kotlin.String> = bundleEntryRequestElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "method" -> this.method
+          "url" -> this.url
+          "ifNoneMatch" -> this.ifNoneMatch
+          "ifModifiedSince" -> this.ifModifiedSince
+          "ifMatch" -> this.ifMatch
+          "ifNoneExist" -> this.ifNoneExist
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -844,6 +990,23 @@ public data class Bundle(
        */
       public val outcome: Resource? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Bundle.entry.response"
+
+      override fun elementNames(): List<kotlin.String> = bundleEntryResponseElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "status" -> this.status
+          "location" -> this.location
+          "etag" -> this.etag
+          "lastModified" -> this.lastModified
+          "outcome" -> this.outcome
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(status.toBuilder())
         builder.id = id

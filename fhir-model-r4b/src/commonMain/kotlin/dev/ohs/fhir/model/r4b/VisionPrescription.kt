@@ -27,11 +27,56 @@ import dev.ohs.fhir.model.r4b.serializers.VisionPrescriptionSerializer
 import dev.ohs.fhir.model.r4b.terminologies.FinancialResourceStatusCodes
 import dev.ohs.fhir.model.r4b.terminologies.VisionBase
 import dev.ohs.fhir.model.r4b.terminologies.VisionEyes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val visionPrescriptionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "created",
+    "patient",
+    "encounter",
+    "dateWritten",
+    "prescriber",
+    "lensSpecification",
+  )
+
+private val visionPrescriptionLensSpecificationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "product",
+    "eye",
+    "sphere",
+    "cylinder",
+    "axis",
+    "prism",
+    "add",
+    "power",
+    "backCurve",
+    "diameter",
+    "duration",
+    "color",
+    "brand",
+    "note",
+  )
+
+private val visionPrescriptionLensSpecificationPrismElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "amount", "base")
 
 /** An authorization for the provision of glasses and/or contact lenses to a patient. */
 @Serializable(with = VisionPrescriptionSerializer::class)
@@ -166,6 +211,31 @@ public data class VisionPrescription(
    */
   public val lensSpecification: List<LensSpecification>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "VisionPrescription"
+
+  override fun elementNames(): List<kotlin.String> = visionPrescriptionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "created" -> this.created
+      "patient" -> this.patient
+      "encounter" -> this.encounter
+      "dateWritten" -> this.dateWritten
+      "prescriber" -> this.prescriber
+      "lensSpecification" -> this.lensSpecification
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -275,6 +345,33 @@ public data class VisionPrescription(
     /** Notes for special requirements such as coatings and lens materials. */
     public val note: List<Annotation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "VisionPrescription.lensSpecification"
+
+    override fun elementNames(): List<kotlin.String> =
+      visionPrescriptionLensSpecificationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "product" -> this.product
+        "eye" -> this.eye
+        "sphere" -> this.sphere
+        "cylinder" -> this.cylinder
+        "axis" -> this.axis
+        "prism" -> this.prism
+        "add" -> this.add
+        "power" -> this.power
+        "backCurve" -> this.backCurve
+        "diameter" -> this.diameter
+        "duration" -> this.duration
+        "color" -> this.color
+        "brand" -> this.brand
+        "note" -> this.note
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -344,6 +441,21 @@ public data class VisionPrescription(
       /** The relative base, or reference lens edge, for the prism. */
       public val base: Enumeration<VisionBase>,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "VisionPrescription.lensSpecification.prism"
+
+      override fun elementNames(): List<kotlin.String> =
+        visionPrescriptionLensSpecificationPrismElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "amount" -> this.amount
+          "base" -> this.base
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

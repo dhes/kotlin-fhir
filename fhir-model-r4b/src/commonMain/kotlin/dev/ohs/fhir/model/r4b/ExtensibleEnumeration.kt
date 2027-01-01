@@ -16,6 +16,7 @@
 
 package dev.ohs.fhir.model.r4b
 
+import kotlin.Any
 import kotlin.Enum
 import kotlin.Nothing
 import kotlin.String
@@ -23,13 +24,15 @@ import kotlin.collections.Iterable
 import kotlin.collections.List
 import kotlin.enums.enumEntries
 
+private val enumerationElementNames: List<String> = listOf("id", "extension", "value")
+
 /**
  * A FHIR ExtensibleEnumeration type bound to an extensible or preferred set of codes.
  *
  * It represents either a predefined enum constant ([Predefined]) or a legal custom code string
  * ([Custom]).
  */
-public sealed interface ExtensibleEnumeration<out T : FhirEnum> {
+public sealed interface ExtensibleEnumeration<out T : FhirEnum> : FhirObject {
   public val id: String?
 
   public val extension: List<Extension>
@@ -42,6 +45,18 @@ public sealed interface ExtensibleEnumeration<out T : FhirEnum> {
     }
     return null
   }
+
+  override fun fhirType(): String = "code"
+
+  override fun elementNames(): List<String> = enumerationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> (this as? Predefined<*>)?.value ?: this.code
+      else -> null
+    }
 
   public data class Predefined<out T : FhirEnum>(
     public val `value`: T,

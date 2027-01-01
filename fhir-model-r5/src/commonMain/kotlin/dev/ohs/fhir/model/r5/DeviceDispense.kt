@@ -24,12 +24,49 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.DeviceDispensePerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.DeviceDispenseSerializer
 import dev.ohs.fhir.model.r5.terminologies.DeviceDispenseStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceDispenseElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "statusReason",
+    "category",
+    "device",
+    "subject",
+    "receiver",
+    "encounter",
+    "supportingInformation",
+    "performer",
+    "location",
+    "type",
+    "quantity",
+    "preparedDate",
+    "whenHandedOver",
+    "destination",
+    "note",
+    "usageInstruction",
+    "eventHistory",
+  )
+
+private val deviceDispensePerformerElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
 
 /**
  * Indicates that a device is to be or has been dispensed for a named person/patient. This includes
@@ -222,6 +259,44 @@ public data class DeviceDispense(
    */
   public val eventHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceDispense"
+
+  override fun elementNames(): List<String> = deviceDispenseElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "category" -> this.category
+      "device" -> this.device
+      "subject" -> this.subject
+      "receiver" -> this.`receiver`
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "performer" -> this.performer
+      "location" -> this.location
+      "type" -> this.type
+      "quantity" -> this.quantity
+      "preparedDate" -> this.preparedDate
+      "whenHandedOver" -> this.whenHandedOver
+      "destination" -> this.destination
+      "note" -> this.note
+      "usageInstruction" -> this.usageInstruction
+      "eventHistory" -> this.eventHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -309,6 +384,20 @@ public data class DeviceDispense(
      */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "DeviceDispense.performer"
+
+    override fun elementNames(): List<String> = deviceDispensePerformerElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id

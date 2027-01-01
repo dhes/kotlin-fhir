@@ -25,12 +25,41 @@ import dev.ohs.fhir.model.r4b.serializers.CatalogEntryRelatedEntrySerializer
 import dev.ohs.fhir.model.r4b.serializers.CatalogEntrySerializer
 import dev.ohs.fhir.model.r4b.terminologies.CatalogEntryRelationType
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val catalogEntryElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "orderable",
+    "referencedItem",
+    "additionalIdentifier",
+    "classification",
+    "status",
+    "validityPeriod",
+    "validTo",
+    "lastUpdated",
+    "additionalCharacteristic",
+    "additionalClassification",
+    "relatedEntry",
+  )
+
+private val catalogEntryRelatedEntryElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "relationtype", "item")
 
 /** Catalog entries are wrappers that contextualize items included in a catalog. */
 @Serializable(with = CatalogEntrySerializer::class)
@@ -170,6 +199,36 @@ public data class CatalogEntry(
   /** Used for example, to point to a substance, or to a device used to administer a medication. */
   public val relatedEntry: List<RelatedEntry> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "CatalogEntry"
+
+  override fun elementNames(): List<String> = catalogEntryElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "orderable" -> this.orderable
+      "referencedItem" -> this.referencedItem
+      "additionalIdentifier" -> this.additionalIdentifier
+      "classification" -> this.classification
+      "status" -> this.status
+      "validityPeriod" -> this.validityPeriod
+      "validTo" -> this.validTo
+      "lastUpdated" -> this.lastUpdated
+      "additionalCharacteristic" -> this.additionalCharacteristic
+      "additionalClassification" -> this.additionalClassification
+      "relatedEntry" -> this.relatedEntry
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(orderable.toBuilder(), referencedItem.toBuilder())
     builder.id = id
@@ -242,6 +301,20 @@ public data class CatalogEntry(
     /** The reference to the related item. */
     public val item: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "CatalogEntry.relatedEntry"
+
+    override fun elementNames(): List<String> = catalogEntryRelatedEntryElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "relationtype" -> this.relationtype
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

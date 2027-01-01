@@ -32,11 +32,75 @@ import dev.ohs.fhir.model.r4.serializers.InsurancePlanPlanSpecificCostBenefitSer
 import dev.ohs.fhir.model.r4.serializers.InsurancePlanPlanSpecificCostSerializer
 import dev.ohs.fhir.model.r4.serializers.InsurancePlanSerializer
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val insurancePlanElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "name",
+    "alias",
+    "period",
+    "ownedBy",
+    "administeredBy",
+    "coverageArea",
+    "contact",
+    "endpoint",
+    "network",
+    "coverage",
+    "plan",
+  )
+
+private val insurancePlanContactElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "purpose", "name", "telecom", "address")
+
+private val insurancePlanCoverageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "network", "benefit")
+
+private val insurancePlanCoverageBenefitElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "requirement", "limit")
+
+private val insurancePlanCoverageBenefitLimitElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value", "code")
+
+private val insurancePlanPlanElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "coverageArea",
+    "network",
+    "generalCost",
+    "specificCost",
+  )
+
+private val insurancePlanPlanGeneralCostElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "groupSize", "cost", "comment")
+
+private val insurancePlanPlanSpecificCostElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "category", "benefit")
+
+private val insurancePlanPlanSpecificCostBenefitElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "cost")
+
+private val insurancePlanPlanSpecificCostBenefitCostElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "applicability", "qualifiers", "value")
 
 /** Details of a Health Insurance product/plan provided by an organization. */
 @Serializable(with = InsurancePlanSerializer::class)
@@ -199,6 +263,37 @@ public data class InsurancePlan(
   /** Details about an insurance plan. */
   public val plan: List<Plan> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "InsurancePlan"
+
+  override fun elementNames(): List<kotlin.String> = insurancePlanElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "name" -> this.name
+      "alias" -> this.alias
+      "period" -> this.period
+      "ownedBy" -> this.ownedBy
+      "administeredBy" -> this.administeredBy
+      "coverageArea" -> this.coverageArea
+      "contact" -> this.contact
+      "endpoint" -> this.endpoint
+      "network" -> this.network
+      "coverage" -> this.coverage
+      "plan" -> this.plan
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -278,6 +373,22 @@ public data class InsurancePlan(
     /** Visiting or postal addresses for the contact. */
     public val address: Address? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InsurancePlan.contact"
+
+    override fun elementNames(): List<kotlin.String> = insurancePlanContactElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "purpose" -> this.purpose
+        "name" -> this.name
+        "telecom" -> this.telecom
+        "address" -> this.address
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -413,6 +524,21 @@ public data class InsurancePlan(
     /** Specific benefits under this type of coverage. */
     public val benefit: List<Benefit>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InsurancePlan.coverage"
+
+    override fun elementNames(): List<kotlin.String> = insurancePlanCoverageElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "network" -> this.network
+        "benefit" -> this.benefit
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -473,6 +599,21 @@ public data class InsurancePlan(
       /** The specific limits on the benefit. */
       public val limit: List<Limit> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "InsurancePlan.coverage.benefit"
+
+      override fun elementNames(): List<kotlin.String> = insurancePlanCoverageBenefitElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "requirement" -> this.requirement
+          "limit" -> this.limit
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder())
         builder.id = id
@@ -537,6 +678,21 @@ public data class InsurancePlan(
          */
         public val code: CodeableConcept? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "InsurancePlan.coverage.benefit.limit"
+
+        override fun elementNames(): List<kotlin.String> =
+          insurancePlanCoverageBenefitLimitElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "value" -> this.`value`
+            "code" -> this.code
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -804,6 +960,24 @@ public data class InsurancePlan(
     /** Costs associated with the coverage provided by the product. */
     public val specificCost: List<SpecificCost> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InsurancePlan.plan"
+
+    override fun elementNames(): List<kotlin.String> = insurancePlanPlanElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "coverageArea" -> this.coverageArea
+        "network" -> this.network
+        "generalCost" -> this.generalCost
+        "specificCost" -> this.specificCost
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -867,6 +1041,22 @@ public data class InsurancePlan(
       /** Additional information about the general costs associated with this plan. */
       public val comment: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "InsurancePlan.plan.generalCost"
+
+      override fun elementNames(): List<kotlin.String> = insurancePlanPlanGeneralCostElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "groupSize" -> this.groupSize
+          "cost" -> this.cost
+          "comment" -> this.comment
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -993,6 +1183,20 @@ public data class InsurancePlan(
       /** List of the specific benefits under this category of benefit. */
       public val benefit: List<Benefit> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "InsurancePlan.plan.specificCost"
+
+      override fun elementNames(): List<kotlin.String> = insurancePlanPlanSpecificCostElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "category" -> this.category
+          "benefit" -> this.benefit
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(category.toBuilder())
         builder.id = id
@@ -1050,6 +1254,21 @@ public data class InsurancePlan(
         /** List of the costs associated with a specific benefit. */
         public val cost: List<Cost> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "InsurancePlan.plan.specificCost.benefit"
+
+        override fun elementNames(): List<kotlin.String> =
+          insurancePlanPlanSpecificCostBenefitElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "cost" -> this.cost
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(type.toBuilder())
           builder.id = id
@@ -1117,6 +1336,23 @@ public data class InsurancePlan(
            */
           public val `value`: Quantity? = null,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "InsurancePlan.plan.specificCost.benefit.cost"
+
+          override fun elementNames(): List<kotlin.String> =
+            insurancePlanPlanSpecificCostBenefitCostElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "type" -> this.type
+              "applicability" -> this.applicability
+              "qualifiers" -> this.qualifiers
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(type.toBuilder())
             builder.id = id

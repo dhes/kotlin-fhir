@@ -49,11 +49,135 @@ import dev.ohs.fhir.model.r5.terminologies.RestfulCapabilityMode
 import dev.ohs.fhir.model.r5.terminologies.SearchParamType
 import dev.ohs.fhir.model.r5.terminologies.SystemRestfulInteraction
 import dev.ohs.fhir.model.r5.terminologies.TypeRestfulInteraction
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val capabilityStatementElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "kind",
+    "instantiates",
+    "imports",
+    "software",
+    "implementation",
+    "fhirVersion",
+    "format",
+    "patchFormat",
+    "acceptLanguage",
+    "implementationGuide",
+    "rest",
+    "messaging",
+    "document",
+  )
+
+private val capabilityStatementSoftwareElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "version", "releaseDate")
+
+private val capabilityStatementImplementationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "url", "custodian")
+
+private val capabilityStatementRestElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "mode",
+    "documentation",
+    "security",
+    "resource",
+    "interaction",
+    "searchParam",
+    "operation",
+    "compartment",
+  )
+
+private val capabilityStatementRestSecurityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "cors", "service", "description")
+
+private val capabilityStatementRestResourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "profile",
+    "supportedProfile",
+    "documentation",
+    "interaction",
+    "versioning",
+    "readHistory",
+    "updateCreate",
+    "conditionalCreate",
+    "conditionalRead",
+    "conditionalUpdate",
+    "conditionalPatch",
+    "conditionalDelete",
+    "referencePolicy",
+    "searchInclude",
+    "searchRevInclude",
+    "searchParam",
+    "operation",
+  )
+
+private val capabilityStatementRestResourceInteractionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "documentation")
+
+private val capabilityStatementRestResourceSearchParamElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "definition", "type", "documentation")
+
+private val capabilityStatementRestResourceOperationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "definition", "documentation")
+
+private val capabilityStatementRestInteractionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "documentation")
+
+private val capabilityStatementMessagingElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "endpoint",
+    "reliableCache",
+    "documentation",
+    "supportedMessage",
+  )
+
+private val capabilityStatementMessagingEndpointElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "protocol", "address")
+
+private val capabilityStatementMessagingSupportedMessageElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "mode", "definition")
+
+private val capabilityStatementDocumentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "mode", "documentation", "profile")
 
 /**
  * A Capability Statement documents a set of capabilities (behaviors) of a FHIR Server or Client for
@@ -446,6 +570,53 @@ public data class CapabilityStatement(
   /** A document definition. */
   public val document: List<Document> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "CapabilityStatement"
+
+  override fun elementNames(): List<kotlin.String> = capabilityStatementElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "kind" -> this.kind
+      "instantiates" -> this.instantiates
+      "imports" -> this.imports
+      "software" -> this.software
+      "implementation" -> this.implementation
+      "fhirVersion" -> this.fhirVersion
+      "format" -> this.format
+      "patchFormat" -> this.patchFormat
+      "acceptLanguage" -> this.acceptLanguage
+      "implementationGuide" -> this.implementationGuide
+      "rest" -> this.rest
+      "messaging" -> this.messaging
+      "document" -> this.document
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -546,6 +717,21 @@ public data class CapabilityStatement(
     /** Date this version of the software was released. */
     public val releaseDate: DateTime? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CapabilityStatement.software"
+
+    override fun elementNames(): List<kotlin.String> = capabilityStatementSoftwareElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "version" -> this.version
+        "releaseDate" -> this.releaseDate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(name.toBuilder())
       builder.id = id
@@ -679,6 +865,21 @@ public data class CapabilityStatement(
      */
     public val custodian: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CapabilityStatement.implementation"
+
+    override fun elementNames(): List<kotlin.String> = capabilityStatementImplementationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "url" -> this.url
+        "custodian" -> this.custodian
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(description.toBuilder())
       builder.id = id
@@ -855,6 +1056,26 @@ public data class CapabilityStatement(
      */
     public val compartment: List<Canonical> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CapabilityStatement.rest"
+
+    override fun elementNames(): List<kotlin.String> = capabilityStatementRestElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "mode" -> this.mode
+        "documentation" -> this.documentation
+        "security" -> this.security
+        "resource" -> this.resource
+        "interaction" -> this.interaction
+        "searchParam" -> this.searchParam
+        "operation" -> this.operation
+        "compartment" -> this.compartment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(mode)
       builder.id = id
@@ -926,6 +1147,21 @@ public data class CapabilityStatement(
       /** General description of how security works. */
       public val description: Markdown? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CapabilityStatement.rest.security"
+
+      override fun elementNames(): List<kotlin.String> = capabilityStatementRestSecurityElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "cors" -> this.cors
+          "service" -> this.service
+          "description" -> this.description
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1205,6 +1441,36 @@ public data class CapabilityStatement(
        */
       public val operation: List<Operation> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CapabilityStatement.rest.resource"
+
+      override fun elementNames(): List<kotlin.String> = capabilityStatementRestResourceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "profile" -> this.profile
+          "supportedProfile" -> this.supportedProfile
+          "documentation" -> this.documentation
+          "interaction" -> this.interaction
+          "versioning" -> this.versioning
+          "readHistory" -> this.readHistory
+          "updateCreate" -> this.updateCreate
+          "conditionalCreate" -> this.conditionalCreate
+          "conditionalRead" -> this.conditionalRead
+          "conditionalUpdate" -> this.conditionalUpdate
+          "conditionalPatch" -> this.conditionalPatch
+          "conditionalDelete" -> this.conditionalDelete
+          "referencePolicy" -> this.referencePolicy
+          "searchInclude" -> this.searchInclude
+          "searchRevInclude" -> this.searchRevInclude
+          "searchParam" -> this.searchParam
+          "operation" -> this.operation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type)
         builder.id = id
@@ -1279,6 +1545,21 @@ public data class CapabilityStatement(
          */
         public val documentation: Markdown? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "CapabilityStatement.rest.resource.interaction"
+
+        override fun elementNames(): List<kotlin.String> =
+          capabilityStatementRestResourceInteractionElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "documentation" -> this.documentation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(code)
           builder.id = id
@@ -1434,6 +1715,23 @@ public data class CapabilityStatement(
          */
         public val documentation: Markdown? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "CapabilityStatement.rest.resource.searchParam"
+
+        override fun elementNames(): List<kotlin.String> =
+          capabilityStatementRestResourceSearchParamElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "name" -> this.name
+            "definition" -> this.definition
+            "type" -> this.type
+            "documentation" -> this.documentation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -1624,6 +1922,22 @@ public data class CapabilityStatement(
          */
         public val documentation: Markdown? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "CapabilityStatement.rest.resource.operation"
+
+        override fun elementNames(): List<kotlin.String> =
+          capabilityStatementRestResourceOperationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "name" -> this.name
+            "definition" -> this.definition
+            "documentation" -> this.documentation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(name.toBuilder(), definition.toBuilder())
           builder.id = id
@@ -2019,6 +2333,21 @@ public data class CapabilityStatement(
        */
       public val documentation: Markdown? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CapabilityStatement.rest.interaction"
+
+      override fun elementNames(): List<kotlin.String> =
+        capabilityStatementRestInteractionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "documentation" -> this.documentation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code)
         builder.id = id
@@ -2275,6 +2604,22 @@ public data class CapabilityStatement(
      */
     public val supportedMessage: List<SupportedMessage> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CapabilityStatement.messaging"
+
+    override fun elementNames(): List<kotlin.String> = capabilityStatementMessagingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "endpoint" -> this.endpoint
+        "reliableCache" -> this.reliableCache
+        "documentation" -> this.documentation
+        "supportedMessage" -> this.supportedMessage
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -2335,6 +2680,21 @@ public data class CapabilityStatement(
        */
       public val address: Url,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CapabilityStatement.messaging.endpoint"
+
+      override fun elementNames(): List<kotlin.String> =
+        capabilityStatementMessagingEndpointElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "protocol" -> this.protocol
+          "address" -> this.address
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(protocol.toBuilder(), address.toBuilder())
         builder.id = id
@@ -2453,6 +2813,21 @@ public data class CapabilityStatement(
        */
       public val definition: Canonical,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CapabilityStatement.messaging.supportedMessage"
+
+      override fun elementNames(): List<kotlin.String> =
+        capabilityStatementMessagingSupportedMessageElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "mode" -> this.mode
+          "definition" -> this.definition
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -2662,6 +3037,21 @@ public data class CapabilityStatement(
      */
     public val profile: Canonical,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CapabilityStatement.document"
+
+    override fun elementNames(): List<kotlin.String> = capabilityStatementDocumentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "mode" -> this.mode
+        "documentation" -> this.documentation
+        "profile" -> this.profile
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

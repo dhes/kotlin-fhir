@@ -23,12 +23,37 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductIndicationOtherTherapySerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductIndicationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductIndicationElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "subject",
+    "diseaseSymptomProcedure",
+    "diseaseStatus",
+    "comorbidity",
+    "intendedEffect",
+    "duration",
+    "otherTherapy",
+    "undesirableEffect",
+    "population",
+  )
+
+private val medicinalProductIndicationOtherTherapyElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "therapyRelationshipType", "medication")
 
 /** Indication for the Medicinal Product. */
 @Serializable(with = MedicinalProductIndicationSerializer::class)
@@ -152,6 +177,32 @@ public data class MedicinalProductIndication(
   /** The population group to which this applies. */
   public val population: List<Population> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicinalProductIndication"
+
+  override fun elementNames(): List<String> = medicinalProductIndicationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "subject" -> this.subject
+      "diseaseSymptomProcedure" -> this.diseaseSymptomProcedure
+      "diseaseStatus" -> this.diseaseStatus
+      "comorbidity" -> this.comorbidity
+      "intendedEffect" -> this.intendedEffect
+      "duration" -> this.duration
+      "otherTherapy" -> this.otherTherapy
+      "undesirableEffect" -> this.undesirableEffect
+      "population" -> this.population
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -228,6 +279,20 @@ public data class MedicinalProductIndication(
      */
     public val medication: Medication,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicinalProductIndication.otherTherapy"
+
+    override fun elementNames(): List<String> = medicinalProductIndicationOtherTherapyElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "therapyRelationshipType" -> this.therapyRelationshipType
+        "medication" -> this.medication
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

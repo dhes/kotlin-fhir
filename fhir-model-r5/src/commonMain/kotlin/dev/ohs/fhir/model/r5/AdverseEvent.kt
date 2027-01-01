@@ -31,12 +31,70 @@ import dev.ohs.fhir.model.r5.serializers.AdverseEventSuspectEntityCausalitySeria
 import dev.ohs.fhir.model.r5.serializers.AdverseEventSuspectEntitySerializer
 import dev.ohs.fhir.model.r5.terminologies.AdverseEventActuality
 import dev.ohs.fhir.model.r5.terminologies.AdverseEventStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val adverseEventElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "actuality",
+    "category",
+    "code",
+    "subject",
+    "encounter",
+    "occurrence",
+    "detected",
+    "recordedDate",
+    "resultingEffect",
+    "location",
+    "seriousness",
+    "outcome",
+    "recorder",
+    "participant",
+    "study",
+    "expectedInResearchStudy",
+    "suspectEntity",
+    "contributingFactor",
+    "preventiveAction",
+    "mitigatingAction",
+    "supportingInfo",
+    "note",
+  )
+
+private val adverseEventParticipantElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val adverseEventSuspectEntityElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "instance", "causality")
+
+private val adverseEventSuspectEntityCausalityElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "assessmentMethod", "entityRelatedness", "author")
+
+private val adverseEventContributingFactorElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "item")
+
+private val adverseEventPreventiveActionElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "item")
+
+private val adverseEventMitigatingActionElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "item")
+
+private val adverseEventSupportingInfoElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "item")
 
 /**
  * An event (i.e. any change to current patient status) that may be related to unintended effects on
@@ -274,6 +332,47 @@ public data class AdverseEvent(
   /** Comments made about the adverse event by the performer, subject or other participants. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "AdverseEvent"
+
+  override fun elementNames(): List<String> = adverseEventElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "actuality" -> this.actuality
+      "category" -> this.category
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "detected" -> this.detected
+      "recordedDate" -> this.recordedDate
+      "resultingEffect" -> this.resultingEffect
+      "location" -> this.location
+      "seriousness" -> this.seriousness
+      "outcome" -> this.outcome
+      "recorder" -> this.recorder
+      "participant" -> this.participant
+      "study" -> this.study
+      "expectedInResearchStudy" -> this.expectedInResearchStudy
+      "suspectEntity" -> this.suspectEntity
+      "contributingFactor" -> this.contributingFactor
+      "preventiveAction" -> this.preventiveAction
+      "mitigatingAction" -> this.mitigatingAction
+      "supportingInfo" -> this.supportingInfo
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -366,6 +465,20 @@ public data class AdverseEvent(
      */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.participant"
+
+    override fun elementNames(): List<String> = adverseEventParticipantElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -489,6 +602,20 @@ public data class AdverseEvent(
     /** Information on the possible cause of the event. */
     public val causality: Causality? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.suspectEntity"
+
+    override fun elementNames(): List<String> = adverseEventSuspectEntityElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "instance" -> this.instance
+        "causality" -> this.causality
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(instance)
       builder.id = id
@@ -548,6 +675,21 @@ public data class AdverseEvent(
       /** The author of the information on the possible cause of the event. */
       public val author: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "AdverseEvent.suspectEntity.causality"
+
+      override fun elementNames(): List<String> = adverseEventSuspectEntityCausalityElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "assessmentMethod" -> this.assessmentMethod
+          "entityRelatedness" -> this.entityRelatedness
+          "author" -> this.author
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -757,6 +899,19 @@ public data class AdverseEvent(
      */
     public val item: Item,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.contributingFactor"
+
+    override fun elementNames(): List<String> = adverseEventContributingFactorElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id
@@ -888,6 +1043,19 @@ public data class AdverseEvent(
     /** The action that contributed to avoiding the adverse event. */
     public val item: Item,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.preventiveAction"
+
+    override fun elementNames(): List<String> = adverseEventPreventiveActionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id
@@ -1022,6 +1190,19 @@ public data class AdverseEvent(
      */
     public val item: Item,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.mitigatingAction"
+
+    override fun elementNames(): List<String> = adverseEventMitigatingActionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id
@@ -1161,6 +1342,19 @@ public data class AdverseEvent(
      */
     public val item: Item,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "AdverseEvent.supportingInfo"
+
+    override fun elementNames(): List<String> = adverseEventSupportingInfoElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item)
       builder.id = id

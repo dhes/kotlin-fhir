@@ -25,10 +25,39 @@ import dev.ohs.fhir.model.r5.serializers.ListEntrySerializer
 import dev.ohs.fhir.model.r5.serializers.ListSerializer
 import dev.ohs.fhir.model.r5.terminologies.ListMode
 import dev.ohs.fhir.model.r5.terminologies.ListStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val listElementNames: kotlin.collections.List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "mode",
+    "title",
+    "code",
+    "subject",
+    "encounter",
+    "date",
+    "source",
+    "orderedBy",
+    "note",
+    "entry",
+    "emptyReason",
+  )
+
+private val listEntryElementNames: kotlin.collections.List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "flag", "deleted", "date", "item")
 
 /**
  * A List is a curated collection of resources, for things such as problem lists, allergy lists,
@@ -216,6 +245,36 @@ public data class List(
    */
   public val emptyReason: CodeableConcept? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "List"
+
+  override fun elementNames(): kotlin.collections.List<kotlin.String> = listElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "mode" -> this.mode
+      "title" -> this.title
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "date" -> this.date
+      "source" -> this.source
+      "orderedBy" -> this.orderedBy
+      "note" -> this.note
+      "entry" -> this.entry
+      "emptyReason" -> this.emptyReason
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -305,6 +364,22 @@ public data class List(
     /** A reference to the actual resource from which data was derived. */
     public val item: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "List.entry"
+
+    override fun elementNames(): kotlin.collections.List<kotlin.String> = listEntryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "flag" -> this.flag
+        "deleted" -> this.deleted
+        "date" -> this.date
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item.toBuilder())
       builder.id = id

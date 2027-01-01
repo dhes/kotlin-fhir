@@ -16,10 +16,12 @@
 
 package dev.ohs.fhir.codegen.primitives
 
+import com.squareup.kotlinpoet.ANY
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.ParameterSpec
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
@@ -124,6 +126,34 @@ object EnumerationFileSpecGenerator {
               .addStatement("return null")
               .build()
           )
+
+          addFunction(
+            FunSpec.builder("fhirType")
+              .addModifiers(KModifier.OVERRIDE)
+              .returns(STRING)
+              .addStatement("return %S", "code")
+              .build()
+          )
+          addFunction(
+            FunSpec.builder("elementNames")
+              .addModifiers(KModifier.OVERRIDE)
+              .returns(LIST.parameterizedBy(STRING))
+              .addStatement("return enumerationElementNames")
+              .build()
+          )
+          addFunction(
+            FunSpec.builder("getElement")
+              .addModifiers(KModifier.OVERRIDE)
+              .addParameter("name", STRING)
+              .returns(ANY.copy(nullable = true))
+              .beginControlFlow("return when (name)")
+              .addStatement("%S -> this.id", "id")
+              .addStatement("%S -> this.extension", "extension")
+              .addStatement("%S -> this.value", "value")
+              .addStatement("else -> null")
+              .endControlFlow()
+              .build()
+          )
           addType(
             TypeSpec.companionObjectBuilder()
               .addFunction(
@@ -156,6 +186,17 @@ object EnumerationFileSpecGenerator {
         )
         .build()
 
-    return FileSpec.builder(packageName, "Enumeration").addType(enumerationTypeSpec).build()
+    return FileSpec.builder(packageName, "Enumeration")
+      .addProperty(
+        PropertySpec.builder(
+            "enumerationElementNames",
+            LIST.parameterizedBy(STRING),
+            KModifier.PRIVATE,
+          )
+          .initializer("listOf(%S, %S, %S)", "id", "extension", "value")
+          .build()
+      )
+      .addType(enumerationTypeSpec)
+      .build()
   }
 }

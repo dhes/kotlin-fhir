@@ -28,11 +28,65 @@ import dev.ohs.fhir.model.r5.serializers.TransportSerializer
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
 import dev.ohs.fhir.model.r5.terminologies.TransportIntent
 import dev.ohs.fhir.model.r5.terminologies.TransportStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val transportElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "groupIdentifier",
+    "partOf",
+    "status",
+    "statusReason",
+    "intent",
+    "priority",
+    "code",
+    "description",
+    "focus",
+    "for",
+    "encounter",
+    "completionTime",
+    "authoredOn",
+    "lastModified",
+    "requester",
+    "performerType",
+    "owner",
+    "location",
+    "insurance",
+    "note",
+    "relevantHistory",
+    "restriction",
+    "input",
+    "output",
+    "requestedLocation",
+    "currentLocation",
+    "reason",
+    "history",
+  )
+
+private val transportRestrictionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "repetitions", "period", "recipient")
+
+private val transportInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val transportOutputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /** Record of transport. */
 @Serializable(with = TransportSerializer::class)
@@ -285,6 +339,55 @@ public data class Transport(
   /** The transport event prior to this one. */
   public val history: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Transport"
+
+  override fun elementNames(): List<kotlin.String> = transportElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "groupIdentifier" -> this.groupIdentifier
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "intent" -> this.intent
+      "priority" -> this.priority
+      "code" -> this.code
+      "description" -> this.description
+      "focus" -> this.focus
+      "for" -> this.`for`
+      "encounter" -> this.encounter
+      "completionTime" -> this.completionTime
+      "authoredOn" -> this.authoredOn
+      "lastModified" -> this.lastModified
+      "requester" -> this.requester
+      "performerType" -> this.performerType
+      "owner" -> this.owner
+      "location" -> this.location
+      "insurance" -> this.insurance
+      "note" -> this.note
+      "relevantHistory" -> this.relevantHistory
+      "restriction" -> this.restriction
+      "input" -> this.input
+      "output" -> this.output
+      "requestedLocation" -> this.requestedLocation
+      "currentLocation" -> this.currentLocation
+      "reason" -> this.reason
+      "history" -> this.history
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -391,6 +494,21 @@ public data class Transport(
      */
     public val recipient: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Transport.restriction"
+
+    override fun elementNames(): List<kotlin.String> = transportRestrictionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "repetitions" -> this.repetitions
+        "period" -> this.period
+        "recipient" -> this.recipient
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -523,6 +641,20 @@ public data class Transport(
     /** The value of the input parameter as a basic type. */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Transport.input"
+
+    override fun elementNames(): List<kotlin.String> = transportInputElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -996,6 +1128,20 @@ public data class Transport(
     /** The value of the Output parameter as a basic type. */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Transport.output"
+
+    override fun elementNames(): List<kotlin.String> = transportOutputElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.DateSerializer
 import dev.ohs.fhir.model.r4b.serializers.FhirDateSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val dateElementNames: List<String> = listOf("id", "extension", "value")
 
 /**
  * Base StructureDefinition for date Type: A date or partial date (e.g. just year or year + month).
@@ -54,6 +57,18 @@ public data class Date(
   /** The actual value */
   @Serializable(with = FhirDateSerializer::class) public val `value`: FhirDate? = null,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "date"
+
+  override fun elementNames(): List<String> = dateElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

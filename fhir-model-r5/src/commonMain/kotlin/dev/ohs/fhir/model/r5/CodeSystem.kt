@@ -32,11 +32,86 @@ import dev.ohs.fhir.model.r5.terminologies.CodeSystemHierarchyMeaning
 import dev.ohs.fhir.model.r5.terminologies.FilterOperator
 import dev.ohs.fhir.model.r5.terminologies.PropertyType
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val codeSystemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "caseSensitive",
+    "valueSet",
+    "hierarchyMeaning",
+    "compositional",
+    "versionNeeded",
+    "content",
+    "supplements",
+    "count",
+    "filter",
+    "property",
+    "concept",
+  )
+
+private val codeSystemFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "description", "operator", "value")
+
+private val codeSystemPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "uri", "description", "type")
+
+private val codeSystemConceptElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "display",
+    "definition",
+    "designation",
+    "property",
+    "concept",
+  )
+
+private val codeSystemConceptDesignationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "language", "use", "additionalUse", "value")
+
+private val codeSystemConceptPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
 
 /**
  * The CodeSystem resource is used to declare the existence of and describe a code system or code
@@ -490,6 +565,60 @@ public data class CodeSystem(
    */
   public val concept: List<Concept> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "CodeSystem"
+
+  override fun elementNames(): List<kotlin.String> = codeSystemElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "caseSensitive" -> this.caseSensitive
+      "valueSet" -> this.valueSet
+      "hierarchyMeaning" -> this.hierarchyMeaning
+      "compositional" -> this.compositional
+      "versionNeeded" -> this.versionNeeded
+      "content" -> this.content
+      "supplements" -> this.supplements
+      "count" -> this.count
+      "filter" -> this.filter
+      "property" -> this.`property`
+      "concept" -> this.concept
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -597,6 +726,22 @@ public data class CodeSystem(
     /** A description of what the value for the filter should be. */
     public val `value`: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CodeSystem.filter"
+
+    override fun elementNames(): List<kotlin.String> = codeSystemFilterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "description" -> this.description
+        "operator" -> this.`operator`
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -739,6 +884,22 @@ public data class CodeSystem(
      */
     public val type: Enumeration<PropertyType>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CodeSystem.property"
+
+    override fun elementNames(): List<kotlin.String> = codeSystemPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "uri" -> this.uri
+        "description" -> this.description
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -901,6 +1062,24 @@ public data class CodeSystem(
      */
     public val concept: List<Concept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CodeSystem.concept"
+
+    override fun elementNames(): List<kotlin.String> = codeSystemConceptElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "display" -> this.display
+        "definition" -> this.definition
+        "designation" -> this.designation
+        "property" -> this.`property`
+        "concept" -> this.concept
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -981,6 +1160,22 @@ public data class CodeSystem(
       /** The text value for this designation. */
       public val `value`: String,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CodeSystem.concept.designation"
+
+      override fun elementNames(): List<kotlin.String> = codeSystemConceptDesignationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "language" -> this.language
+          "use" -> this.use
+          "additionalUse" -> this.additionalUse
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(`value`.toBuilder())
         builder.id = id
@@ -1118,6 +1313,20 @@ public data class CodeSystem(
       /** The value of this property. */
       public val `value`: Value,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "CodeSystem.concept.property"
+
+      override fun elementNames(): List<kotlin.String> = codeSystemConceptPropertyElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

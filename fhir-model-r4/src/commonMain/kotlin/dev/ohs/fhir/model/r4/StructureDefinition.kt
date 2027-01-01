@@ -31,11 +31,63 @@ import dev.ohs.fhir.model.r4.terminologies.FHIRVersion
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4.terminologies.StructureDefinitionKind
 import dev.ohs.fhir.model.r4.terminologies.TypeDerivationRule
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val structureDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "keyword",
+    "fhirVersion",
+    "mapping",
+    "kind",
+    "abstract",
+    "context",
+    "contextInvariant",
+    "type",
+    "baseDefinition",
+    "derivation",
+    "snapshot",
+    "differential",
+  )
+
+private val structureDefinitionMappingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "identity", "uri", "name", "comment")
+
+private val structureDefinitionContextElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "expression")
+
+private val structureDefinitionSnapshotElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "element")
+
+private val structureDefinitionDifferentialElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "element")
 
 /**
  * A definition of a FHIR structure. This resource is used to describe the underlying resources,
@@ -386,6 +438,50 @@ public data class StructureDefinition(
    */
   public val differential: Differential? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "StructureDefinition"
+
+  override fun elementNames(): List<kotlin.String> = structureDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "keyword" -> this.keyword
+      "fhirVersion" -> this.fhirVersion
+      "mapping" -> this.mapping
+      "kind" -> this.kind
+      "abstract" -> this.`abstract`
+      "context" -> this.context
+      "contextInvariant" -> this.contextInvariant
+      "type" -> this.type
+      "baseDefinition" -> this.baseDefinition
+      "derivation" -> this.derivation
+      "snapshot" -> this.snapshot
+      "differential" -> this.differential
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -490,6 +586,22 @@ public data class StructureDefinition(
      */
     public val comment: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureDefinition.mapping"
+
+    override fun elementNames(): List<kotlin.String> = structureDefinitionMappingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identity" -> this.identity
+        "uri" -> this.uri
+        "name" -> this.name
+        "comment" -> this.comment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(identity.toBuilder())
       builder.id = id
@@ -629,6 +741,20 @@ public data class StructureDefinition(
     /** An expression that defines where an extension can be used in resources. */
     public val expression: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureDefinition.context"
+
+    override fun elementNames(): List<kotlin.String> = structureDefinitionContextElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "expression" -> this.expression
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -746,6 +872,19 @@ public data class StructureDefinition(
     /** Captures constraints on each element within the resource. */
     public val element: List<ElementDefinition>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureDefinition.snapshot"
+
+    override fun elementNames(): List<kotlin.String> = structureDefinitionSnapshotElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "element" -> this.element
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(element.toBuilderList())
       builder.id = id
@@ -854,6 +993,19 @@ public data class StructureDefinition(
     /** Captures constraints on each element within the resource. */
     public val element: List<ElementDefinition>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureDefinition.differential"
+
+    override fun elementNames(): List<kotlin.String> = structureDefinitionDifferentialElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "element" -> this.element
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(element.toBuilderList())
       builder.id = id

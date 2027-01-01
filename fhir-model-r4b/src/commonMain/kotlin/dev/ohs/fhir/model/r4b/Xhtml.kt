@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.XhtmlSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val xhtmlElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for xhtml Type */
 @Serializable(with = XhtmlSerializer::class)
@@ -49,6 +52,18 @@ public data class Xhtml(
   /** Actual xhtml */
   public val `value`: String,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "xhtml"
+
+  override fun elementNames(): List<String> = xhtmlElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(`value`)
     builder.id = id

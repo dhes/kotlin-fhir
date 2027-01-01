@@ -30,6 +30,8 @@ import kotlin.Suppress
 import kotlin.collections.List
 import kotlinx.serialization.Serializable
 
+private val elementElementNames: List<String> = listOf("id", "extension")
+
 /** Base StructureDefinition for Element Type: Base definition for all elements in a resource. */
 @Serializable(with = ElementSerializer::class)
 public open class Element(
@@ -51,7 +53,7 @@ public open class Element(
    * simplicity for everyone.
    */
   public open val extension: List<Extension> = listOf(),
-) {
+) : FhirObject {
   override fun equals(other: Any?): Boolean {
     if (this === other) return true
     if (other !is Element) return false
@@ -66,4 +68,15 @@ public open class Element(
     result = 31 * result + (extension.hashCode())
     return result
   }
+
+  override fun fhirType(): String = "Element"
+
+  override fun elementNames(): List<String> = elementElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      else -> null
+    }
 }

@@ -22,10 +22,13 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.IdSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val idElementNames: List<kotlin.String> = listOf("id", "extension", "value")
 
 /**
  * id type: Any combination of letters, numerals, "-" and ".", with a length limit of 64 characters.
@@ -52,6 +55,18 @@ public data class Id(
   /** Primitive value for id */
   override val `value`: kotlin.String? = null,
 ) : String(id, extension, `value`) {
+  override fun fhirType(): kotlin.String = "id"
+
+  override fun elementNames(): List<kotlin.String> = idElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

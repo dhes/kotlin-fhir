@@ -22,11 +22,24 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MarketingStatusSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val marketingStatusElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "country",
+    "jurisdiction",
+    "status",
+    "dateRange",
+    "restoreDate",
+  )
 
 /**
  * Base StructureDefinition for MarketingStatus Type: The marketing status describes the date when a
@@ -106,6 +119,23 @@ public data class MarketingStatus(
    */
   public val restoreDate: DateTime? = null,
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): String = "MarketingStatus"
+
+  override fun elementNames(): List<String> = marketingStatusElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "country" -> this.country
+      "jurisdiction" -> this.jurisdiction
+      "status" -> this.status
+      "dateRange" -> this.dateRange
+      "restoreDate" -> this.restoreDate
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(country.toBuilder(), status.toBuilder(), dateRange.toBuilder())
     builder.id = id

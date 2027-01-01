@@ -25,12 +25,59 @@ import dev.ohs.fhir.model.r5.serializers.ProcedureFocalDeviceSerializer
 import dev.ohs.fhir.model.r5.serializers.ProcedurePerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.ProcedureSerializer
 import dev.ohs.fhir.model.r5.terminologies.EventStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val procedureElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "partOf",
+    "status",
+    "statusReason",
+    "category",
+    "code",
+    "subject",
+    "focus",
+    "encounter",
+    "occurrence",
+    "recorded",
+    "recorder",
+    "reported",
+    "performer",
+    "location",
+    "reason",
+    "bodySite",
+    "outcome",
+    "report",
+    "complication",
+    "followUp",
+    "note",
+    "focalDevice",
+    "used",
+    "supportingInfo",
+  )
+
+private val procedurePerformerElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor", "onBehalfOf", "period")
+
+private val procedureFocalDeviceElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "action", "manipulated")
 
 /**
  * An action that is or was performed on or for a patient, practitioner, device, organization, or
@@ -340,6 +387,51 @@ public data class Procedure(
    */
   public val supportingInfo: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Procedure"
+
+  override fun elementNames(): List<String> = procedureElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "category" -> this.category
+      "code" -> this.code
+      "subject" -> this.subject
+      "focus" -> this.focus
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "recorded" -> this.recorded
+      "recorder" -> this.recorder
+      "reported" -> this.reported
+      "performer" -> this.performer
+      "location" -> this.location
+      "reason" -> this.reason
+      "bodySite" -> this.bodySite
+      "outcome" -> this.outcome
+      "report" -> this.report
+      "complication" -> this.complication
+      "followUp" -> this.followUp
+      "note" -> this.note
+      "focalDevice" -> this.focalDevice
+      "used" -> this.used
+      "supportingInfo" -> this.supportingInfo
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -442,6 +534,22 @@ public data class Procedure(
     /** Time period during which the performer performed the procedure. */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Procedure.performer"
+
+    override fun elementNames(): List<String> = procedurePerformerElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        "onBehalfOf" -> this.onBehalfOf
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -577,6 +685,20 @@ public data class Procedure(
     /** The device that was manipulated (changed) during the procedure. */
     public val manipulated: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Procedure.focalDevice"
+
+    override fun elementNames(): List<String> = procedureFocalDeviceElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "action" -> this.action
+        "manipulated" -> this.manipulated
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(manipulated.toBuilder())
       builder.id = id

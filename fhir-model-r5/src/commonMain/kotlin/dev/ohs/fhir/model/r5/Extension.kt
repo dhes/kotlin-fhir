@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.ExtensionSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val extensionElementNames: List<String> = listOf("id", "extension", "url", "value")
 
 /** Extension Type: Optional Extension Element - found in all resources. */
 @Serializable(with = ExtensionSerializer::class)
@@ -63,6 +66,19 @@ public data class Extension(
    */
   public val `value`: Value? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "Extension"
+
+  override fun elementNames(): List<String> = extensionElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "url" -> this.url
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(url)
     builder.id = id

@@ -25,11 +25,41 @@ import dev.ohs.fhir.model.r5.serializers.QuestionnaireResponseItemAnswerSerializ
 import dev.ohs.fhir.model.r5.serializers.QuestionnaireResponseItemSerializer
 import dev.ohs.fhir.model.r5.serializers.QuestionnaireResponseSerializer
 import dev.ohs.fhir.model.r5.terminologies.QuestionnaireResponseStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val questionnaireResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "questionnaire",
+    "status",
+    "subject",
+    "encounter",
+    "authored",
+    "author",
+    "source",
+    "item",
+  )
+
+private val questionnaireResponseItemElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "linkId", "definition", "text", "answer", "item")
+
+private val questionnaireResponseItemAnswerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value", "item")
 
 /**
  * A structured set of questions and their answers. The questions are ordered and grouped into
@@ -247,6 +277,34 @@ public data class QuestionnaireResponse(
    */
   public val item: List<Item> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "QuestionnaireResponse"
+
+  override fun elementNames(): List<kotlin.String> = questionnaireResponseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "questionnaire" -> this.questionnaire
+      "status" -> this.status
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "authored" -> this.authored
+      "author" -> this.author
+      "source" -> this.source
+      "item" -> this.item
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -354,6 +412,23 @@ public data class QuestionnaireResponse(
      */
     public val item: List<Item> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "QuestionnaireResponse.item"
+
+    override fun elementNames(): List<kotlin.String> = questionnaireResponseItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "linkId" -> this.linkId
+        "definition" -> this.definition
+        "text" -> this.text
+        "answer" -> this.answer
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(linkId.toBuilder())
       builder.id = id
@@ -434,6 +509,20 @@ public data class QuestionnaireResponse(
        */
       public val item: List<Item> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "QuestionnaireResponse.item.answer"
+
+      override fun elementNames(): List<kotlin.String> = questionnaireResponseItemAnswerElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "value" -> this.`value`
+          "item" -> this.item
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(`value`)
         builder.id = id

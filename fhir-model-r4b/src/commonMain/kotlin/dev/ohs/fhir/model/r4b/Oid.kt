@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.OidSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val oidElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for oid type: An OID represented as a URI */
 @Serializable(with = OidSerializer::class)
@@ -49,6 +52,18 @@ public data class Oid(
   /** Primitive value for oid */
   override val `value`: String? = null,
 ) : Uri(id, extension, `value`) {
+  override fun fhirType(): String = "oid"
+
+  override fun elementNames(): List<String> = oidElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

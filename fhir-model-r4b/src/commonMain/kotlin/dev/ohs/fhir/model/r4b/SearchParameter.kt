@@ -29,11 +29,53 @@ import dev.ohs.fhir.model.r4b.terminologies.SearchComparator
 import dev.ohs.fhir.model.r4b.terminologies.SearchModifierCode
 import dev.ohs.fhir.model.r4b.terminologies.SearchParamType
 import dev.ohs.fhir.model.r4b.terminologies.XPathUsageType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val searchParameterElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "version",
+    "name",
+    "derivedFrom",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "code",
+    "base",
+    "type",
+    "expression",
+    "xpath",
+    "xpathUsage",
+    "target",
+    "multipleOr",
+    "multipleAnd",
+    "comparator",
+    "modifier",
+    "chain",
+    "component",
+  )
+
+private val searchParameterComponentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "definition", "expression")
 
 /**
  * A search parameter that defines a named search item that can be used to search/filter on a
@@ -339,6 +381,49 @@ public data class SearchParameter(
   /** Used to define the parts of a composite search parameter. */
   public val component: List<Component> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SearchParameter"
+
+  override fun elementNames(): List<kotlin.String> = searchParameterElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "version" -> this.version
+      "name" -> this.name
+      "derivedFrom" -> this.derivedFrom
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "code" -> this.code
+      "base" -> this.base
+      "type" -> this.type
+      "expression" -> this.expression
+      "xpath" -> this.xpath
+      "xpathUsage" -> this.xpathUsage
+      "target" -> this.target
+      "multipleOr" -> this.multipleOr
+      "multipleAnd" -> this.multipleAnd
+      "comparator" -> this.comparator
+      "modifier" -> this.modifier
+      "chain" -> this.chain
+      "component" -> this.component
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -431,6 +516,20 @@ public data class SearchParameter(
      */
     public val expression: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SearchParameter.component"
+
+    override fun elementNames(): List<kotlin.String> = searchParameterComponentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "definition" -> this.definition
+        "expression" -> this.expression
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(definition.toBuilder(), expression.toBuilder())
       builder.id = id

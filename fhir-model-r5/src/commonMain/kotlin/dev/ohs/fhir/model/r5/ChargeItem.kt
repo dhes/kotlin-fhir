@@ -24,12 +24,54 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.ChargeItemPerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.ChargeItemSerializer
 import dev.ohs.fhir.model.r5.terminologies.ChargeItemStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val chargeItemElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "definitionUri",
+    "definitionCanonical",
+    "status",
+    "partOf",
+    "code",
+    "subject",
+    "encounter",
+    "occurrence",
+    "performer",
+    "performingOrganization",
+    "requestingOrganization",
+    "costCenter",
+    "quantity",
+    "bodysite",
+    "unitPriceComponent",
+    "totalPriceComponent",
+    "overrideReason",
+    "enterer",
+    "enteredDate",
+    "reason",
+    "service",
+    "product",
+    "account",
+    "note",
+    "supportingInformation",
+  )
+
+private val chargeItemPerformerElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
 
 /**
  * The resource ChargeItem describes the provision of healthcare provider products for a certain
@@ -283,6 +325,49 @@ public data class ChargeItem(
   /** Further information supporting this charge. */
   public val supportingInformation: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "ChargeItem"
+
+  override fun elementNames(): List<String> = chargeItemElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "definitionUri" -> this.definitionUri
+      "definitionCanonical" -> this.definitionCanonical
+      "status" -> this.status
+      "partOf" -> this.partOf
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "performer" -> this.performer
+      "performingOrganization" -> this.performingOrganization
+      "requestingOrganization" -> this.requestingOrganization
+      "costCenter" -> this.costCenter
+      "quantity" -> this.quantity
+      "bodysite" -> this.bodysite
+      "unitPriceComponent" -> this.unitPriceComponent
+      "totalPriceComponent" -> this.totalPriceComponent
+      "overrideReason" -> this.overrideReason
+      "enterer" -> this.enterer
+      "enteredDate" -> this.enteredDate
+      "reason" -> this.reason
+      "service" -> this.service
+      "product" -> this.product
+      "account" -> this.account
+      "note" -> this.note
+      "supportingInformation" -> this.supportingInformation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -372,6 +457,20 @@ public data class ChargeItem(
     /** The device, practitioner, etc. who performed or participated in the service. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "ChargeItem.performer"
+
+    override fun elementNames(): List<String> = chargeItemPerformerElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id

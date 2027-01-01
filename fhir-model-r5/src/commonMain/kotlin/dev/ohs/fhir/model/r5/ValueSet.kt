@@ -36,11 +36,134 @@ import dev.ohs.fhir.model.r5.serializers.ValueSetScopeSerializer
 import dev.ohs.fhir.model.r5.serializers.ValueSetSerializer
 import dev.ohs.fhir.model.r5.terminologies.FilterOperator
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val valueSetElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "immutable",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "compose",
+    "expansion",
+    "scope",
+  )
+
+private val valueSetComposeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "lockedDate",
+    "inactive",
+    "include",
+    "exclude",
+    "property",
+  )
+
+private val valueSetComposeIncludeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "system",
+    "version",
+    "concept",
+    "filter",
+    "valueSet",
+    "copyright",
+  )
+
+private val valueSetComposeIncludeConceptElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "display", "designation")
+
+private val valueSetComposeIncludeConceptDesignationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "language", "use", "additionalUse", "value")
+
+private val valueSetComposeIncludeFilterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "property", "op", "value")
+
+private val valueSetExpansionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "next",
+    "timestamp",
+    "total",
+    "offset",
+    "parameter",
+    "property",
+    "contains",
+  )
+
+private val valueSetExpansionParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "value")
+
+private val valueSetExpansionPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "uri")
+
+private val valueSetExpansionContainsElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "system",
+    "abstract",
+    "inactive",
+    "version",
+    "code",
+    "display",
+    "designation",
+    "property",
+    "contains",
+  )
+
+private val valueSetExpansionContainsPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value", "subProperty")
+
+private val valueSetExpansionContainsPropertySubPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
+
+private val valueSetScopeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "inclusionCriteria", "exclusionCriteria")
 
 /**
  * A ValueSet resource instance specifies a set of codes drawn from one or more code systems,
@@ -436,6 +559,53 @@ public data class ValueSet(
    */
   public val scope: Scope? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ValueSet"
+
+  override fun elementNames(): List<kotlin.String> = valueSetElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "immutable" -> this.immutable
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "compose" -> this.compose
+      "expansion" -> this.expansion
+      "scope" -> this.scope
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -578,6 +748,23 @@ public data class ValueSet(
      */
     public val `property`: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ValueSet.compose"
+
+    override fun elementNames(): List<kotlin.String> = valueSetComposeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "lockedDate" -> this.lockedDate
+        "inactive" -> this.inactive
+        "include" -> this.include
+        "exclude" -> this.exclude
+        "property" -> this.`property`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(include.toBuilderList())
       builder.id = id
@@ -688,6 +875,24 @@ public data class ValueSet(
        */
       public val copyright: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ValueSet.compose.include"
+
+      override fun elementNames(): List<kotlin.String> = valueSetComposeIncludeElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "system" -> this.system
+          "version" -> this.version
+          "concept" -> this.concept
+          "filter" -> this.filter
+          "valueSet" -> this.valueSet
+          "copyright" -> this.copyright
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -768,6 +973,21 @@ public data class ValueSet(
          */
         public val designation: List<Designation> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ValueSet.compose.include.concept"
+
+        override fun elementNames(): List<kotlin.String> = valueSetComposeIncludeConceptElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "display" -> this.display
+            "designation" -> this.designation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(code.toBuilder())
           builder.id = id
@@ -845,6 +1065,23 @@ public data class ValueSet(
           /** The text value for this designation. */
           public val `value`: String,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "ValueSet.compose.include.concept.designation"
+
+          override fun elementNames(): List<kotlin.String> =
+            valueSetComposeIncludeConceptDesignationElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "language" -> this.language
+              "use" -> this.use
+              "additionalUse" -> this.additionalUse
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(`value`.toBuilder())
             builder.id = id
@@ -1085,6 +1322,21 @@ public data class ValueSet(
          */
         public val `value`: String,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ValueSet.compose.include.filter"
+
+        override fun elementNames(): List<kotlin.String> = valueSetComposeIncludeFilterElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "property" -> this.`property`
+            "op" -> this.op
+            "value" -> this.`value`
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -1518,6 +1770,26 @@ public data class ValueSet(
     /** The codes that are contained in the value set expansion. */
     public val contains: List<Contains> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ValueSet.expansion"
+
+    override fun elementNames(): List<kotlin.String> = valueSetExpansionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "next" -> this.next
+        "timestamp" -> this.timestamp
+        "total" -> this.total
+        "offset" -> this.offset
+        "parameter" -> this.parameter
+        "property" -> this.`property`
+        "contains" -> this.contains
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(timestamp.toBuilder())
       builder.id = id
@@ -1588,6 +1860,20 @@ public data class ValueSet(
       /** The value of the parameter. */
       public val `value`: Value? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ValueSet.expansion.parameter"
+
+      override fun elementNames(): List<kotlin.String> = valueSetExpansionParameterElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(name.toBuilder())
         builder.id = id
@@ -1766,6 +2052,20 @@ public data class ValueSet(
        */
       public val uri: Uri? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ValueSet.expansion.property"
+
+      override fun elementNames(): List<kotlin.String> = valueSetExpansionPropertyElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "uri" -> this.uri
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(code.toBuilder())
         builder.id = id
@@ -1940,6 +2240,27 @@ public data class ValueSet(
        */
       public val contains: List<Contains> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ValueSet.expansion.contains"
+
+      override fun elementNames(): List<kotlin.String> = valueSetExpansionContainsElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "system" -> this.system
+          "abstract" -> this.`abstract`
+          "inactive" -> this.inactive
+          "version" -> this.version
+          "code" -> this.code
+          "display" -> this.display
+          "designation" -> this.designation
+          "property" -> this.`property`
+          "contains" -> this.contains
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2004,6 +2325,22 @@ public data class ValueSet(
         /** A subproperty value for this concept. */
         public val subProperty: List<SubProperty> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ValueSet.expansion.contains.property"
+
+        override fun elementNames(): List<kotlin.String> =
+          valueSetExpansionContainsPropertyElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "value" -> this.`value`
+            "subProperty" -> this.subProperty
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(
@@ -2062,6 +2399,22 @@ public data class ValueSet(
           /** The value of this subproperty. */
           public val `value`: Value,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String =
+            "ValueSet.expansion.contains.property.subProperty"
+
+          override fun elementNames(): List<kotlin.String> =
+            valueSetExpansionContainsPropertySubPropertyElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "code" -> this.code
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder =
               Builder(
@@ -2604,6 +2957,20 @@ public data class ValueSet(
     /** Criteria describing which concepts or codes should be excluded and why. */
     public val exclusionCriteria: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ValueSet.scope"
+
+    override fun elementNames(): List<kotlin.String> = valueSetScopeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "inclusionCriteria" -> this.inclusionCriteria
+        "exclusionCriteria" -> this.exclusionCriteria
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

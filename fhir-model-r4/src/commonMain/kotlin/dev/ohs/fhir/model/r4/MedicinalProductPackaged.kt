@@ -24,11 +24,55 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPackagedBatchIdentifierSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPackagedPackageItemSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductPackagedSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductPackagedElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "subject",
+    "description",
+    "legalStatusOfSupply",
+    "marketingStatus",
+    "marketingAuthorization",
+    "manufacturer",
+    "batchIdentifier",
+    "packageItem",
+  )
+
+private val medicinalProductPackagedBatchIdentifierElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "outerPackaging", "immediatePackaging")
+
+private val medicinalProductPackagedPackageItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "quantity",
+    "material",
+    "alternateMaterial",
+    "device",
+    "manufacturedItem",
+    "packageItem",
+    "physicalCharacteristics",
+    "otherCharacteristics",
+    "shelfLifeStorage",
+    "manufacturer",
+  )
 
 /** A medicinal product in a container or package. */
 @Serializable(with = MedicinalProductPackagedSerializer::class)
@@ -149,6 +193,32 @@ public data class MedicinalProductPackaged(
   /** A packaging item, as a contained for medicine, possibly with other packaging items within. */
   public val packageItem: List<PackageItem>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicinalProductPackaged"
+
+  override fun elementNames(): List<kotlin.String> = medicinalProductPackagedElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "subject" -> this.subject
+      "description" -> this.description
+      "legalStatusOfSupply" -> this.legalStatusOfSupply
+      "marketingStatus" -> this.marketingStatus
+      "marketingAuthorization" -> this.marketingAuthorization
+      "manufacturer" -> this.manufacturer
+      "batchIdentifier" -> this.batchIdentifier
+      "packageItem" -> this.packageItem
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(packageItem.toBuilderList())
     builder.id = id
@@ -215,6 +285,21 @@ public data class MedicinalProductPackaged(
     /** A number appearing on the immediate packaging (and not the outer packaging). */
     public val immediatePackaging: Identifier? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductPackaged.batchIdentifier"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductPackagedBatchIdentifierElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "outerPackaging" -> this.outerPackaging
+        "immediatePackaging" -> this.immediatePackaging
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(outerPackaging.toBuilder())
       builder.id = id
@@ -350,6 +435,31 @@ public data class MedicinalProductPackaged(
     /** Manufacturer of this Package Item. */
     public val manufacturer: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductPackaged.packageItem"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductPackagedPackageItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "type" -> this.type
+        "quantity" -> this.quantity
+        "material" -> this.material
+        "alternateMaterial" -> this.alternateMaterial
+        "device" -> this.device
+        "manufacturedItem" -> this.manufacturedItem
+        "packageItem" -> this.packageItem
+        "physicalCharacteristics" -> this.physicalCharacteristics
+        "otherCharacteristics" -> this.otherCharacteristics
+        "shelfLifeStorage" -> this.shelfLifeStorage
+        "manufacturer" -> this.manufacturer
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder(), quantity.toBuilder())
       builder.id = id

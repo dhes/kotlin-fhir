@@ -25,11 +25,50 @@ import dev.ohs.fhir.model.r4.serializers.ClinicalImpressionFindingSerializer
 import dev.ohs.fhir.model.r4.serializers.ClinicalImpressionInvestigationSerializer
 import dev.ohs.fhir.model.r4.serializers.ClinicalImpressionSerializer
 import dev.ohs.fhir.model.r4.terminologies.ClinicalImpressionStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val clinicalImpressionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "statusReason",
+    "code",
+    "description",
+    "subject",
+    "encounter",
+    "effective",
+    "date",
+    "assessor",
+    "previous",
+    "problem",
+    "investigation",
+    "protocol",
+    "summary",
+    "finding",
+    "prognosisCodeableConcept",
+    "prognosisReference",
+    "supportingInfo",
+    "note",
+  )
+
+private val clinicalImpressionInvestigationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "item")
+
+private val clinicalImpressionFindingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "itemCodeableConcept", "itemReference", "basis")
 
 /**
  * A record of a clinical assessment performed to determine what problem(s) may affect the patient
@@ -248,6 +287,43 @@ public data class ClinicalImpression(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ClinicalImpression"
+
+  override fun elementNames(): List<kotlin.String> = clinicalImpressionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "code" -> this.code
+      "description" -> this.description
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "effective" -> this.effective
+      "date" -> this.date
+      "assessor" -> this.assessor
+      "previous" -> this.previous
+      "problem" -> this.problem
+      "investigation" -> this.investigation
+      "protocol" -> this.protocol
+      "summary" -> this.summary
+      "finding" -> this.finding
+      "prognosisCodeableConcept" -> this.prognosisCodeableConcept
+      "prognosisReference" -> this.prognosisReference
+      "supportingInfo" -> this.supportingInfo
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -342,6 +418,20 @@ public data class ClinicalImpression(
      */
     public val item: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClinicalImpression.investigation"
+
+    override fun elementNames(): List<kotlin.String> = clinicalImpressionInvestigationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id
@@ -473,6 +563,21 @@ public data class ClinicalImpression(
     /** Which investigations support finding or diagnosis. */
     public val basis: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ClinicalImpression.finding"
+
+    override fun elementNames(): List<kotlin.String> = clinicalImpressionFindingElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "itemCodeableConcept" -> this.itemCodeableConcept
+        "itemReference" -> this.itemReference
+        "basis" -> this.basis
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

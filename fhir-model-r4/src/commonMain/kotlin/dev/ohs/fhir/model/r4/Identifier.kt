@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.IdentifierSerializer
 import dev.ohs.fhir.model.r4.terminologies.IdentifierUse
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val identifierElementNames: List<kotlin.String> =
+  listOf("id", "extension", "use", "type", "system", "value", "period", "assigner")
 
 /**
  * Base StructureDefinition for Identifier Type: An identifier - identifies some entity uniquely and
@@ -100,6 +104,23 @@ public data class Identifier(
    */
   public val assigner: Reference? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Identifier"
+
+  override fun elementNames(): List<kotlin.String> = identifierElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "use" -> this.use
+      "type" -> this.type
+      "system" -> this.system
+      "value" -> this.`value`
+      "period" -> this.period
+      "assigner" -> this.assigner
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

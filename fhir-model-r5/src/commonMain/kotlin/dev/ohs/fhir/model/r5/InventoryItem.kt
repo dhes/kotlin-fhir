@@ -30,11 +30,65 @@ import dev.ohs.fhir.model.r5.serializers.InventoryItemResponsibleOrganizationSer
 import dev.ohs.fhir.model.r5.serializers.InventoryItemSerializer
 import dev.ohs.fhir.model.r5.terminologies.CommonLanguages
 import dev.ohs.fhir.model.r5.terminologies.InventoryItemStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val inventoryItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "category",
+    "code",
+    "name",
+    "responsibleOrganization",
+    "description",
+    "inventoryStatus",
+    "baseUnit",
+    "netContent",
+    "association",
+    "characteristic",
+    "instance",
+    "productReference",
+  )
+
+private val inventoryItemNameElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "nameType", "language", "name")
+
+private val inventoryItemResponsibleOrganizationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "role", "organization")
+
+private val inventoryItemDescriptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "language", "description")
+
+private val inventoryItemAssociationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "associationType", "relatedItem", "quantity")
+
+private val inventoryItemCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "characteristicType", "value")
+
+private val inventoryItemInstanceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "lotNumber",
+    "expiry",
+    "subject",
+    "location",
+  )
 
 /** functional description of an inventory item used in inventory and supply-related workflows. */
 @Serializable(with = InventoryItemSerializer::class)
@@ -170,6 +224,37 @@ public data class InventoryItem(
   /** Link to a product resource used in clinical workflows. */
   public val productReference: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "InventoryItem"
+
+  override fun elementNames(): List<kotlin.String> = inventoryItemElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "name" -> this.name
+      "responsibleOrganization" -> this.responsibleOrganization
+      "description" -> this.description
+      "inventoryStatus" -> this.inventoryStatus
+      "baseUnit" -> this.baseUnit
+      "netContent" -> this.netContent
+      "association" -> this.association
+      "characteristic" -> this.characteristic
+      "instance" -> this.instance
+      "productReference" -> this.productReference
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -243,6 +328,21 @@ public data class InventoryItem(
     /** The name or designation that the item is given. */
     public val name: String,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.name"
+
+    override fun elementNames(): List<kotlin.String> = inventoryItemNameElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "nameType" -> this.nameType
+        "language" -> this.language
+        "name" -> this.name
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -364,6 +464,21 @@ public data class InventoryItem(
      */
     public val organization: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.responsibleOrganization"
+
+    override fun elementNames(): List<kotlin.String> =
+      inventoryItemResponsibleOrganizationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "organization" -> this.organization
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(role.toBuilder(), organization.toBuilder())
       builder.id = id
@@ -480,6 +595,20 @@ public data class InventoryItem(
     /** Textual description of the item. */
     public val description: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.description"
+
+    override fun elementNames(): List<kotlin.String> = inventoryItemDescriptionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "language" -> this.language
+        "description" -> this.description
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -607,6 +736,21 @@ public data class InventoryItem(
      */
     public val quantity: Ratio,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.association"
+
+    override fun elementNames(): List<kotlin.String> = inventoryItemAssociationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "associationType" -> this.associationType
+        "relatedItem" -> this.relatedItem
+        "quantity" -> this.quantity
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(associationType.toBuilder(), relatedItem.toBuilder(), quantity.toBuilder())
@@ -735,6 +879,20 @@ public data class InventoryItem(
      */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.characteristic"
+
+    override fun elementNames(): List<kotlin.String> = inventoryItemCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "characteristicType" -> this.characteristicType
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -950,6 +1108,23 @@ public data class InventoryItem(
     /** The location that the item is associated with. */
     public val location: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "InventoryItem.instance"
+
+    override fun elementNames(): List<kotlin.String> = inventoryItemInstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "lotNumber" -> this.lotNumber
+        "expiry" -> this.expiry
+        "subject" -> this.subject
+        "location" -> this.location
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

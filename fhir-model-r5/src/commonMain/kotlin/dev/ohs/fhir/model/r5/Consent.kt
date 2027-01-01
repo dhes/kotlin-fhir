@@ -30,12 +30,83 @@ import dev.ohs.fhir.model.r5.serializers.ConsentVerificationSerializer
 import dev.ohs.fhir.model.r5.terminologies.ConsentDataMeaning
 import dev.ohs.fhir.model.r5.terminologies.ConsentProvisionType
 import dev.ohs.fhir.model.r5.terminologies.ConsentState
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val consentElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "category",
+    "subject",
+    "date",
+    "period",
+    "grantor",
+    "grantee",
+    "manager",
+    "controller",
+    "sourceAttachment",
+    "sourceReference",
+    "regulatoryBasis",
+    "policyBasis",
+    "policyText",
+    "verification",
+    "decision",
+    "provision",
+  )
+
+private val consentPolicyBasisElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "reference", "url")
+
+private val consentVerificationElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "verified",
+    "verificationType",
+    "verifiedBy",
+    "verifiedWith",
+    "verificationDate",
+  )
+
+private val consentProvisionElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "period",
+    "actor",
+    "action",
+    "securityLabel",
+    "purpose",
+    "documentType",
+    "resourceType",
+    "code",
+    "dataPeriod",
+    "data",
+    "expression",
+    "provision",
+  )
+
+private val consentProvisionActorElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "role", "reference")
+
+private val consentProvisionDataElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "meaning", "reference")
 
 /**
  * A record of a healthcare consumer’s choices or choices made on their behalf by a third party,
@@ -227,6 +298,41 @@ public data class Consent(
    */
   public val provision: List<Provision> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Consent"
+
+  override fun elementNames(): List<String> = consentElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "category" -> this.category
+      "subject" -> this.subject
+      "date" -> this.date
+      "period" -> this.period
+      "grantor" -> this.grantor
+      "grantee" -> this.grantee
+      "manager" -> this.manager
+      "controller" -> this.controller
+      "sourceAttachment" -> this.sourceAttachment
+      "sourceReference" -> this.sourceReference
+      "regulatoryBasis" -> this.regulatoryBasis
+      "policyBasis" -> this.policyBasis
+      "policyText" -> this.policyText
+      "verification" -> this.verification
+      "decision" -> this.decision
+      "provision" -> this.provision
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -313,6 +419,20 @@ public data class Consent(
      */
     public val url: Url? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Consent.policyBasis"
+
+    override fun elementNames(): List<String> = consentPolicyBasisElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "reference" -> this.reference
+        "url" -> this.url
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -451,6 +571,23 @@ public data class Consent(
      */
     public val verificationDate: List<DateTime> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Consent.verification"
+
+    override fun elementNames(): List<String> = consentVerificationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "verified" -> this.verified
+        "verificationType" -> this.verificationType
+        "verifiedBy" -> this.verifiedBy
+        "verifiedWith" -> this.verifiedWith
+        "verificationDate" -> this.verificationDate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(verified.toBuilder())
       builder.id = id
@@ -660,6 +797,30 @@ public data class Consent(
     /** Provisions which provide exceptions to the base provision or subprovisions. */
     public val provision: List<Provision> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Consent.provision"
+
+    override fun elementNames(): List<String> = consentProvisionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "period" -> this.period
+        "actor" -> this.actor
+        "action" -> this.action
+        "securityLabel" -> this.securityLabel
+        "purpose" -> this.purpose
+        "documentType" -> this.documentType
+        "resourceType" -> this.resourceType
+        "code" -> this.code
+        "dataPeriod" -> this.dataPeriod
+        "data" -> this.`data`
+        "expression" -> this.expression
+        "provision" -> this.provision
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -733,6 +894,20 @@ public data class Consent(
        */
       public val reference: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "Consent.provision.actor"
+
+      override fun elementNames(): List<String> = consentProvisionActorElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "role" -> this.role
+          "reference" -> this.reference
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -855,6 +1030,20 @@ public data class Consent(
        */
       public val reference: Reference,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "Consent.provision.data"
+
+      override fun elementNames(): List<String> = consentProvisionDataElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "meaning" -> this.meaning
+          "reference" -> this.reference
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

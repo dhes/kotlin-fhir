@@ -24,12 +24,31 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.LinkageItemSerializer
 import dev.ohs.fhir.model.r4.serializers.LinkageSerializer
 import dev.ohs.fhir.model.r4.terminologies.LinkageType
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val linkageElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "active",
+    "author",
+    "item",
+  )
+
+private val linkageItemElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "type", "resource")
 
 /**
  * Identifies two or more records (resource instances) that refer to the same real-world
@@ -151,6 +170,26 @@ public data class Linkage(
    */
   public val item: List<Item>,
 ) : DomainResource() {
+  override fun fhirType(): String = "Linkage"
+
+  override fun elementNames(): List<String> = linkageElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "active" -> this.active
+      "author" -> this.author
+      "item" -> this.item
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(item.toBuilderList())
     builder.id = id
@@ -217,6 +256,20 @@ public data class Linkage(
     /** The resource instance being linked as part of the group. */
     public val resource: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Linkage.item"
+
+    override fun elementNames(): List<String> = linkageItemElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "resource" -> this.resource
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

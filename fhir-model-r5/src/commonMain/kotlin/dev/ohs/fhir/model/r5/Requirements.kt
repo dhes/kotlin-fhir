@@ -25,11 +25,62 @@ import dev.ohs.fhir.model.r5.serializers.RequirementsSerializer
 import dev.ohs.fhir.model.r5.serializers.RequirementsStatementSerializer
 import dev.ohs.fhir.model.r5.terminologies.ConformanceExpectation
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val requirementsElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "derivedFrom",
+    "reference",
+    "actor",
+    "statement",
+  )
+
+private val requirementsStatementElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "key",
+    "label",
+    "conformance",
+    "conditionality",
+    "requirement",
+    "derivedFrom",
+    "parent",
+    "satisfiedBy",
+    "reference",
+    "source",
+  )
 
 /**
  * The Requirements resource is used to describe an actor - a human or an application that plays a
@@ -322,6 +373,44 @@ public data class Requirements(
   /** The actual statement of requirement, in markdown format. */
   public val statement: List<Statement> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Requirements"
+
+  override fun elementNames(): List<kotlin.String> = requirementsElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "derivedFrom" -> this.derivedFrom
+      "reference" -> this.reference
+      "actor" -> this.actor
+      "statement" -> this.statement
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -461,6 +550,28 @@ public data class Requirements(
      */
     public val source: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Requirements.statement"
+
+    override fun elementNames(): List<kotlin.String> = requirementsStatementElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "key" -> this.key
+        "label" -> this.label
+        "conformance" -> this.conformance
+        "conditionality" -> this.conditionality
+        "requirement" -> this.requirement
+        "derivedFrom" -> this.derivedFrom
+        "parent" -> this.parent
+        "satisfiedBy" -> this.satisfiedBy
+        "reference" -> this.reference
+        "source" -> this.source
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(key.toBuilder(), requirement.toBuilder())
       builder.id = id

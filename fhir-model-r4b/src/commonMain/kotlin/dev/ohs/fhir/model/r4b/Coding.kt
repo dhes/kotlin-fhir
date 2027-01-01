@@ -22,10 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.CodingSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val codingElementNames: List<kotlin.String> =
+  listOf("id", "extension", "system", "version", "code", "display", "userSelected")
 
 /**
  * Base StructureDefinition for Coding Type: A reference to a code defined by a terminology system.
@@ -90,6 +94,22 @@ public data class Coding(
    */
   public val userSelected: Boolean? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Coding"
+
+  override fun elementNames(): List<kotlin.String> = codingElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "system" -> this.system
+      "version" -> this.version
+      "code" -> this.code
+      "display" -> this.display
+      "userSelected" -> this.userSelected
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

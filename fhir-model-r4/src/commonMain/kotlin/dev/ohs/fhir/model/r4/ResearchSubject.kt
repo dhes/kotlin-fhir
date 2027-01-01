@@ -23,11 +23,32 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.ResearchSubjectSerializer
 import dev.ohs.fhir.model.r4.terminologies.ResearchSubjectStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val researchSubjectElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "period",
+    "study",
+    "individual",
+    "assignedArm",
+    "actualArm",
+    "consent",
+  )
 
 /**
  * A physical entity which is the primary unit of operational and/or administrative interest in a
@@ -149,6 +170,31 @@ public data class ResearchSubject(
   /** A record of the patient's informed agreement to participate in the study. */
   public val consent: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ResearchSubject"
+
+  override fun elementNames(): List<kotlin.String> = researchSubjectElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "period" -> this.period
+      "study" -> this.study
+      "individual" -> this.individual
+      "assignedArm" -> this.assignedArm
+      "actualArm" -> this.actualArm
+      "consent" -> this.consent
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

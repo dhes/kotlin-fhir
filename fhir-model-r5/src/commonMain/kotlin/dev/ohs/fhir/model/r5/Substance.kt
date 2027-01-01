@@ -24,12 +24,37 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.SubstanceIngredientSerializer
 import dev.ohs.fhir.model.r5.serializers.SubstanceSerializer
 import dev.ohs.fhir.model.r5.terminologies.FHIRSubstanceStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instance",
+    "status",
+    "category",
+    "code",
+    "description",
+    "expiry",
+    "quantity",
+    "ingredient",
+  )
+
+private val substanceIngredientElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "quantity", "substance")
 
 /** A homogeneous material with a definite composition. */
 @Serializable(with = SubstanceSerializer::class)
@@ -172,6 +197,32 @@ public data class Substance(
   /** A substance can be composed of other substances. */
   public val ingredient: List<Ingredient> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Substance"
+
+  override fun elementNames(): List<String> = substanceElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instance" -> this.instance
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "description" -> this.description
+      "expiry" -> this.expiry
+      "quantity" -> this.quantity
+      "ingredient" -> this.ingredient
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(instance.toBuilder(), code.toBuilder())
     builder.id = id
@@ -237,6 +288,20 @@ public data class Substance(
     /** Another substance that is a component of this substance. */
     public val substance: Substance,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Substance.ingredient"
+
+    override fun elementNames(): List<String> = substanceIngredientElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "quantity" -> this.quantity
+        "substance" -> this.substance
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(substance)
       builder.id = id

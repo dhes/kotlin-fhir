@@ -22,12 +22,30 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductUndesirableEffectSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductUndesirableEffectElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "subject",
+    "symptomConditionEffect",
+    "classification",
+    "frequencyOfOccurrence",
+    "population",
+  )
 
 /** Describe the undesirable effects of the medicinal product. */
 @Serializable(with = MedicinalProductUndesirableEffectSerializer::class)
@@ -140,6 +158,28 @@ public data class MedicinalProductUndesirableEffect(
   /** The population group to which this applies. */
   public val population: List<Population> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicinalProductUndesirableEffect"
+
+  override fun elementNames(): List<String> = medicinalProductUndesirableEffectElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "subject" -> this.subject
+      "symptomConditionEffect" -> this.symptomConditionEffect
+      "classification" -> this.classification
+      "frequencyOfOccurrence" -> this.frequencyOfOccurrence
+      "population" -> this.population
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

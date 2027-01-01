@@ -26,11 +26,65 @@ import dev.ohs.fhir.model.r4.serializers.EvidenceVariableSerializer
 import dev.ohs.fhir.model.r4.terminologies.EvidenceVariableType
 import dev.ohs.fhir.model.r4.terminologies.GroupMeasure
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val evidenceVariableElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "shortTitle",
+    "subtitle",
+    "status",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "note",
+    "useContext",
+    "jurisdiction",
+    "copyright",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "type",
+    "characteristic",
+  )
+
+private val evidenceVariableCharacteristicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "definition",
+    "usageContext",
+    "exclude",
+    "participantEffective",
+    "timeFromStart",
+    "groupMeasure",
+  )
 
 /**
  * The EvidenceVariable resource describes a "PICO" element that knowledge (evidence, assertion,
@@ -337,6 +391,50 @@ public data class EvidenceVariable(
    */
   public val characteristic: List<Characteristic>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EvidenceVariable"
+
+  override fun elementNames(): List<kotlin.String> = evidenceVariableElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "shortTitle" -> this.shortTitle
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "note" -> this.note
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "copyright" -> this.copyright
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "type" -> this.type
+      "characteristic" -> this.characteristic
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -447,6 +545,25 @@ public data class EvidenceVariable(
     /** Indicates how elements are aggregated within the study effective period. */
     public val groupMeasure: Enumeration<GroupMeasure>? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceVariable.characteristic"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "definition" -> this.definition
+        "usageContext" -> this.usageContext
+        "exclude" -> this.exclude
+        "participantEffective" -> this.participantEffective
+        "timeFromStart" -> this.timeFromStart
+        "groupMeasure" -> this.groupMeasure
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(definition)
       builder.id = id

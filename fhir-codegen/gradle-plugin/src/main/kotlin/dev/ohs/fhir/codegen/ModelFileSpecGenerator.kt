@@ -16,14 +16,18 @@
 
 package dev.ohs.fhir.codegen
 
+import com.squareup.kotlinpoet.ANY
 import com.squareup.kotlinpoet.AnnotationSpec
 import com.squareup.kotlinpoet.ClassName
 import com.squareup.kotlinpoet.CodeBlock
 import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
+import com.squareup.kotlinpoet.LIST
 import com.squareup.kotlinpoet.ParameterSpec
+import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
+import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeName
 import com.squareup.kotlinpoet.TypeSpec
 import com.squareup.kotlinpoet.asTypeName
@@ -157,6 +161,12 @@ class ModelFileSpecGenerator(val codegenContext: CodegenContext) {
           structureDefinition.baseDefinition?.substringAfterLast('/')?.capitalized()?.also {
             superclass(ClassName(modelClassName.packageName, it))
           }
+          if (structureDefinition.baseDefinition == null) {
+            addSuperinterface(ClassName(modelClassName.packageName, "FhirObject"))
+          }
+          if (structureDefinition.hasElementsByName) {
+            addElementsByName(structureDefinitionName, structureDefinition.rootElements)
+          }
 
           buildProperties(
             modelClassName,
@@ -209,7 +219,20 @@ class ModelFileSpecGenerator(val codegenContext: CodegenContext) {
           }
         }
         .build()
-    return FileSpec.builder(modelClassName).addSuppressAnnotation().addType(typeSpec).build()
+    return FileSpec.builder(modelClassName)
+      .addSuppressAnnotation()
+      .apply {
+        if (structureDefinition.hasElementsByName) {
+          addProperty(
+            elementNamesProperty(structureDefinition.name, structureDefinition.rootElements)
+          )
+        }
+        structureDefinition.backboneElements.forEach { (backboneElement, elements) ->
+          addProperty(elementNamesProperty(backboneElement.path, elements))
+        }
+      }
+      .addType(typeSpec)
+      .build()
   }
 
   private fun TypeSpec.Builder.addEqualsAndHashCodeFunctions(
@@ -300,6 +323,7 @@ class ModelFileSpecGenerator(val codegenContext: CodegenContext) {
               )
             }
             .buildProperties(backboneElementClassName, elements, null, false, valueSetMap)
+            .addElementsByName(backboneElement.path, elements)
             // Recursively add backbone elements inside a backbone element
             .addBackboneElement(
               backboneElement.path,
@@ -321,6 +345,74 @@ class ModelFileSpecGenerator(val codegenContext: CodegenContext) {
       }
     return this
   }
+}
+
+/**
+ * Whether the class of the [StructureDefinition] gives its own elements by name: every class that
+ * can have objects, which leaves out the abstract classes other than `Element`.
+ */
+private val StructureDefinition.hasElementsByName: Boolean
+  get() = !abstract || name == "Element"
+
+/** Returns the name of the file's private property with the element names of the type at [path]. */
+private fun elementNamesPropertyName(path: String): String =
+  path.split(".").joinToString("") { it.capitalized() }.replaceFirstChar { it.lowercase() } +
+    "ElementNames"
+
+/** Returns the file's private property with the names of [elements], the elements of [path]. */
+private fun elementNamesProperty(path: String, elements: List<Element>): PropertySpec =
+  PropertySpec.builder(
+      elementNamesPropertyName(path),
+      LIST.parameterizedBy(STRING),
+      KModifier.PRIVATE,
+    )
+    .initializer(
+      CodeBlock.builder()
+        .add("listOf(")
+        .apply {
+          elements.forEachIndexed { i, element ->
+            add(if (i == 0) "%S" else ", %S", element.getElementName())
+          }
+        }
+        .add(")")
+        .build()
+    )
+    .build()
+
+/** Adds the functions of `FhirObject` for the type at [path], which has the given [elements]. */
+private fun TypeSpec.Builder.addElementsByName(
+  path: String,
+  elements: List<Element>,
+): TypeSpec.Builder {
+  addFunction(
+    FunSpec.builder("fhirType")
+      .addModifiers(KModifier.OVERRIDE)
+      .returns(STRING)
+      .addStatement("return %S", path)
+      .build()
+  )
+  addFunction(
+    FunSpec.builder("elementNames")
+      .addModifiers(KModifier.OVERRIDE)
+      .returns(LIST.parameterizedBy(STRING))
+      .addStatement("return %N", elementNamesPropertyName(path))
+      .build()
+  )
+  addFunction(
+    FunSpec.builder("getElement")
+      .addModifiers(KModifier.OVERRIDE)
+      .addParameter("name", STRING)
+      .returns(ANY.copy(nullable = true))
+      .beginControlFlow("return when (name)")
+      .apply {
+        // `this.` because an element can have the name of the parameter.
+        elements.forEach { addStatement("%S -> this.%N", it.getElementName(), it.getElementName()) }
+        addStatement("else -> null")
+      }
+      .endControlFlow()
+      .build()
+  )
+  return this
 }
 
 /**

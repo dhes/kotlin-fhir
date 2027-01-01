@@ -28,11 +28,91 @@ import dev.ohs.fhir.model.r5.terminologies.AdministrativeGender
 import dev.ohs.fhir.model.r5.terminologies.ObservationDataType
 import dev.ohs.fhir.model.r5.terminologies.ObservationRangeCategory
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val observationDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "derivedFromCanonical",
+    "derivedFromUri",
+    "subject",
+    "performerType",
+    "category",
+    "code",
+    "permittedDataType",
+    "multipleResultsAllowed",
+    "bodySite",
+    "method",
+    "specimen",
+    "device",
+    "preferredReportName",
+    "permittedUnit",
+    "qualifiedValue",
+    "hasMember",
+    "component",
+  )
+
+private val observationDefinitionQualifiedValueElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "context",
+    "appliesTo",
+    "gender",
+    "age",
+    "gestationalAge",
+    "condition",
+    "rangeCategory",
+    "range",
+    "validCodedValueSet",
+    "normalCodedValueSet",
+    "abnormalCodedValueSet",
+    "criticalCodedValueSet",
+  )
+
+private val observationDefinitionComponentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "permittedDataType",
+    "permittedUnit",
+    "qualifiedValue",
+  )
 
 /**
  * Set of definitional characteristics for a kind of observation or measurement produced or consumed
@@ -428,6 +508,60 @@ public data class ObservationDefinition(
    */
   public val component: List<Component> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ObservationDefinition"
+
+  override fun elementNames(): List<kotlin.String> = observationDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "derivedFromCanonical" -> this.derivedFromCanonical
+      "derivedFromUri" -> this.derivedFromUri
+      "subject" -> this.subject
+      "performerType" -> this.performerType
+      "category" -> this.category
+      "code" -> this.code
+      "permittedDataType" -> this.permittedDataType
+      "multipleResultsAllowed" -> this.multipleResultsAllowed
+      "bodySite" -> this.bodySite
+      "method" -> this.method
+      "specimen" -> this.specimen
+      "device" -> this.device
+      "preferredReportName" -> this.preferredReportName
+      "permittedUnit" -> this.permittedUnit
+      "qualifiedValue" -> this.qualifiedValue
+      "hasMember" -> this.hasMember
+      "component" -> this.component
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -575,6 +709,31 @@ public data class ObservationDefinition(
      */
     public val criticalCodedValueSet: Canonical? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ObservationDefinition.qualifiedValue"
+
+    override fun elementNames(): List<kotlin.String> =
+      observationDefinitionQualifiedValueElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "context" -> this.context
+        "appliesTo" -> this.appliesTo
+        "gender" -> this.gender
+        "age" -> this.age
+        "gestationalAge" -> this.gestationalAge
+        "condition" -> this.condition
+        "rangeCategory" -> this.rangeCategory
+        "range" -> this.range
+        "validCodedValueSet" -> this.validCodedValueSet
+        "normalCodedValueSet" -> this.normalCodedValueSet
+        "abnormalCodedValueSet" -> this.abnormalCodedValueSet
+        "criticalCodedValueSet" -> this.criticalCodedValueSet
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -779,6 +938,22 @@ public data class ObservationDefinition(
      */
     public val qualifiedValue: List<QualifiedValue> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ObservationDefinition.component"
+
+    override fun elementNames(): List<kotlin.String> = observationDefinitionComponentElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "permittedDataType" -> this.permittedDataType
+        "permittedUnit" -> this.permittedUnit
+        "qualifiedValue" -> this.qualifiedValue
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

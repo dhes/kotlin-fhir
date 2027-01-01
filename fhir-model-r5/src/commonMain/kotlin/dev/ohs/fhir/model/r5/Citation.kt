@@ -42,11 +42,181 @@ import dev.ohs.fhir.model.r5.serializers.CitationStatusDateSerializer
 import dev.ohs.fhir.model.r5.serializers.CitationSummarySerializer
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.RelatedArtifactTypeExpanded
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val citationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "summary",
+    "classification",
+    "note",
+    "currentState",
+    "statusDate",
+    "relatedArtifact",
+    "citedArtifact",
+  )
+
+private val citationSummaryElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "style", "text")
+
+private val citationClassificationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "classifier")
+
+private val citationStatusDateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "activity", "actual", "period")
+
+private val citationCitedArtifactElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "relatedIdentifier",
+    "dateAccessed",
+    "version",
+    "currentState",
+    "statusDate",
+    "title",
+    "abstract",
+    "part",
+    "relatesTo",
+    "publicationForm",
+    "webLocation",
+    "classification",
+    "contributorship",
+    "note",
+  )
+
+private val citationCitedArtifactVersionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value", "baseCitation")
+
+private val citationCitedArtifactStatusDateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "activity", "actual", "period")
+
+private val citationCitedArtifactTitleElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "language", "text")
+
+private val citationCitedArtifactAbstractElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "language", "text", "copyright")
+
+private val citationCitedArtifactPartElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value", "baseCitation")
+
+private val citationCitedArtifactRelatesToElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "classifier",
+    "label",
+    "display",
+    "citation",
+    "document",
+    "resource",
+    "resourceReference",
+  )
+
+private val citationCitedArtifactPublicationFormElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "publishedIn",
+    "citedMedium",
+    "volume",
+    "issue",
+    "articleDate",
+    "publicationDateText",
+    "publicationDateSeason",
+    "lastRevisionDate",
+    "language",
+    "accessionNumber",
+    "pageString",
+    "firstPage",
+    "lastPage",
+    "pageCount",
+    "copyright",
+  )
+
+private val citationCitedArtifactPublicationFormPublishedInElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "identifier",
+    "title",
+    "publisher",
+    "publisherLocation",
+  )
+
+private val citationCitedArtifactWebLocationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "classifier", "url")
+
+private val citationCitedArtifactClassificationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "classifier", "artifactAssessment")
+
+private val citationCitedArtifactContributorshipElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "complete", "entry", "summary")
+
+private val citationCitedArtifactContributorshipEntryElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "contributor",
+    "forenameInitials",
+    "affiliation",
+    "contributionType",
+    "role",
+    "contributionInstance",
+    "correspondingContact",
+    "rankingOrder",
+  )
+
+private val citationCitedArtifactContributorshipEntryContributionInstanceElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "time")
+
+private val citationCitedArtifactContributorshipSummaryElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "style", "source", "value")
 
 /**
  * The Citation Resource enables reference to any knowledge artifact for purposes of identification
@@ -432,6 +602,54 @@ public data class Citation(
   /** The article or artifact being described. */
   public val citedArtifact: CitedArtifact? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Citation"
+
+  override fun elementNames(): List<kotlin.String> = citationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "summary" -> this.summary
+      "classification" -> this.classification
+      "note" -> this.note
+      "currentState" -> this.currentState
+      "statusDate" -> this.statusDate
+      "relatedArtifact" -> this.relatedArtifact
+      "citedArtifact" -> this.citedArtifact
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -520,6 +738,20 @@ public data class Citation(
     /** The human-readable display of the citation summary. */
     public val text: Markdown,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Citation.summary"
+
+    override fun elementNames(): List<kotlin.String> = citationSummaryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "style" -> this.style
+        "text" -> this.text
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(text.toBuilder())
       builder.id = id
@@ -632,6 +864,20 @@ public data class Citation(
     /** The specific classification value. */
     public val classifier: List<CodeableConcept> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Citation.classification"
+
+    override fun elementNames(): List<kotlin.String> = citationClassificationElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "classifier" -> this.classifier
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -754,6 +1000,21 @@ public data class Citation(
      */
     public val period: Period,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Citation.statusDate"
+
+    override fun elementNames(): List<kotlin.String> = citationStatusDateElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "activity" -> this.activity
+        "actual" -> this.`actual`
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(activity.toBuilder(), period.toBuilder())
       builder.id = id
@@ -947,6 +1208,33 @@ public data class Citation(
     /** Any additional information or content for the article or artifact. */
     public val note: List<Annotation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Citation.citedArtifact"
+
+    override fun elementNames(): List<kotlin.String> = citationCitedArtifactElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "relatedIdentifier" -> this.relatedIdentifier
+        "dateAccessed" -> this.dateAccessed
+        "version" -> this.version
+        "currentState" -> this.currentState
+        "statusDate" -> this.statusDate
+        "title" -> this.title
+        "abstract" -> this.`abstract`
+        "part" -> this.part
+        "relatesTo" -> this.relatesTo
+        "publicationForm" -> this.publicationForm
+        "webLocation" -> this.webLocation
+        "classification" -> this.classification
+        "contributorship" -> this.contributorship
+        "note" -> this.note
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1021,6 +1309,20 @@ public data class Citation(
        */
       public val baseCitation: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.version"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactVersionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "value" -> this.`value`
+          "baseCitation" -> this.baseCitation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(`value`.toBuilder())
         builder.id = id
@@ -1148,6 +1450,21 @@ public data class Citation(
        */
       public val period: Period,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.statusDate"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactStatusDateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "activity" -> this.activity
+          "actual" -> this.`actual`
+          "period" -> this.period
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(activity.toBuilder(), period.toBuilder())
         builder.id = id
@@ -1269,6 +1586,21 @@ public data class Citation(
       /** The title of the article or artifact. */
       public val text: Markdown,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.title"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactTitleElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "language" -> this.language
+          "text" -> this.text
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(text.toBuilder())
         builder.id = id
@@ -1398,6 +1730,22 @@ public data class Citation(
        */
       public val copyright: Markdown? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.abstract"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactAbstractElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "language" -> this.language
+          "text" -> this.text
+          "copyright" -> this.copyright
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(text.toBuilder())
         builder.id = id
@@ -1536,6 +1884,21 @@ public data class Citation(
        */
       public val baseCitation: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.part"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactPartElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "value" -> this.`value`
+          "baseCitation" -> this.baseCitation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1708,6 +2071,26 @@ public data class Citation(
        */
       public val resourceReference: Reference? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.relatesTo"
+
+      override fun elementNames(): List<kotlin.String> = citationCitedArtifactRelatesToElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "classifier" -> this.classifier
+          "label" -> this.label
+          "display" -> this.display
+          "citation" -> this.citation
+          "document" -> this.document
+          "resource" -> this.resource
+          "resourceReference" -> this.resourceReference
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type)
         builder.id = id
@@ -1953,6 +2336,34 @@ public data class Citation(
        */
       public val copyright: Markdown? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.publicationForm"
+
+      override fun elementNames(): List<kotlin.String> =
+        citationCitedArtifactPublicationFormElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "publishedIn" -> this.publishedIn
+          "citedMedium" -> this.citedMedium
+          "volume" -> this.volume
+          "issue" -> this.issue
+          "articleDate" -> this.articleDate
+          "publicationDateText" -> this.publicationDateText
+          "publicationDateSeason" -> this.publicationDateSeason
+          "lastRevisionDate" -> this.lastRevisionDate
+          "language" -> this.language
+          "accessionNumber" -> this.accessionNumber
+          "pageString" -> this.pageString
+          "firstPage" -> this.firstPage
+          "lastPage" -> this.lastPage
+          "pageCount" -> this.pageCount
+          "copyright" -> this.copyright
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2038,6 +2449,25 @@ public data class Citation(
         /** Geographic location of the publisher. */
         public val publisherLocation: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "Citation.citedArtifact.publicationForm.publishedIn"
+
+        override fun elementNames(): List<kotlin.String> =
+          citationCitedArtifactPublicationFormPublishedInElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "identifier" -> this.identifier
+            "title" -> this.title
+            "publisher" -> this.publisher
+            "publisherLocation" -> this.publisherLocation
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -2339,6 +2769,21 @@ public data class Citation(
        */
       public val url: Uri? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.webLocation"
+
+      override fun elementNames(): List<kotlin.String> =
+        citationCitedArtifactWebLocationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "classifier" -> this.classifier
+          "url" -> this.url
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2469,6 +2914,22 @@ public data class Citation(
        */
       public val artifactAssessment: List<Reference> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.classification"
+
+      override fun elementNames(): List<kotlin.String> =
+        citationCitedArtifactClassificationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "classifier" -> this.classifier
+          "artifactAssessment" -> this.artifactAssessment
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2611,6 +3072,22 @@ public data class Citation(
        */
       public val summary: List<Summary> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Citation.citedArtifact.contributorship"
+
+      override fun elementNames(): List<kotlin.String> =
+        citationCitedArtifactContributorshipElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "complete" -> this.complete
+          "entry" -> this.entry
+          "summary" -> this.summary
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2720,6 +3197,27 @@ public data class Citation(
          */
         public val rankingOrder: PositiveInt? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Citation.citedArtifact.contributorship.entry"
+
+        override fun elementNames(): List<kotlin.String> =
+          citationCitedArtifactContributorshipEntryElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "contributor" -> this.contributor
+            "forenameInitials" -> this.forenameInitials
+            "affiliation" -> this.affiliation
+            "contributionType" -> this.contributionType
+            "role" -> this.role
+            "contributionInstance" -> this.contributionInstance
+            "correspondingContact" -> this.correspondingContact
+            "rankingOrder" -> this.rankingOrder
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(contributor.toBuilder())
           builder.id = id
@@ -2782,6 +3280,22 @@ public data class Citation(
           /** The time that the contribution was made. */
           public val time: DateTime? = null,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String =
+            "Citation.citedArtifact.contributorship.entry.contributionInstance"
+
+          override fun elementNames(): List<kotlin.String> =
+            citationCitedArtifactContributorshipEntryContributionInstanceElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "type" -> this.type
+              "time" -> this.time
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(type.toBuilder())
             builder.id = id
@@ -3029,6 +3543,23 @@ public data class Citation(
          */
         public val `value`: Markdown,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "Citation.citedArtifact.contributorship.summary"
+
+        override fun elementNames(): List<kotlin.String> =
+          citationCitedArtifactContributorshipSummaryElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "style" -> this.style
+            "source" -> this.source
+            "value" -> this.`value`
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(`value`.toBuilder())
           builder.id = id

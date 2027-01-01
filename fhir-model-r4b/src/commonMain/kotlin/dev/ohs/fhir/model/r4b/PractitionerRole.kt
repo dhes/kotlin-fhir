@@ -25,11 +25,52 @@ import dev.ohs.fhir.model.r4b.serializers.PractitionerRoleAvailableTimeSerialize
 import dev.ohs.fhir.model.r4b.serializers.PractitionerRoleNotAvailableSerializer
 import dev.ohs.fhir.model.r4b.serializers.PractitionerRoleSerializer
 import dev.ohs.fhir.model.r4b.terminologies.DaysOfWeek
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val practitionerRoleElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "period",
+    "practitioner",
+    "organization",
+    "code",
+    "specialty",
+    "location",
+    "healthcareService",
+    "telecom",
+    "availableTime",
+    "notAvailable",
+    "availabilityExceptions",
+    "endpoint",
+  )
+
+private val practitionerRoleAvailableTimeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "daysOfWeek",
+    "allDay",
+    "availableStartTime",
+    "availableEndTime",
+  )
+
+private val practitionerRoleNotAvailableElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "description", "during")
 
 /**
  * A specific set of Roles/Locations/specialties/services that a practitioner may perform at an
@@ -192,6 +233,37 @@ public data class PractitionerRole(
    */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "PractitionerRole"
+
+  override fun elementNames(): List<kotlin.String> = practitionerRoleElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "period" -> this.period
+      "practitioner" -> this.practitioner
+      "organization" -> this.organization
+      "code" -> this.code
+      "specialty" -> this.specialty
+      "location" -> this.location
+      "healthcareService" -> this.healthcareService
+      "telecom" -> this.telecom
+      "availableTime" -> this.availableTime
+      "notAvailable" -> this.notAvailable
+      "availabilityExceptions" -> this.availabilityExceptions
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -279,6 +351,22 @@ public data class PractitionerRole(
      */
     public val availableEndTime: Time? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PractitionerRole.availableTime"
+
+    override fun elementNames(): List<kotlin.String> = practitionerRoleAvailableTimeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "daysOfWeek" -> this.daysOfWeek
+        "allDay" -> this.allDay
+        "availableStartTime" -> this.availableStartTime
+        "availableEndTime" -> this.availableEndTime
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -413,6 +501,20 @@ public data class PractitionerRole(
     /** Service is not available (seasonally or for a public holiday) from this date. */
     public val during: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PractitionerRole.notAvailable"
+
+    override fun elementNames(): List<kotlin.String> = practitionerRoleNotAvailableElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "during" -> this.during
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(description.toBuilder())
       builder.id = id

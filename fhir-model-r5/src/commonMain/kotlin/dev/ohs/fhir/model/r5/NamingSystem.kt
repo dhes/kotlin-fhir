@@ -26,11 +26,68 @@ import dev.ohs.fhir.model.r5.serializers.NamingSystemUniqueIdSerializer
 import dev.ohs.fhir.model.r5.terminologies.NamingSystemIdentifierType
 import dev.ohs.fhir.model.r5.terminologies.NamingSystemType
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val namingSystemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "kind",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "responsible",
+    "type",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "usage",
+    "uniqueId",
+  )
+
+private val namingSystemUniqueIdElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "value",
+    "preferred",
+    "comment",
+    "period",
+    "authoritative",
+  )
 
 /**
  * A curated namespace that issues unique symbols within that namespace for the identification of
@@ -421,6 +478,54 @@ public data class NamingSystem(
    */
   public val uniqueId: List<UniqueId>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "NamingSystem"
+
+  override fun elementNames(): List<kotlin.String> = namingSystemElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "kind" -> this.kind
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "responsible" -> this.responsible
+      "type" -> this.type
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "usage" -> this.usage
+      "uniqueId" -> this.uniqueId
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -551,6 +656,24 @@ public data class NamingSystem(
      */
     public val authoritative: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NamingSystem.uniqueId"
+
+    override fun elementNames(): List<kotlin.String> = namingSystemUniqueIdElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        "preferred" -> this.preferred
+        "comment" -> this.comment
+        "period" -> this.period
+        "authoritative" -> this.authoritative
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

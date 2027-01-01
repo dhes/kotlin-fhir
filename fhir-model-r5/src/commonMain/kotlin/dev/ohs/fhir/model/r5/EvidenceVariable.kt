@@ -30,11 +30,97 @@ import dev.ohs.fhir.model.r5.serializers.EvidenceVariableSerializer
 import dev.ohs.fhir.model.r5.terminologies.CharacteristicCombination
 import dev.ohs.fhir.model.r5.terminologies.EvidenceVariableHandling
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val evidenceVariableElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "shortTitle",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "note",
+    "useContext",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "actual",
+    "characteristic",
+    "handling",
+    "category",
+  )
+
+private val evidenceVariableCharacteristicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "linkId",
+    "description",
+    "note",
+    "exclude",
+    "definitionReference",
+    "definitionCanonical",
+    "definitionCodeableConcept",
+    "definitionExpression",
+    "definitionId",
+    "definitionByTypeAndValue",
+    "definitionByCombination",
+    "instances",
+    "duration",
+    "timeFromEvent",
+  )
+
+private val evidenceVariableCharacteristicDefinitionByTypeAndValueElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "method", "device", "value", "offset")
+
+private val evidenceVariableCharacteristicDefinitionByCombinationElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "threshold", "characteristic")
+
+private val evidenceVariableCharacteristicTimeFromEventElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "note",
+    "event",
+    "quantity",
+    "range",
+  )
+
+private val evidenceVariableCategoryElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "value")
 
 /** The EvidenceVariable resource describes an element that knowledge (Evidence) is about. */
 @Serializable(with = EvidenceVariableSerializer::class)
@@ -397,6 +483,53 @@ public data class EvidenceVariable(
   /** A grouping for ordinal or polychotomous variables. */
   public val category: List<Category> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EvidenceVariable"
+
+  override fun elementNames(): List<kotlin.String> = evidenceVariableElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "shortTitle" -> this.shortTitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "note" -> this.note
+      "useContext" -> this.useContext
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "actual" -> this.`actual`
+      "characteristic" -> this.characteristic
+      "handling" -> this.handling
+      "category" -> this.category
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -523,6 +656,32 @@ public data class EvidenceVariable(
     /** Timing in which the characteristic is determined. */
     public val timeFromEvent: List<TimeFromEvent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceVariable.characteristic"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "linkId" -> this.linkId
+        "description" -> this.description
+        "note" -> this.note
+        "exclude" -> this.exclude
+        "definitionReference" -> this.definitionReference
+        "definitionCanonical" -> this.definitionCanonical
+        "definitionCodeableConcept" -> this.definitionCodeableConcept
+        "definitionExpression" -> this.definitionExpression
+        "definitionId" -> this.definitionId
+        "definitionByTypeAndValue" -> this.definitionByTypeAndValue
+        "definitionByCombination" -> this.definitionByCombination
+        "instances" -> this.instances
+        "duration" -> this.duration
+        "timeFromEvent" -> this.timeFromEvent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -599,6 +758,25 @@ public data class EvidenceVariable(
        */
       public val offset: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "EvidenceVariable.characteristic.definitionByTypeAndValue"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceVariableCharacteristicDefinitionByTypeAndValueElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "method" -> this.method
+          "device" -> this.device
+          "value" -> this.`value`
+          "offset" -> this.offset
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -780,6 +958,23 @@ public data class EvidenceVariable(
       /** A defining factor of the characteristic. */
       public val characteristic: List<Characteristic>,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "EvidenceVariable.characteristic.definitionByCombination"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceVariableCharacteristicDefinitionByCombinationElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "threshold" -> this.threshold
+          "characteristic" -> this.characteristic
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -905,6 +1100,24 @@ public data class EvidenceVariable(
       /** Used to express the observation within a period before and/or after the event. */
       public val range: Range? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "EvidenceVariable.characteristic.timeFromEvent"
+
+      override fun elementNames(): List<kotlin.String> =
+        evidenceVariableCharacteristicTimeFromEventElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "description" -> this.description
+          "note" -> this.note
+          "event" -> this.event
+          "quantity" -> this.quantity
+          "range" -> this.range
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1230,6 +1443,20 @@ public data class EvidenceVariable(
     /** Definition of the grouping. */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "EvidenceVariable.category"
+
+    override fun elementNames(): List<kotlin.String> = evidenceVariableCategoryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

@@ -29,11 +29,63 @@ import dev.ohs.fhir.model.r5.serializers.ImagingSelectionSerializer
 import dev.ohs.fhir.model.r5.terminologies.ImagingSelection2DGraphicType
 import dev.ohs.fhir.model.r5.terminologies.ImagingSelection3DGraphicType
 import dev.ohs.fhir.model.r5.terminologies.ImagingSelectionStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val imagingSelectionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "subject",
+    "issued",
+    "performer",
+    "basedOn",
+    "category",
+    "code",
+    "studyUid",
+    "derivedFrom",
+    "endpoint",
+    "seriesUid",
+    "seriesNumber",
+    "frameOfReferenceUid",
+    "bodySite",
+    "focus",
+    "instance",
+  )
+
+private val imagingSelectionPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val imagingSelectionInstanceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "uid",
+    "number",
+    "sopClass",
+    "subset",
+    "imageRegion2D",
+    "imageRegion3D",
+  )
+
+private val imagingSelectionInstanceImageRegion2DElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "regionType", "coordinate")
+
+private val imagingSelectionInstanceImageRegion3DElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "regionType", "coordinate")
 
 /**
  * A selection of DICOM SOP instances and/or frames within a single Study and Series. This might
@@ -239,6 +291,40 @@ public data class ImagingSelection(
   /** Each imaging selection includes one or more selected DICOM SOP instances. */
   public val instance: List<Instance> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ImagingSelection"
+
+  override fun elementNames(): List<kotlin.String> = imagingSelectionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "subject" -> this.subject
+      "issued" -> this.issued
+      "performer" -> this.performer
+      "basedOn" -> this.basedOn
+      "category" -> this.category
+      "code" -> this.code
+      "studyUid" -> this.studyUid
+      "derivedFrom" -> this.derivedFrom
+      "endpoint" -> this.endpoint
+      "seriesUid" -> this.seriesUid
+      "seriesNumber" -> this.seriesNumber
+      "frameOfReferenceUid" -> this.frameOfReferenceUid
+      "bodySite" -> this.bodySite
+      "focus" -> this.focus
+      "instance" -> this.instance
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -316,6 +402,20 @@ public data class ImagingSelection(
     /** Author – human or machine. */
     public val actor: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImagingSelection.performer"
+
+    override fun elementNames(): List<kotlin.String> = imagingSelectionPerformerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -470,6 +570,24 @@ public data class ImagingSelection(
      */
     public val imageRegion3D: List<ImageRegion3D> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ImagingSelection.instance"
+
+    override fun elementNames(): List<kotlin.String> = imagingSelectionInstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "uid" -> this.uid
+        "number" -> this.number
+        "sopClass" -> this.sopClass
+        "subset" -> this.subset
+        "imageRegion2D" -> this.imageRegion2D
+        "imageRegion3D" -> this.imageRegion3D
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(uid.toBuilder())
       builder.id = id
@@ -546,6 +664,21 @@ public data class ImagingSelection(
        */
       public val coordinate: List<Decimal>,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImagingSelection.instance.imageRegion2D"
+
+      override fun elementNames(): List<kotlin.String> =
+        imagingSelectionInstanceImageRegion2DElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "regionType" -> this.regionType
+          "coordinate" -> this.coordinate
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -689,6 +822,21 @@ public data class ImagingSelection(
        */
       public val coordinate: List<Decimal>,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ImagingSelection.instance.imageRegion3D"
+
+      override fun elementNames(): List<kotlin.String> =
+        imagingSelectionInstanceImageRegion3DElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "regionType" -> this.regionType
+          "coordinate" -> this.coordinate
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(

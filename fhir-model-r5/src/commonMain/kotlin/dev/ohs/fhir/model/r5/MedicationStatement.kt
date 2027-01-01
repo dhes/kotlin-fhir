@@ -24,12 +24,45 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.MedicationStatementAdherenceSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationStatementSerializer
 import dev.ohs.fhir.model.r5.terminologies.MedicationStatementStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationStatementElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "partOf",
+    "status",
+    "category",
+    "medication",
+    "subject",
+    "encounter",
+    "effective",
+    "dateAsserted",
+    "informationSource",
+    "derivedFrom",
+    "reason",
+    "note",
+    "relatedClinicalInformation",
+    "renderedDosageInstruction",
+    "dosage",
+    "adherence",
+  )
+
+private val medicationStatementAdherenceElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "reason")
 
 /**
  * A record of a medication that is being consumed by a patient. A MedicationStatement may indicate
@@ -270,6 +303,40 @@ public data class MedicationStatement(
    */
   public val adherence: Adherence? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicationStatement"
+
+  override fun elementNames(): List<String> = medicationStatementElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "category" -> this.category
+      "medication" -> this.medication
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "effective" -> this.effective
+      "dateAsserted" -> this.dateAsserted
+      "informationSource" -> this.informationSource
+      "derivedFrom" -> this.derivedFrom
+      "reason" -> this.reason
+      "note" -> this.note
+      "relatedClinicalInformation" -> this.relatedClinicalInformation
+      "renderedDosageInstruction" -> this.renderedDosageInstruction
+      "dosage" -> this.dosage
+      "adherence" -> this.adherence
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -352,6 +419,20 @@ public data class MedicationStatement(
      */
     public val reason: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicationStatement.adherence"
+
+    override fun elementNames(): List<String> = medicationStatementAdherenceElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "reason" -> this.reason
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

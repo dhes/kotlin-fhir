@@ -22,10 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.ContactDetailSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val contactDetailElementNames: List<kotlin.String> =
+  listOf("id", "extension", "name", "telecom")
 
 /**
  * Base StructureDefinition for ContactDetail Type: Specifies contact information for a person or
@@ -60,6 +64,19 @@ public data class ContactDetail(
   /** The contact details for the individual (if a name was provided) or the organization. */
   public val telecom: List<ContactPoint> = listOf(),
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "ContactDetail"
+
+  override fun elementNames(): List<kotlin.String> = contactDetailElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "name" -> this.name
+      "telecom" -> this.telecom
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

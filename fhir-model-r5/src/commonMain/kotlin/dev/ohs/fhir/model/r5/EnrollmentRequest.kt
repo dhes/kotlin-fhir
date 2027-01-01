@@ -23,12 +23,32 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.EnrollmentRequestSerializer
 import dev.ohs.fhir.model.r5.terminologies.FinancialResourceStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val enrollmentRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "created",
+    "insurer",
+    "provider",
+    "candidate",
+    "coverage",
+  )
 
 /**
  * This resource provides the insurance enrollment details to the insurer regarding a specified
@@ -155,6 +175,30 @@ public data class EnrollmentRequest(
   /** Reference to the program or plan identification, underwriter or payor. */
   public val coverage: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "EnrollmentRequest"
+
+  override fun elementNames(): List<String> = enrollmentRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "created" -> this.created
+      "insurer" -> this.insurer
+      "provider" -> this.provider
+      "candidate" -> this.candidate
+      "coverage" -> this.coverage
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

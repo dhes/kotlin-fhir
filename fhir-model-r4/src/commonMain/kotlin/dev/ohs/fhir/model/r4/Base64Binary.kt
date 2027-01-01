@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.Base64BinarySerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val base64BinaryElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for base64Binary Type: A stream of bytes */
 @Serializable(with = Base64BinarySerializer::class)
@@ -49,6 +52,18 @@ public data class Base64Binary(
   /** The actual value */
   public val `value`: String? = null,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "base64Binary"
+
+  override fun elementNames(): List<String> = base64BinaryElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -27,11 +27,54 @@ import dev.ohs.fhir.model.r4b.terminologies.AllergyIntoleranceCategory
 import dev.ohs.fhir.model.r4b.terminologies.AllergyIntoleranceCriticality
 import dev.ohs.fhir.model.r4b.terminologies.AllergyIntoleranceSeverity
 import dev.ohs.fhir.model.r4b.terminologies.AllergyIntoleranceType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val allergyIntoleranceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "clinicalStatus",
+    "verificationStatus",
+    "type",
+    "category",
+    "criticality",
+    "code",
+    "patient",
+    "encounter",
+    "onset",
+    "recordedDate",
+    "recorder",
+    "asserter",
+    "lastOccurrence",
+    "note",
+    "reaction",
+  )
+
+private val allergyIntoleranceReactionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "substance",
+    "manifestation",
+    "description",
+    "onset",
+    "severity",
+    "exposureRoute",
+    "note",
+  )
 
 /**
  * Risk of harmful or undesirable, physiological response which is unique to an individual and
@@ -291,6 +334,39 @@ public data class AllergyIntolerance(
   /** Details about each adverse reaction event linked to exposure to the identified substance. */
   public val reaction: List<Reaction> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "AllergyIntolerance"
+
+  override fun elementNames(): List<kotlin.String> = allergyIntoleranceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "clinicalStatus" -> this.clinicalStatus
+      "verificationStatus" -> this.verificationStatus
+      "type" -> this.type
+      "category" -> this.category
+      "criticality" -> this.criticality
+      "code" -> this.code
+      "patient" -> this.patient
+      "encounter" -> this.encounter
+      "onset" -> this.onset
+      "recordedDate" -> this.recordedDate
+      "recorder" -> this.recorder
+      "asserter" -> this.asserter
+      "lastOccurrence" -> this.lastOccurrence
+      "note" -> this.note
+      "reaction" -> this.reaction
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(patient.toBuilder())
     builder.id = id
@@ -428,6 +504,25 @@ public data class AllergyIntolerance(
      */
     public val note: List<Annotation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "AllergyIntolerance.reaction"
+
+    override fun elementNames(): List<kotlin.String> = allergyIntoleranceReactionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "substance" -> this.substance
+        "manifestation" -> this.manifestation
+        "description" -> this.description
+        "onset" -> this.onset
+        "severity" -> this.severity
+        "exposureRoute" -> this.exposureRoute
+        "note" -> this.note
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(manifestation.toBuilderList())
       builder.id = id

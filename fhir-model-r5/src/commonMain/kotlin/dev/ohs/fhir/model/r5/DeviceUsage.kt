@@ -24,12 +24,45 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.DeviceUsageAdherenceSerializer
 import dev.ohs.fhir.model.r5.serializers.DeviceUsageSerializer
 import dev.ohs.fhir.model.r5.terminologies.DeviceUsageStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val deviceUsageElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "status",
+    "category",
+    "patient",
+    "derivedFrom",
+    "context",
+    "timing",
+    "dateAsserted",
+    "usageStatus",
+    "usageReason",
+    "adherence",
+    "informationSource",
+    "device",
+    "reason",
+    "bodySite",
+    "note",
+  )
+
+private val deviceUsageAdherenceElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "reason")
 
 /**
  * A record of a device being used by a patient where the record is the result of a report from the
@@ -209,6 +242,40 @@ public data class DeviceUsage(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "DeviceUsage"
+
+  override fun elementNames(): List<String> = deviceUsageElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "status" -> this.status
+      "category" -> this.category
+      "patient" -> this.patient
+      "derivedFrom" -> this.derivedFrom
+      "context" -> this.context
+      "timing" -> this.timing
+      "dateAsserted" -> this.dateAsserted
+      "usageStatus" -> this.usageStatus
+      "usageReason" -> this.usageReason
+      "adherence" -> this.adherence
+      "informationSource" -> this.informationSource
+      "device" -> this.device
+      "reason" -> this.reason
+      "bodySite" -> this.bodySite
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -286,6 +353,20 @@ public data class DeviceUsage(
     /** Reason for adherence type. */
     public val reason: List<CodeableConcept>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "DeviceUsage.adherence"
+
+    override fun elementNames(): List<String> = deviceUsageAdherenceElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "reason" -> this.reason
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

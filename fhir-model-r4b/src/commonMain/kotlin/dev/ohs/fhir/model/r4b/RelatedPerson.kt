@@ -24,12 +24,40 @@ package dev.ohs.fhir.model.r4b
 import dev.ohs.fhir.model.r4b.serializers.RelatedPersonCommunicationSerializer
 import dev.ohs.fhir.model.r4b.serializers.RelatedPersonSerializer
 import dev.ohs.fhir.model.r4b.terminologies.AdministrativeGender
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val relatedPersonElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "patient",
+    "relationship",
+    "name",
+    "telecom",
+    "gender",
+    "birthDate",
+    "address",
+    "photo",
+    "period",
+    "communication",
+  )
+
+private val relatedPersonCommunicationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "language", "preferred")
 
 /**
  * Information about a person that is involved in the care for a patient, but who is not the target
@@ -183,6 +211,35 @@ public data class RelatedPerson(
    */
   public val communication: List<Communication> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "RelatedPerson"
+
+  override fun elementNames(): List<String> = relatedPersonElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "patient" -> this.patient
+      "relationship" -> this.relationship
+      "name" -> this.name
+      "telecom" -> this.telecom
+      "gender" -> this.gender
+      "birthDate" -> this.birthDate
+      "address" -> this.address
+      "photo" -> this.photo
+      "period" -> this.period
+      "communication" -> this.communication
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(patient.toBuilder())
     builder.id = id
@@ -265,6 +322,20 @@ public data class RelatedPerson(
      */
     public val preferred: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "RelatedPerson.communication"
+
+    override fun elementNames(): List<String> = relatedPersonCommunicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "language" -> this.language
+        "preferred" -> this.preferred
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(language.toBuilder())
       builder.id = id

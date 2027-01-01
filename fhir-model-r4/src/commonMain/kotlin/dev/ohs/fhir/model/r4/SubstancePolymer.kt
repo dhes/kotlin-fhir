@@ -28,11 +28,67 @@ import dev.ohs.fhir.model.r4.serializers.SubstancePolymerRepeatRepeatUnitSeriali
 import dev.ohs.fhir.model.r4.serializers.SubstancePolymerRepeatRepeatUnitStructuralRepresentationSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstancePolymerRepeatSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstancePolymerSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substancePolymerElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "class",
+    "geometry",
+    "copolymerConnectivity",
+    "modification",
+    "monomerSet",
+    "repeat",
+  )
+
+private val substancePolymerMonomerSetElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "ratioType", "startingMaterial")
+
+private val substancePolymerMonomerSetStartingMaterialElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "material", "type", "isDefining", "amount")
+
+private val substancePolymerRepeatElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "numberOfUnits",
+    "averageMolecularFormula",
+    "repeatUnitAmountType",
+    "repeatUnit",
+  )
+
+private val substancePolymerRepeatRepeatUnitElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "orientationOfPolymerisation",
+    "repeatUnit",
+    "amount",
+    "degreeOfPolymerisation",
+    "structuralRepresentation",
+  )
+
+private val substancePolymerRepeatRepeatUnitDegreeOfPolymerisationElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "degree", "amount")
+
+private val substancePolymerRepeatRepeatUnitStructuralRepresentationElementNames:
+  List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "representation", "attachment")
 
 /** Todo. */
 @Serializable(with = SubstancePolymerSerializer::class)
@@ -147,6 +203,29 @@ public data class SubstancePolymer(
   /** Todo. */
   public val repeat: List<Repeat> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstancePolymer"
+
+  override fun elementNames(): List<kotlin.String> = substancePolymerElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "class" -> this.`class`
+      "geometry" -> this.geometry
+      "copolymerConnectivity" -> this.copolymerConnectivity
+      "modification" -> this.modification
+      "monomerSet" -> this.monomerSet
+      "repeat" -> this.repeat
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -211,6 +290,20 @@ public data class SubstancePolymer(
     /** Todo. */
     public val startingMaterial: List<StartingMaterial> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstancePolymer.monomerSet"
+
+    override fun elementNames(): List<kotlin.String> = substancePolymerMonomerSetElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "ratioType" -> this.ratioType
+        "startingMaterial" -> this.startingMaterial
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -270,6 +363,23 @@ public data class SubstancePolymer(
       /** Todo. */
       public val amount: SubstanceAmount? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstancePolymer.monomerSet.startingMaterial"
+
+      override fun elementNames(): List<kotlin.String> =
+        substancePolymerMonomerSetStartingMaterialElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "material" -> this.material
+          "type" -> this.type
+          "isDefining" -> this.isDefining
+          "amount" -> this.amount
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -455,6 +565,22 @@ public data class SubstancePolymer(
     /** Todo. */
     public val repeatUnit: List<RepeatUnit> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstancePolymer.repeat"
+
+    override fun elementNames(): List<kotlin.String> = substancePolymerRepeatElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "numberOfUnits" -> this.numberOfUnits
+        "averageMolecularFormula" -> this.averageMolecularFormula
+        "repeatUnitAmountType" -> this.repeatUnitAmountType
+        "repeatUnit" -> this.repeatUnit
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -518,6 +644,24 @@ public data class SubstancePolymer(
       /** Todo. */
       public val structuralRepresentation: List<StructuralRepresentation> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstancePolymer.repeat.repeatUnit"
+
+      override fun elementNames(): List<kotlin.String> =
+        substancePolymerRepeatRepeatUnitElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "orientationOfPolymerisation" -> this.orientationOfPolymerisation
+          "repeatUnit" -> this.repeatUnit
+          "amount" -> this.amount
+          "degreeOfPolymerisation" -> this.degreeOfPolymerisation
+          "structuralRepresentation" -> this.structuralRepresentation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -576,6 +720,22 @@ public data class SubstancePolymer(
         /** Todo. */
         public val amount: SubstanceAmount? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "SubstancePolymer.repeat.repeatUnit.degreeOfPolymerisation"
+
+        override fun elementNames(): List<kotlin.String> =
+          substancePolymerRepeatRepeatUnitDegreeOfPolymerisationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "degree" -> this.degree
+            "amount" -> this.amount
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -693,6 +853,23 @@ public data class SubstancePolymer(
         /** Todo. */
         public val attachment: Attachment? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "SubstancePolymer.repeat.repeatUnit.structuralRepresentation"
+
+        override fun elementNames(): List<kotlin.String> =
+          substancePolymerRepeatRepeatUnitStructuralRepresentationElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "type" -> this.type
+            "representation" -> this.representation
+            "attachment" -> this.attachment
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id

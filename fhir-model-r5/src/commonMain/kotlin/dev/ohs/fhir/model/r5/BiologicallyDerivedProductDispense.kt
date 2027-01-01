@@ -24,11 +24,43 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.BiologicallyDerivedProductDispensePerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.BiologicallyDerivedProductDispenseSerializer
 import dev.ohs.fhir.model.r5.terminologies.BiologicallyDerivedProductDispenseCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val biologicallyDerivedProductDispenseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "originRelationshipType",
+    "product",
+    "patient",
+    "matchStatus",
+    "performer",
+    "location",
+    "quantity",
+    "preparedDate",
+    "whenHandedOver",
+    "destination",
+    "note",
+    "usageInstruction",
+  )
+
+private val biologicallyDerivedProductDispensePerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
 
 /** A record of dispensation of a biologically derived product. */
 @Serializable(with = BiologicallyDerivedProductDispenseSerializer::class)
@@ -177,6 +209,39 @@ public data class BiologicallyDerivedProductDispense(
   /** Specific instructions for use. */
   public val usageInstruction: String? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "BiologicallyDerivedProductDispense"
+
+  override fun elementNames(): List<kotlin.String> = biologicallyDerivedProductDispenseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "originRelationshipType" -> this.originRelationshipType
+      "product" -> this.product
+      "patient" -> this.patient
+      "matchStatus" -> this.matchStatus
+      "performer" -> this.performer
+      "location" -> this.location
+      "quantity" -> this.quantity
+      "preparedDate" -> this.preparedDate
+      "whenHandedOver" -> this.whenHandedOver
+      "destination" -> this.destination
+      "note" -> this.note
+      "usageInstruction" -> this.usageInstruction
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -253,6 +318,21 @@ public data class BiologicallyDerivedProductDispense(
     /** Identifies the person responsible for the action. */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProductDispense.performer"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductDispensePerformerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id

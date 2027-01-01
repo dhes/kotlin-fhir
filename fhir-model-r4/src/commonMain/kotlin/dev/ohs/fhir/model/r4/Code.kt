@@ -22,10 +22,13 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.CodeSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val codeElementNames: List<kotlin.String> = listOf("id", "extension", "value")
 
 /**
  * Base StructureDefinition for code type: A string which has at least one character and no leading
@@ -51,6 +54,18 @@ public data class Code(
   /** Primitive value for code */
   override val `value`: kotlin.String? = null,
 ) : String(id, extension, `value`) {
+  override fun fhirType(): kotlin.String = "code"
+
+  override fun elementNames(): List<kotlin.String> = codeElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

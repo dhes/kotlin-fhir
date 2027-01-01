@@ -31,11 +31,65 @@ import dev.ohs.fhir.model.r4b.terminologies.CompositionStatus
 import dev.ohs.fhir.model.r4b.terminologies.Confidentiality
 import dev.ohs.fhir.model.r4b.terminologies.DocumentRelationshipType
 import dev.ohs.fhir.model.r4b.terminologies.ListMode
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val compositionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "category",
+    "subject",
+    "encounter",
+    "date",
+    "author",
+    "title",
+    "confidentiality",
+    "attester",
+    "custodian",
+    "relatesTo",
+    "event",
+    "section",
+  )
+
+private val compositionAttesterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "mode", "time", "party")
+
+private val compositionRelatesToElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "target")
+
+private val compositionEventElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "period", "detail")
+
+private val compositionSectionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "title",
+    "code",
+    "author",
+    "focus",
+    "text",
+    "mode",
+    "orderedBy",
+    "entry",
+    "emptyReason",
+    "section",
+  )
 
 /**
  * A set of healthcare-related information that is assembled together into a single logical package
@@ -258,6 +312,38 @@ public data class Composition(
   /** The root of the sections that make up the composition. */
   public val section: List<Section> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Composition"
+
+  override fun elementNames(): List<kotlin.String> = compositionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "category" -> this.category
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "date" -> this.date
+      "author" -> this.author
+      "title" -> this.title
+      "confidentiality" -> this.confidentiality
+      "attester" -> this.attester
+      "custodian" -> this.custodian
+      "relatesTo" -> this.relatesTo
+      "event" -> this.event
+      "section" -> this.section
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -335,6 +421,21 @@ public data class Composition(
     /** Who attested the composition in the specified way. */
     public val party: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.attester"
+
+    override fun elementNames(): List<kotlin.String> = compositionAttesterElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "mode" -> this.mode
+        "time" -> this.time
+        "party" -> this.party
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(mode)
       builder.id = id
@@ -460,6 +561,20 @@ public data class Composition(
     /** The target composition/document of this relationship. */
     public val target: Target,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.relatesTo"
+
+    override fun elementNames(): List<kotlin.String> = compositionRelatesToElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "target" -> this.target
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -619,6 +734,21 @@ public data class Composition(
      */
     public val detail: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.event"
+
+    override fun elementNames(): List<kotlin.String> = compositionEventElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "period" -> this.period
+        "detail" -> this.detail
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -847,6 +977,28 @@ public data class Composition(
      */
     public val section: List<Section> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Composition.section"
+
+    override fun elementNames(): List<kotlin.String> = compositionSectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "title" -> this.title
+        "code" -> this.code
+        "author" -> this.author
+        "focus" -> this.focus
+        "text" -> this.text
+        "mode" -> this.mode
+        "orderedBy" -> this.orderedBy
+        "entry" -> this.entry
+        "emptyReason" -> this.emptyReason
+        "section" -> this.section
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

@@ -22,10 +22,13 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.MarkdownSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val markdownElementNames: List<kotlin.String> = listOf("id", "extension", "value")
 
 /**
  * markdown type: A string that may contain Github Flavored Markdown syntax for optional processing
@@ -51,6 +54,18 @@ public data class Markdown(
   /** Primitive value for markdown */
   override val `value`: kotlin.String? = null,
 ) : String(id, extension, `value`) {
+  override fun fhirType(): kotlin.String = "markdown"
+
+  override fun elementNames(): List<kotlin.String> = markdownElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

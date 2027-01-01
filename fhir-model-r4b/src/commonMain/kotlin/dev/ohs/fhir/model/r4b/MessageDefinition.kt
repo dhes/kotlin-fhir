@@ -28,11 +28,54 @@ import dev.ohs.fhir.model.r4b.terminologies.MessageSignificanceCategory
 import dev.ohs.fhir.model.r4b.terminologies.MessageheaderResponseRequest
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ResourceType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val messageDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "replaces",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "base",
+    "parent",
+    "event",
+    "category",
+    "focus",
+    "responseRequired",
+    "allowedResponse",
+    "graph",
+  )
+
+private val messageDefinitionFocusElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "profile", "min", "max")
+
+private val messageDefinitionAllowedResponseElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "message", "situation")
 
 /**
  * Defines the characteristics of a message that can be shared between systems, including the type
@@ -319,6 +362,47 @@ public data class MessageDefinition(
    */
   public val graph: List<Canonical> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MessageDefinition"
+
+  override fun elementNames(): List<kotlin.String> = messageDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "replaces" -> this.replaces
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "base" -> this.base
+      "parent" -> this.parent
+      "event" -> this.event
+      "category" -> this.category
+      "focus" -> this.focus
+      "responseRequired" -> this.responseRequired
+      "allowedResponse" -> this.allowedResponse
+      "graph" -> this.graph
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -428,6 +512,22 @@ public data class MessageDefinition(
      */
     public val max: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MessageDefinition.focus"
+
+    override fun elementNames(): List<kotlin.String> = messageDefinitionFocusElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "profile" -> this.profile
+        "min" -> this.min
+        "max" -> this.max
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -575,6 +675,20 @@ public data class MessageDefinition(
      */
     public val situation: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MessageDefinition.allowedResponse"
+
+    override fun elementNames(): List<kotlin.String> = messageDefinitionAllowedResponseElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "message" -> this.message
+        "situation" -> this.situation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(message.toBuilder())
       builder.id = id

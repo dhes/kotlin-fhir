@@ -24,4 +24,4 @@ package dev.ohs.fhir.model.r5
 import kotlin.Suppress
 
 /** Base Type: Base definition for all types defined in FHIR type system. */
-public sealed class Base
+public sealed class Base : FhirObject

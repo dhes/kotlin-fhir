@@ -23,10 +23,25 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.SubstanceAmountReferenceRangeSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceAmountSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val substanceAmountElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "amount",
+    "amountType",
+    "amountText",
+    "referenceRange",
+  )
+
+private val substanceAmountReferenceRangeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "lowLimit", "highLimit")
 
 /**
  * Base StructureDefinition for SubstanceAmount Type: Chemical substances are a single substance
@@ -95,6 +110,22 @@ public data class SubstanceAmount(
   /** Reference range of possible or expected values. */
   public val referenceRange: ReferenceRange? = null,
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "SubstanceAmount"
+
+  override fun elementNames(): List<kotlin.String> = substanceAmountElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "amount" -> this.amount
+      "amountType" -> this.amountType
+      "amountText" -> this.amountText
+      "referenceRange" -> this.referenceRange
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -133,6 +164,19 @@ public data class SubstanceAmount(
     /** Upper limit possible or expected. */
     public val highLimit: Quantity? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceAmount.referenceRange"
+
+    override fun elementNames(): List<kotlin.String> = substanceAmountReferenceRangeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "lowLimit" -> this.lowLimit
+        "highLimit" -> this.highLimit
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

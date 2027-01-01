@@ -35,11 +35,127 @@ import dev.ohs.fhir.model.r4b.terminologies.QualityType
 import dev.ohs.fhir.model.r4b.terminologies.RepositoryType
 import dev.ohs.fhir.model.r4b.terminologies.SequenceType
 import dev.ohs.fhir.model.r4b.terminologies.StrandType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val molecularSequenceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "coordinateSystem",
+    "patient",
+    "specimen",
+    "device",
+    "performer",
+    "quantity",
+    "referenceSeq",
+    "variant",
+    "observedSeq",
+    "quality",
+    "readCoverage",
+    "repository",
+    "pointer",
+    "structureVariant",
+  )
+
+private val molecularSequenceReferenceSeqElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "chromosome",
+    "genomeBuild",
+    "orientation",
+    "referenceSeqId",
+    "referenceSeqPointer",
+    "referenceSeqString",
+    "strand",
+    "windowStart",
+    "windowEnd",
+  )
+
+private val molecularSequenceVariantElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "start",
+    "end",
+    "observedAllele",
+    "referenceAllele",
+    "cigar",
+    "variantPointer",
+  )
+
+private val molecularSequenceQualityElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "standardSequence",
+    "start",
+    "end",
+    "score",
+    "method",
+    "truthTP",
+    "queryTP",
+    "truthFN",
+    "queryFP",
+    "gtFP",
+    "precision",
+    "recall",
+    "fScore",
+    "roc",
+  )
+
+private val molecularSequenceQualityRocElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "score",
+    "numTP",
+    "numFP",
+    "numFN",
+    "precision",
+    "sensitivity",
+    "fMeasure",
+  )
+
+private val molecularSequenceRepositoryElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "type",
+    "url",
+    "name",
+    "datasetId",
+    "variantsetId",
+    "readsetId",
+  )
+
+private val molecularSequenceStructureVariantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "variantType", "exact", "length", "outer", "inner")
+
+private val molecularSequenceStructureVariantOuterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "start", "end")
+
+private val molecularSequenceStructureVariantInnerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "start", "end")
 
 /** Raw data describing a biological sequence. */
 @Serializable(with = MolecularSequenceSerializer::class)
@@ -200,6 +316,39 @@ public data class MolecularSequence(
   /** Information about chromosome structure variation. */
   public val structureVariant: List<StructureVariant> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MolecularSequence"
+
+  override fun elementNames(): List<kotlin.String> = molecularSequenceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "coordinateSystem" -> this.coordinateSystem
+      "patient" -> this.patient
+      "specimen" -> this.specimen
+      "device" -> this.device
+      "performer" -> this.performer
+      "quantity" -> this.quantity
+      "referenceSeq" -> this.referenceSeq
+      "variant" -> this.variant
+      "observedSeq" -> this.observedSeq
+      "quality" -> this.quality
+      "readCoverage" -> this.readCoverage
+      "repository" -> this.repository
+      "pointer" -> this.pointer
+      "structureVariant" -> this.structureVariant
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(coordinateSystem.toBuilder())
     builder.id = id
@@ -315,6 +464,27 @@ public data class MolecularSequence(
      */
     public val windowEnd: Integer? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.referenceSeq"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceReferenceSeqElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "chromosome" -> this.chromosome
+        "genomeBuild" -> this.genomeBuild
+        "orientation" -> this.orientation
+        "referenceSeqId" -> this.referenceSeqId
+        "referenceSeqPointer" -> this.referenceSeqPointer
+        "referenceSeqString" -> this.referenceSeqString
+        "strand" -> this.strand
+        "windowStart" -> this.windowStart
+        "windowEnd" -> this.windowEnd
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -528,6 +698,24 @@ public data class MolecularSequence(
     /** A pointer to an Observation containing variant information. */
     public val variantPointer: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.variant"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceVariantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "start" -> this.start
+        "end" -> this.end
+        "observedAllele" -> this.observedAllele
+        "referenceAllele" -> this.referenceAllele
+        "cigar" -> this.cigar
+        "variantPointer" -> this.variantPointer
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -749,6 +937,33 @@ public data class MolecularSequence(
     /** Receiver Operator Characteristic (ROC) Curve to give sensitivity/specificity tradeoff. */
     public val roc: Roc? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.quality"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceQualityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "standardSequence" -> this.standardSequence
+        "start" -> this.start
+        "end" -> this.end
+        "score" -> this.score
+        "method" -> this.method
+        "truthTP" -> this.truthTP
+        "queryTP" -> this.queryTP
+        "truthFN" -> this.truthFN
+        "queryFP" -> this.queryFP
+        "gtFP" -> this.gtFP
+        "precision" -> this.precision
+        "recall" -> this.recall
+        "fScore" -> this.fScore
+        "roc" -> this.roc
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type)
       builder.id = id
@@ -826,6 +1041,25 @@ public data class MolecularSequence(
       /** Calculated fScore if the GQ score threshold was set to "score" field value. */
       public val fMeasure: List<Decimal> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MolecularSequence.quality.roc"
+
+      override fun elementNames(): List<kotlin.String> = molecularSequenceQualityRocElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "score" -> this.score
+          "numTP" -> this.numTP
+          "numFP" -> this.numFP
+          "numFN" -> this.numFN
+          "precision" -> this.precision
+          "sensitivity" -> this.sensitivity
+          "fMeasure" -> this.fMeasure
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1135,6 +1369,24 @@ public data class MolecularSequence(
     /** Id of the read in this external repository. */
     public val readsetId: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.repository"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceRepositoryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "url" -> this.url
+        "name" -> this.name
+        "datasetId" -> this.datasetId
+        "variantsetId" -> this.variantsetId
+        "readsetId" -> this.readsetId
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type)
       builder.id = id
@@ -1282,6 +1534,23 @@ public data class MolecularSequence(
     /** Structural variant inner. */
     public val `inner`: Inner? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.structureVariant"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceStructureVariantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "variantType" -> this.variantType
+        "exact" -> this.exact
+        "length" -> this.length
+        "outer" -> this.outer
+        "inner" -> this.`inner`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1347,6 +1616,21 @@ public data class MolecularSequence(
        */
       public val end: Integer? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MolecularSequence.structureVariant.outer"
+
+      override fun elementNames(): List<kotlin.String> =
+        molecularSequenceStructureVariantOuterElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "start" -> this.start
+          "end" -> this.end
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1474,6 +1758,21 @@ public data class MolecularSequence(
        */
       public val end: Integer? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MolecularSequence.structureVariant.inner"
+
+      override fun elementNames(): List<kotlin.String> =
+        molecularSequenceStructureVariantInnerElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "start" -> this.start
+          "end" -> this.end
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

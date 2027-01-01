@@ -23,12 +23,15 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.LocalTimeSerializer
 import dev.ohs.fhir.model.r4b.serializers.TimeSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.datetime.LocalTime
 import kotlinx.serialization.Serializable
+
+private val timeElementNames: List<String> = listOf("id", "extension", "value")
 
 /** Base StructureDefinition for time Type: A time during the day, with no date specified */
 @Serializable(with = TimeSerializer::class)
@@ -51,6 +54,18 @@ public data class Time(
   /** The actual value */
   @Serializable(with = LocalTimeSerializer::class) public val `value`: LocalTime? = null,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "time"
+
+  override fun elementNames(): List<String> = timeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

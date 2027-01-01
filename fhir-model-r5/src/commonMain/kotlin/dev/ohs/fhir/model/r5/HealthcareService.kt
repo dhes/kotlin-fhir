@@ -23,11 +23,50 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.HealthcareServiceEligibilitySerializer
 import dev.ohs.fhir.model.r5.serializers.HealthcareServiceSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val healthcareServiceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "providedBy",
+    "offeredIn",
+    "category",
+    "type",
+    "specialty",
+    "location",
+    "name",
+    "comment",
+    "extraDetails",
+    "photo",
+    "contact",
+    "coverageArea",
+    "serviceProvisionCode",
+    "eligibility",
+    "program",
+    "characteristic",
+    "communication",
+    "referralMethod",
+    "appointmentRequired",
+    "availability",
+    "endpoint",
+  )
+
+private val healthcareServiceEligibilityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "comment")
 
 /**
  * The details of a healthcare service available at a location or in a catalog. In the case where
@@ -285,6 +324,46 @@ public data class HealthcareService(
    */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "HealthcareService"
+
+  override fun elementNames(): List<kotlin.String> = healthcareServiceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "providedBy" -> this.providedBy
+      "offeredIn" -> this.offeredIn
+      "category" -> this.category
+      "type" -> this.type
+      "specialty" -> this.specialty
+      "location" -> this.location
+      "name" -> this.name
+      "comment" -> this.comment
+      "extraDetails" -> this.extraDetails
+      "photo" -> this.photo
+      "contact" -> this.contact
+      "coverageArea" -> this.coverageArea
+      "serviceProvisionCode" -> this.serviceProvisionCode
+      "eligibility" -> this.eligibility
+      "program" -> this.program
+      "characteristic" -> this.characteristic
+      "communication" -> this.communication
+      "referralMethod" -> this.referralMethod
+      "appointmentRequired" -> this.appointmentRequired
+      "availability" -> this.availability
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -378,6 +457,20 @@ public data class HealthcareService(
      */
     public val comment: Markdown? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "HealthcareService.eligibility"
+
+    override fun elementNames(): List<kotlin.String> = healthcareServiceEligibilityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "comment" -> this.comment
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.PopulationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val populationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "age", "gender", "race", "physiologicalCondition")
 
 /**
  * Base StructureDefinition for Population Type: A populatioof people with some set of grouping
@@ -80,6 +84,22 @@ public data class Population(
   /** The existing physiological conditions of the specific population to which this applies. */
   public val physiologicalCondition: CodeableConcept? = null,
 ) : BackboneElement(), FhirBuildable {
+  override fun fhirType(): String = "Population"
+
+  override fun elementNames(): List<String> = populationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "age" -> this.age
+      "gender" -> this.gender
+      "race" -> this.race
+      "physiologicalCondition" -> this.physiologicalCondition
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

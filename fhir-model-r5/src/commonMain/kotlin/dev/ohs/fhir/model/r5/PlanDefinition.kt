@@ -43,11 +43,154 @@ import dev.ohs.fhir.model.r5.terminologies.ActionRequiredBehavior
 import dev.ohs.fhir.model.r5.terminologies.ActionSelectionBehavior
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val planDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "subtitle",
+    "type",
+    "status",
+    "experimental",
+    "subject",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "usage",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "library",
+    "goal",
+    "actor",
+    "action",
+    "asNeeded",
+  )
+
+private val planDefinitionGoalElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "category",
+    "description",
+    "priority",
+    "start",
+    "addresses",
+    "documentation",
+    "target",
+  )
+
+private val planDefinitionGoalTargetElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "measure", "detail", "due")
+
+private val planDefinitionActorElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "description", "option")
+
+private val planDefinitionActorOptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "typeCanonical", "typeReference", "role")
+
+private val planDefinitionActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "linkId",
+    "prefix",
+    "title",
+    "description",
+    "textEquivalent",
+    "priority",
+    "code",
+    "reason",
+    "documentation",
+    "goalId",
+    "subject",
+    "trigger",
+    "condition",
+    "input",
+    "output",
+    "relatedAction",
+    "timing",
+    "location",
+    "participant",
+    "type",
+    "groupingBehavior",
+    "selectionBehavior",
+    "requiredBehavior",
+    "precheckBehavior",
+    "cardinalityBehavior",
+    "definition",
+    "transform",
+    "dynamicValue",
+    "action",
+  )
+
+private val planDefinitionActionConditionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "kind", "expression")
+
+private val planDefinitionActionInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "requirement", "relatedData")
+
+private val planDefinitionActionOutputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "title", "requirement", "relatedData")
+
+private val planDefinitionActionRelatedActionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "targetId",
+    "relationship",
+    "endRelationship",
+    "offset",
+  )
+
+private val planDefinitionActionParticipantElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "actorId",
+    "type",
+    "typeCanonical",
+    "typeReference",
+    "role",
+    "function",
+  )
+
+private val planDefinitionActionDynamicValueElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "path", "expression")
 
 /**
  * This resource allows for the definition of various types of plans as a sharable, consumable, and
@@ -466,6 +609,58 @@ public data class PlanDefinition(
    */
   public val asNeeded: AsNeeded? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "PlanDefinition"
+
+  override fun elementNames(): List<kotlin.String> = planDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "subtitle" -> this.subtitle
+      "type" -> this.type
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subject" -> this.subject
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "usage" -> this.usage
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "library" -> this.library
+      "goal" -> this.goal
+      "actor" -> this.actor
+      "action" -> this.action
+      "asNeeded" -> this.asNeeded
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -585,6 +780,25 @@ public data class PlanDefinition(
     /** Indicates what should be done and within what timeframe. */
     public val target: List<Target> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PlanDefinition.goal"
+
+    override fun elementNames(): List<kotlin.String> = planDefinitionGoalElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "category" -> this.category
+        "description" -> this.description
+        "priority" -> this.priority
+        "start" -> this.start
+        "addresses" -> this.addresses
+        "documentation" -> this.documentation
+        "target" -> this.target
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(description.toBuilder())
       builder.id = id
@@ -660,6 +874,21 @@ public data class PlanDefinition(
       /** Indicates the timeframe after the start of the goal in which the goal should be met. */
       public val due: Duration? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.goal.target"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionGoalTargetElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "measure" -> this.measure
+          "detail" -> this.detail
+          "due" -> this.due
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -941,6 +1170,21 @@ public data class PlanDefinition(
     /** The characteristics of the candidates that could serve as the actor. */
     public val option: List<Option>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PlanDefinition.actor"
+
+    override fun elementNames(): List<kotlin.String> = planDefinitionActorElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "title" -> this.title
+        "description" -> this.description
+        "option" -> this.option
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(option.toBuilderList())
       builder.id = id
@@ -1005,6 +1249,22 @@ public data class PlanDefinition(
       /** The role the participant should play in performing the described action. */
       public val role: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.actor.option"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionActorOptionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "typeCanonical" -> this.typeCanonical
+          "typeReference" -> this.typeReference
+          "role" -> this.role
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1363,6 +1623,47 @@ public data class PlanDefinition(
      */
     public val action: List<Action> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PlanDefinition.action"
+
+    override fun elementNames(): List<kotlin.String> = planDefinitionActionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "linkId" -> this.linkId
+        "prefix" -> this.prefix
+        "title" -> this.title
+        "description" -> this.description
+        "textEquivalent" -> this.textEquivalent
+        "priority" -> this.priority
+        "code" -> this.code
+        "reason" -> this.reason
+        "documentation" -> this.documentation
+        "goalId" -> this.goalId
+        "subject" -> this.subject
+        "trigger" -> this.trigger
+        "condition" -> this.condition
+        "input" -> this.input
+        "output" -> this.output
+        "relatedAction" -> this.relatedAction
+        "timing" -> this.timing
+        "location" -> this.location
+        "participant" -> this.participant
+        "type" -> this.type
+        "groupingBehavior" -> this.groupingBehavior
+        "selectionBehavior" -> this.selectionBehavior
+        "requiredBehavior" -> this.requiredBehavior
+        "precheckBehavior" -> this.precheckBehavior
+        "cardinalityBehavior" -> this.cardinalityBehavior
+        "definition" -> this.definition
+        "transform" -> this.transform
+        "dynamicValue" -> this.dynamicValue
+        "action" -> this.action
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -1458,6 +1759,20 @@ public data class PlanDefinition(
        */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.condition"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionActionConditionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "kind" -> this.kind
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(kind)
         builder.id = id
@@ -1593,6 +1908,21 @@ public data class PlanDefinition(
        */
       public val relatedData: Id? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.input"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionActionInputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "title" -> this.title
+          "requirement" -> this.requirement
+          "relatedData" -> this.relatedData
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1733,6 +2063,21 @@ public data class PlanDefinition(
        */
       public val relatedData: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.output"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionActionOutputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "title" -> this.title
+          "requirement" -> this.requirement
+          "relatedData" -> this.relatedData
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1868,6 +2213,23 @@ public data class PlanDefinition(
        */
       public val offset: Offset? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.relatedAction"
+
+      override fun elementNames(): List<kotlin.String> =
+        planDefinitionActionRelatedActionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "targetId" -> this.targetId
+          "relationship" -> this.relationship
+          "endRelationship" -> this.endRelationship
+          "offset" -> this.offset
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -2031,6 +2393,24 @@ public data class PlanDefinition(
        */
       public val function: CodeableConcept? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.participant"
+
+      override fun elementNames(): List<kotlin.String> = planDefinitionActionParticipantElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "actorId" -> this.actorId
+          "type" -> this.type
+          "typeCanonical" -> this.typeCanonical
+          "typeReference" -> this.typeReference
+          "role" -> this.role
+          "function" -> this.function
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -2195,6 +2575,21 @@ public data class PlanDefinition(
        */
       public val expression: Expression? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "PlanDefinition.action.dynamicValue"
+
+      override fun elementNames(): List<kotlin.String> =
+        planDefinitionActionDynamicValueElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "path" -> this.path
+          "expression" -> this.expression
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

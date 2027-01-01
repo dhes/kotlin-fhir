@@ -26,11 +26,40 @@ import dev.ohs.fhir.model.r4b.serializers.NamingSystemUniqueIdSerializer
 import dev.ohs.fhir.model.r4b.terminologies.NamingSystemIdentifierType
 import dev.ohs.fhir.model.r4b.terminologies.NamingSystemType
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val namingSystemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "name",
+    "status",
+    "kind",
+    "date",
+    "publisher",
+    "contact",
+    "responsible",
+    "type",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "usage",
+    "uniqueId",
+  )
+
+private val namingSystemUniqueIdElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value", "preferred", "comment", "period")
 
 /**
  * A curated namespace that issues unique symbols within that namespace for the identification of
@@ -238,6 +267,36 @@ public data class NamingSystem(
    */
   public val uniqueId: List<UniqueId>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "NamingSystem"
+
+  override fun elementNames(): List<kotlin.String> = namingSystemElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "name" -> this.name
+      "status" -> this.status
+      "kind" -> this.kind
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "responsible" -> this.responsible
+      "type" -> this.type
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "usage" -> this.usage
+      "uniqueId" -> this.uniqueId
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -339,6 +398,23 @@ public data class NamingSystem(
      */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NamingSystem.uniqueId"
+
+    override fun elementNames(): List<kotlin.String> = namingSystemUniqueIdElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        "preferred" -> this.preferred
+        "comment" -> this.comment
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

@@ -27,12 +27,61 @@ import dev.ohs.fhir.model.r4.serializers.PatientLinkSerializer
 import dev.ohs.fhir.model.r4.serializers.PatientSerializer
 import dev.ohs.fhir.model.r4.terminologies.AdministrativeGender
 import dev.ohs.fhir.model.r4.terminologies.LinkType
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val patientElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "name",
+    "telecom",
+    "gender",
+    "birthDate",
+    "deceased",
+    "address",
+    "maritalStatus",
+    "multipleBirth",
+    "photo",
+    "contact",
+    "communication",
+    "generalPractitioner",
+    "managingOrganization",
+    "link",
+  )
+
+private val patientContactElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "relationship",
+    "name",
+    "telecom",
+    "address",
+    "gender",
+    "organization",
+    "period",
+  )
+
+private val patientCommunicationElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "language", "preferred")
+
+private val patientLinkElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "other", "type")
 
 /**
  * Demographics and other administrative information about an individual or animal receiving care or
@@ -278,6 +327,39 @@ public data class Patient(
    */
   public val link: List<Link> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "Patient"
+
+  override fun elementNames(): List<String> = patientElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "name" -> this.name
+      "telecom" -> this.telecom
+      "gender" -> this.gender
+      "birthDate" -> this.birthDate
+      "deceased" -> this.deceased
+      "address" -> this.address
+      "maritalStatus" -> this.maritalStatus
+      "multipleBirth" -> this.multipleBirth
+      "photo" -> this.photo
+      "contact" -> this.contact
+      "communication" -> this.communication
+      "generalPractitioner" -> this.generalPractitioner
+      "managingOrganization" -> this.managingOrganization
+      "link" -> this.link
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -376,6 +458,25 @@ public data class Patient(
      */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Patient.contact"
+
+    override fun elementNames(): List<String> = patientContactElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "relationship" -> this.relationship
+        "name" -> this.name
+        "telecom" -> this.telecom
+        "address" -> this.address
+        "gender" -> this.gender
+        "organization" -> this.organization
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -541,6 +642,20 @@ public data class Patient(
      */
     public val preferred: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Patient.communication"
+
+    override fun elementNames(): List<String> = patientCommunicationElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "language" -> this.language
+        "preferred" -> this.preferred
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(language.toBuilder())
       builder.id = id
@@ -671,6 +786,20 @@ public data class Patient(
     /** The type of link between this patient resource and another patient resource. */
     public val type: Enumeration<LinkType>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "Patient.link"
+
+    override fun elementNames(): List<String> = patientLinkElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "other" -> this.other
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

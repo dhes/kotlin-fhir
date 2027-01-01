@@ -22,12 +22,37 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.OrganizationAffiliationSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val organizationAffiliationElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "period",
+    "organization",
+    "participatingOrganization",
+    "network",
+    "code",
+    "specialty",
+    "location",
+    "healthcareService",
+    "contact",
+    "endpoint",
+  )
 
 /**
  * Defines an affiliation/assotiation/relationship between 2 distinct organizations, that is not a
@@ -189,6 +214,35 @@ public data class OrganizationAffiliation(
   /** Technical endpoints providing access to services operated for this role. */
   public val endpoint: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "OrganizationAffiliation"
+
+  override fun elementNames(): List<String> = organizationAffiliationElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "period" -> this.period
+      "organization" -> this.organization
+      "participatingOrganization" -> this.participatingOrganization
+      "network" -> this.network
+      "code" -> this.code
+      "specialty" -> this.specialty
+      "location" -> this.location
+      "healthcareService" -> this.healthcareService
+      "contact" -> this.contact
+      "endpoint" -> this.endpoint
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

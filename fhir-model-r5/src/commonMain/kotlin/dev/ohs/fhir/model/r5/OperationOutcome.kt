@@ -25,11 +25,38 @@ import dev.ohs.fhir.model.r5.serializers.OperationOutcomeIssueSerializer
 import dev.ohs.fhir.model.r5.serializers.OperationOutcomeSerializer
 import dev.ohs.fhir.model.r5.terminologies.IssueSeverity
 import dev.ohs.fhir.model.r5.terminologies.IssueType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val operationOutcomeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "issue",
+  )
+
+private val operationOutcomeIssueElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "severity",
+    "code",
+    "details",
+    "diagnostics",
+    "location",
+    "expression",
+  )
 
 /** A collection of error, warning, or information messages that result from a system action. */
 @Serializable(with = OperationOutcomeSerializer::class)
@@ -136,6 +163,24 @@ public data class OperationOutcome(
   /** An error, warning, or information message that results from a system action. */
   public val issue: List<Issue>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "OperationOutcome"
+
+  override fun elementNames(): List<kotlin.String> = operationOutcomeElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "issue" -> this.issue
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(issue.toBuilderList())
     builder.id = id
@@ -241,6 +286,24 @@ public data class OperationOutcome(
      */
     public val expression: List<String> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "OperationOutcome.issue"
+
+    override fun elementNames(): List<kotlin.String> = operationOutcomeIssueElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "severity" -> this.severity
+        "code" -> this.code
+        "details" -> this.details
+        "diagnostics" -> this.diagnostics
+        "location" -> this.location
+        "expression" -> this.expression
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

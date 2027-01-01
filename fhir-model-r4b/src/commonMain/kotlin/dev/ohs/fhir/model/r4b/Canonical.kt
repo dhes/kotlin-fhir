@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.CanonicalSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val canonicalElementNames: List<String> = listOf("id", "extension", "value")
 
 /**
  * Base StructureDefinition for canonical type: A URI that is a reference to a canonical URL on a
@@ -52,6 +55,18 @@ public data class Canonical(
   /** Primitive value for canonical */
   override val `value`: String? = null,
 ) : Uri(id, extension, `value`) {
+  override fun fhirType(): String = "canonical"
+
+  override fun elementNames(): List<String> = canonicalElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -22,12 +22,15 @@
 package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.PositiveIntSerializer
+import kotlin.Any
 import kotlin.Int
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val positiveIntElementNames: List<String> = listOf("id", "extension", "value")
 
 /**
  * Base StructureDefinition for positiveInt type: An integer with a value that is positive (e.g. >0)
@@ -52,6 +55,18 @@ public data class PositiveInt(
   /** Primitive value for positiveInt */
   override val `value`: Int? = null,
 ) : Integer(id, extension, `value`) {
+  override fun fhirType(): String = "positiveInt"
+
+  override fun elementNames(): List<String> = positiveIntElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

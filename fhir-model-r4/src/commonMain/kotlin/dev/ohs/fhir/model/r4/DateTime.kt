@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.DateTimeSerializer
 import dev.ohs.fhir.model.r4.serializers.FhirDateTimeSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val dateTimeElementNames: List<String> = listOf("id", "extension", "value")
 
 /**
  * Base StructureDefinition for dateTime Type: A date, date-time or partial date (e.g. just year or
@@ -55,6 +58,18 @@ public data class DateTime(
   /** The actual value */
   @Serializable(with = FhirDateTimeSerializer::class) public val `value`: FhirDateTime? = null,
 ) : Element(id, extension), FhirBuildable {
+  override fun fhirType(): String = "dateTime"
+
+  override fun elementNames(): List<String> = dateTimeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

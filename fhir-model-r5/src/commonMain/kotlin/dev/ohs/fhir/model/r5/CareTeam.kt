@@ -24,11 +24,38 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.CareTeamParticipantSerializer
 import dev.ohs.fhir.model.r5.serializers.CareTeamSerializer
 import dev.ohs.fhir.model.r5.terminologies.CareTeamStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val careTeamElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "category",
+    "name",
+    "subject",
+    "period",
+    "participant",
+    "reason",
+    "managingOrganization",
+    "telecom",
+    "note",
+  )
+
+private val careTeamParticipantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "role", "member", "onBehalfOf", "coverage")
 
 /**
  * The Care Team includes all the people and organizations who plan to participate in the
@@ -195,6 +222,34 @@ public data class CareTeam(
   /** Comments made about the CareTeam. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "CareTeam"
+
+  override fun elementNames(): List<kotlin.String> = careTeamElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "category" -> this.category
+      "name" -> this.name
+      "subject" -> this.subject
+      "period" -> this.period
+      "participant" -> this.participant
+      "reason" -> this.reason
+      "managingOrganization" -> this.managingOrganization
+      "telecom" -> this.telecom
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -289,6 +344,22 @@ public data class CareTeam(
      */
     public val coverage: Coverage? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CareTeam.participant"
+
+    override fun elementNames(): List<kotlin.String> = careTeamParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "role" -> this.role
+        "member" -> this.member
+        "onBehalfOf" -> this.onBehalfOf
+        "coverage" -> this.coverage
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

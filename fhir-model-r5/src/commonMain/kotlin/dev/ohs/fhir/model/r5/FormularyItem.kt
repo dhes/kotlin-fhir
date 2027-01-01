@@ -23,12 +23,28 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.FormularyItemSerializer
 import dev.ohs.fhir.model.r5.terminologies.FormularyItemStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val formularyItemElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "code",
+    "status",
+  )
 
 /**
  * This resource describes a product or service that is available through a program and includes the
@@ -155,6 +171,26 @@ public data class FormularyItem(
    */
   public val status: Enumeration<FormularyItemStatusCodes>? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "FormularyItem"
+
+  override fun elementNames(): List<String> = formularyItemElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "code" -> this.code
+      "status" -> this.status
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

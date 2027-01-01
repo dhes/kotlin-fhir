@@ -22,12 +22,15 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.Integer64Serializer
+import kotlin.Any
 import kotlin.Long
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val integer64ElementNames: List<String> = listOf("id", "extension", "value")
 
 /** integer64 Type: A very large whole number */
 @Serializable(with = Integer64Serializer::class)
@@ -50,6 +53,18 @@ public data class Integer64(
   /** The actual value */
   public val `value`: Long? = null,
 ) : PrimitiveType(), FhirBuildable {
+  override fun fhirType(): String = "integer64"
+
+  override fun elementNames(): List<String> = integer64ElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

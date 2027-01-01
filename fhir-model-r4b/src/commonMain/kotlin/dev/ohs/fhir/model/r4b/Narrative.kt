@@ -23,11 +23,14 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.NarrativeSerializer
 import dev.ohs.fhir.model.r4b.terminologies.NarrativeStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val narrativeElementNames: List<String> = listOf("id", "extension", "status", "div")
 
 /**
  * Base StructureDefinition for Narrative Type: A human-readable summary of the resource conveying
@@ -69,6 +72,19 @@ public data class Narrative(
    */
   public val div: Xhtml,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): String = "Narrative"
+
+  override fun elementNames(): List<String> = narrativeElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "status" -> this.status
+      "div" -> this.div
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

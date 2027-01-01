@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.DistanceSerializer
 import dev.ohs.fhir.model.r5.terminologies.QuantityComparator
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val distanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "value", "comparator", "unit", "system", "code")
 
 /** Distance Type: A length - a value with a unit that is a physical distance. */
 @Serializable(with = DistanceSerializer::class)
@@ -75,6 +79,22 @@ public data class Distance(
    */
   override val code: Code? = null,
 ) : Quantity() {
+  override fun fhirType(): kotlin.String = "Distance"
+
+  override fun elementNames(): List<kotlin.String> = distanceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "comparator" -> this.comparator
+      "unit" -> this.unit
+      "system" -> this.system
+      "code" -> this.code
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

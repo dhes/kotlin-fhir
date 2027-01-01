@@ -22,11 +22,14 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.BooleanSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val booleanElementNames: List<String> = listOf("id", "extension", "value")
 
 /** boolean Type: Value of "true" or "false" */
 @Serializable(with = BooleanSerializer::class)
@@ -49,6 +52,18 @@ public data class Boolean(
   /** The actual value */
   public val `value`: kotlin.Boolean? = null,
 ) : PrimitiveType(), FhirBuildable {
+  override fun fhirType(): String = "boolean"
+
+  override fun elementNames(): List<String> = booleanElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

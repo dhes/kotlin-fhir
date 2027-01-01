@@ -27,11 +27,59 @@ import dev.ohs.fhir.model.r4.serializers.PaymentReconciliationSerializer
 import dev.ohs.fhir.model.r4.terminologies.ClaimProcessingCodes
 import dev.ohs.fhir.model.r4.terminologies.FinancialResourceStatusCodes
 import dev.ohs.fhir.model.r4.terminologies.NoteType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val paymentReconciliationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "period",
+    "created",
+    "paymentIssuer",
+    "request",
+    "requestor",
+    "outcome",
+    "disposition",
+    "paymentDate",
+    "paymentAmount",
+    "paymentIdentifier",
+    "detail",
+    "formCode",
+    "processNote",
+  )
+
+private val paymentReconciliationDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "predecessor",
+    "type",
+    "request",
+    "submitter",
+    "response",
+    "date",
+    "responsible",
+    "payee",
+    "amount",
+  )
+
+private val paymentReconciliationProcessNoteElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "text")
 
 /**
  * This resource provides the details including amount of a payment and allocates the payment items
@@ -193,6 +241,38 @@ public data class PaymentReconciliation(
   /** A note that describes or explains the processing in a human readable form. */
   public val processNote: List<ProcessNote> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "PaymentReconciliation"
+
+  override fun elementNames(): List<kotlin.String> = paymentReconciliationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "period" -> this.period
+      "created" -> this.created
+      "paymentIssuer" -> this.paymentIssuer
+      "request" -> this.request
+      "requestor" -> this.requestor
+      "outcome" -> this.outcome
+      "disposition" -> this.disposition
+      "paymentDate" -> this.paymentDate
+      "paymentAmount" -> this.paymentAmount
+      "paymentIdentifier" -> this.paymentIdentifier
+      "detail" -> this.detail
+      "formCode" -> this.formCode
+      "processNote" -> this.processNote
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -291,6 +371,28 @@ public data class PaymentReconciliation(
     /** The monetary amount allocated from the total payment to the payable. */
     public val amount: Money? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PaymentReconciliation.detail"
+
+    override fun elementNames(): List<kotlin.String> = paymentReconciliationDetailElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "identifier" -> this.identifier
+        "predecessor" -> this.predecessor
+        "type" -> this.type
+        "request" -> this.request
+        "submitter" -> this.submitter
+        "response" -> this.response
+        "date" -> this.date
+        "responsible" -> this.responsible
+        "payee" -> this.payee
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder())
       builder.id = id
@@ -450,6 +552,20 @@ public data class PaymentReconciliation(
     /** The explanation or description associated with the processing. */
     public val text: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "PaymentReconciliation.processNote"
+
+    override fun elementNames(): List<kotlin.String> = paymentReconciliationProcessNoteElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "text" -> this.text
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

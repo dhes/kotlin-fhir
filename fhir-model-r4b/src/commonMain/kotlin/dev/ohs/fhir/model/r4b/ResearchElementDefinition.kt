@@ -27,11 +27,76 @@ import dev.ohs.fhir.model.r4b.terminologies.GroupMeasure
 import dev.ohs.fhir.model.r4b.terminologies.PublicationStatus
 import dev.ohs.fhir.model.r4b.terminologies.ResearchElementType
 import dev.ohs.fhir.model.r4b.terminologies.VariableType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val researchElementDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "shortTitle",
+    "subtitle",
+    "status",
+    "experimental",
+    "subject",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "comment",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "usage",
+    "copyright",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "library",
+    "type",
+    "variableType",
+    "characteristic",
+  )
+
+private val researchElementDefinitionCharacteristicElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "definition",
+    "usageContext",
+    "exclude",
+    "unitOfMeasure",
+    "studyEffectiveDescription",
+    "studyEffective",
+    "studyEffectiveTimeFromStart",
+    "studyEffectiveGroupMeasure",
+    "participantEffectiveDescription",
+    "participantEffective",
+    "participantEffectiveTimeFromStart",
+    "participantEffectiveGroupMeasure",
+  )
 
 /**
  * The ResearchElementDefinition resource describes a "PICO" element that knowledge (evidence,
@@ -385,6 +450,56 @@ public data class ResearchElementDefinition(
    */
   public val characteristic: List<Characteristic>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ResearchElementDefinition"
+
+  override fun elementNames(): List<kotlin.String> = researchElementDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "shortTitle" -> this.shortTitle
+      "subtitle" -> this.subtitle
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subject" -> this.subject
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "comment" -> this.comment
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "usage" -> this.usage
+      "copyright" -> this.copyright
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "library" -> this.library
+      "type" -> this.type
+      "variableType" -> this.variableType
+      "characteristic" -> this.characteristic
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -508,6 +623,31 @@ public data class ResearchElementDefinition(
     /** Indicates how elements are aggregated within the study effective period. */
     public val participantEffectiveGroupMeasure: Enumeration<GroupMeasure>? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ResearchElementDefinition.characteristic"
+
+    override fun elementNames(): List<kotlin.String> =
+      researchElementDefinitionCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "definition" -> this.definition
+        "usageContext" -> this.usageContext
+        "exclude" -> this.exclude
+        "unitOfMeasure" -> this.unitOfMeasure
+        "studyEffectiveDescription" -> this.studyEffectiveDescription
+        "studyEffective" -> this.studyEffective
+        "studyEffectiveTimeFromStart" -> this.studyEffectiveTimeFromStart
+        "studyEffectiveGroupMeasure" -> this.studyEffectiveGroupMeasure
+        "participantEffectiveDescription" -> this.participantEffectiveDescription
+        "participantEffective" -> this.participantEffective
+        "participantEffectiveTimeFromStart" -> this.participantEffectiveTimeFromStart
+        "participantEffectiveGroupMeasure" -> this.participantEffectiveGroupMeasure
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(definition)
       builder.id = id

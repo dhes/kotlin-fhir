@@ -27,7 +27,7 @@ import kotlinx.serialization.Serializable
 
 /** This is the base resource type for everything. */
 @Serializable(with = ResourcePolymorphicSerializer::class)
-public abstract class Resource : FhirBuildable {
+public abstract class Resource : FhirObject, FhirBuildable {
   /**
    * The logical id of the resource, as used in the URL for the resource. Once assigned, this value
    * never changes.

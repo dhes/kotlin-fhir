@@ -23,12 +23,33 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.FlagSerializer
 import dev.ohs.fhir.model.r4b.terminologies.FlagStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val flagElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "category",
+    "code",
+    "subject",
+    "period",
+    "encounter",
+    "author",
+  )
 
 /** Prospective warnings of potential issues when providing care to the patient. */
 @Serializable(with = FlagSerializer::class)
@@ -184,6 +205,31 @@ public data class Flag(
   /** The person, organization or device that created the flag. */
   public val author: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "Flag"
+
+  override fun elementNames(): List<String> = flagElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "subject" -> this.subject
+      "period" -> this.period
+      "encounter" -> this.encounter
+      "author" -> this.author
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

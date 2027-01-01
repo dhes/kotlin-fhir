@@ -23,10 +23,35 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.DosageDoseAndRateSerializer
 import dev.ohs.fhir.model.r5.serializers.DosageSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val dosageElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "sequence",
+    "text",
+    "additionalInstruction",
+    "patientInstruction",
+    "timing",
+    "asNeeded",
+    "asNeededFor",
+    "site",
+    "route",
+    "method",
+    "doseAndRate",
+    "maxDosePerPeriod",
+    "maxDosePerAdministration",
+    "maxDosePerLifetime",
+  )
+
+private val dosageDoseAndRateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "type", "dose", "rate")
 
 /** Dosage Type: Indicates how the medication is/was taken or should be taken by the patient. */
 @Serializable(with = DosageSerializer::class)
@@ -148,6 +173,32 @@ public data class Dosage(
   /** Upper limit on medication per lifetime of the patient. */
   public val maxDosePerLifetime: Quantity? = null,
 ) : BackboneType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Dosage"
+
+  override fun elementNames(): List<kotlin.String> = dosageElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "sequence" -> this.sequence
+      "text" -> this.text
+      "additionalInstruction" -> this.additionalInstruction
+      "patientInstruction" -> this.patientInstruction
+      "timing" -> this.timing
+      "asNeeded" -> this.asNeeded
+      "asNeededFor" -> this.asNeededFor
+      "site" -> this.site
+      "route" -> this.route
+      "method" -> this.method
+      "doseAndRate" -> this.doseAndRate
+      "maxDosePerPeriod" -> this.maxDosePerPeriod
+      "maxDosePerAdministration" -> this.maxDosePerAdministration
+      "maxDosePerLifetime" -> this.maxDosePerLifetime
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -231,6 +282,20 @@ public data class Dosage(
      */
     public val rate: Rate? = null,
   ) : Element(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Dosage.doseAndRate"
+
+    override fun elementNames(): List<kotlin.String> = dosageDoseAndRateElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "type" -> this.type
+        "dose" -> this.dose
+        "rate" -> this.rate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

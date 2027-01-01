@@ -33,11 +33,82 @@ import dev.ohs.fhir.model.r5.terminologies.QuestionnaireItemDisabledDisplay
 import dev.ohs.fhir.model.r5.terminologies.QuestionnaireItemOperator
 import dev.ohs.fhir.model.r5.terminologies.QuestionnaireItemType
 import dev.ohs.fhir.model.r5.terminologies.ResourceType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val questionnaireElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "derivedFrom",
+    "status",
+    "experimental",
+    "subjectType",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "code",
+    "item",
+  )
+
+private val questionnaireItemElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "linkId",
+    "definition",
+    "code",
+    "prefix",
+    "text",
+    "type",
+    "enableWhen",
+    "enableBehavior",
+    "disabledDisplay",
+    "required",
+    "repeats",
+    "readOnly",
+    "maxLength",
+    "answerConstraint",
+    "answerValueSet",
+    "answerOption",
+    "initial",
+    "item",
+  )
+
+private val questionnaireItemEnableWhenElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "question", "operator", "answer")
+
+private val questionnaireItemAnswerOptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value", "initialSelected")
+
+private val questionnaireItemInitialElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value")
 
 /**
  * A structured set of questions intended to guide the collection of answers from end-users.
@@ -383,6 +454,47 @@ public data class Questionnaire(
    */
   public val item: List<Item> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Questionnaire"
+
+  override fun elementNames(): List<kotlin.String> = questionnaireElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "derivedFrom" -> this.derivedFrom
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "subjectType" -> this.subjectType
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "code" -> this.code
+      "item" -> this.item
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -659,6 +771,36 @@ public data class Questionnaire(
      */
     public val item: List<Item> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Questionnaire.item"
+
+    override fun elementNames(): List<kotlin.String> = questionnaireItemElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "linkId" -> this.linkId
+        "definition" -> this.definition
+        "code" -> this.code
+        "prefix" -> this.prefix
+        "text" -> this.text
+        "type" -> this.type
+        "enableWhen" -> this.enableWhen
+        "enableBehavior" -> this.enableBehavior
+        "disabledDisplay" -> this.disabledDisplay
+        "required" -> this.required
+        "repeats" -> this.repeats
+        "readOnly" -> this.readOnly
+        "maxLength" -> this.maxLength
+        "answerConstraint" -> this.answerConstraint
+        "answerValueSet" -> this.answerValueSet
+        "answerOption" -> this.answerOption
+        "initial" -> this.initial
+        "item" -> this.item
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -752,6 +894,21 @@ public data class Questionnaire(
        */
       public val answer: Answer,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Questionnaire.item.enableWhen"
+
+      override fun elementNames(): List<kotlin.String> = questionnaireItemEnableWhenElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "question" -> this.question
+          "operator" -> this.`operator`
+          "answer" -> this.answer
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -961,6 +1118,20 @@ public data class Questionnaire(
        */
       public val initialSelected: Boolean? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Questionnaire.item.answerOption"
+
+      override fun elementNames(): List<kotlin.String> = questionnaireItemAnswerOptionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "value" -> this.`value`
+          "initialSelected" -> this.initialSelected
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(`value`)
         builder.id = id
@@ -1130,6 +1301,19 @@ public data class Questionnaire(
        */
       public val `value`: Value,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Questionnaire.item.initial"
+
+      override fun elementNames(): List<kotlin.String> = questionnaireItemInitialElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "value" -> this.`value`
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(`value`)
         builder.id = id

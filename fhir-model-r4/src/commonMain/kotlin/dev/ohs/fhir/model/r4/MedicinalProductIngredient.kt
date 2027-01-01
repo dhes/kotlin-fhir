@@ -26,11 +26,63 @@ import dev.ohs.fhir.model.r4.serializers.MedicinalProductIngredientSpecifiedSubs
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrengthSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductIngredientSpecifiedSubstanceStrengthSerializer
 import dev.ohs.fhir.model.r4.serializers.MedicinalProductIngredientSubstanceSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicinalProductIngredientElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "role",
+    "allergenicIndicator",
+    "manufacturer",
+    "specifiedSubstance",
+    "substance",
+  )
+
+private val medicinalProductIngredientSpecifiedSubstanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "group", "confidentiality", "strength")
+
+private val medicinalProductIngredientSpecifiedSubstanceStrengthElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "presentation",
+    "presentationLowLimit",
+    "concentration",
+    "concentrationLowLimit",
+    "measurementPoint",
+    "country",
+    "referenceStrength",
+  )
+
+private val medicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrengthElementNames:
+  List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "substance",
+    "strength",
+    "strengthLowLimit",
+    "measurementPoint",
+    "country",
+  )
+
+private val medicinalProductIngredientSubstanceElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "strength")
 
 /** An ingredient of a manufactured item or pharmaceutical product. */
 @Serializable(with = MedicinalProductIngredientSerializer::class)
@@ -148,6 +200,29 @@ public data class MedicinalProductIngredient(
   /** The ingredient substance. */
   public val substance: Substance? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MedicinalProductIngredient"
+
+  override fun elementNames(): List<kotlin.String> = medicinalProductIngredientElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "role" -> this.role
+      "allergenicIndicator" -> this.allergenicIndicator
+      "manufacturer" -> this.manufacturer
+      "specifiedSubstance" -> this.specifiedSubstance
+      "substance" -> this.substance
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(role.toBuilder())
     builder.id = id
@@ -218,6 +293,23 @@ public data class MedicinalProductIngredient(
      */
     public val strength: List<Strength> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductIngredient.specifiedSubstance"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductIngredientSpecifiedSubstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "group" -> this.group
+        "confidentiality" -> this.confidentiality
+        "strength" -> this.strength
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder(), group.toBuilder())
       builder.id = id
@@ -296,6 +388,27 @@ public data class MedicinalProductIngredient(
       /** Strength expressed in terms of a reference substance. */
       public val referenceStrength: List<ReferenceStrength> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "MedicinalProductIngredient.specifiedSubstance.strength"
+
+      override fun elementNames(): List<kotlin.String> =
+        medicinalProductIngredientSpecifiedSubstanceStrengthElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "presentation" -> this.presentation
+          "presentationLowLimit" -> this.presentationLowLimit
+          "concentration" -> this.concentration
+          "concentrationLowLimit" -> this.concentrationLowLimit
+          "measurementPoint" -> this.measurementPoint
+          "country" -> this.country
+          "referenceStrength" -> this.referenceStrength
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(presentation.toBuilder())
         builder.id = id
@@ -364,6 +477,25 @@ public data class MedicinalProductIngredient(
         /** The country or countries for which the strength range applies. */
         public val country: List<CodeableConcept> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String =
+          "MedicinalProductIngredient.specifiedSubstance.strength.referenceStrength"
+
+        override fun elementNames(): List<kotlin.String> =
+          medicinalProductIngredientSpecifiedSubstanceStrengthReferenceStrengthElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "substance" -> this.substance
+            "strength" -> this.strength
+            "strengthLowLimit" -> this.strengthLowLimit
+            "measurementPoint" -> this.measurementPoint
+            "country" -> this.country
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(strength.toBuilder())
           builder.id = id
@@ -650,6 +782,21 @@ public data class MedicinalProductIngredient(
      */
     public val strength: List<SpecifiedSubstance.Strength> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MedicinalProductIngredient.substance"
+
+    override fun elementNames(): List<kotlin.String> =
+      medicinalProductIngredientSubstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "strength" -> this.strength
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

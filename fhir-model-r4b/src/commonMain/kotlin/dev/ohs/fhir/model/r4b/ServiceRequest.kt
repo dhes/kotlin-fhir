@@ -25,11 +25,57 @@ import dev.ohs.fhir.model.r4b.serializers.ServiceRequestSerializer
 import dev.ohs.fhir.model.r4b.terminologies.RequestIntent
 import dev.ohs.fhir.model.r4b.terminologies.RequestPriority
 import dev.ohs.fhir.model.r4b.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val serviceRequestElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "requisition",
+    "status",
+    "intent",
+    "category",
+    "priority",
+    "doNotPerform",
+    "code",
+    "orderDetail",
+    "quantity",
+    "subject",
+    "encounter",
+    "occurrence",
+    "asNeeded",
+    "authoredOn",
+    "requester",
+    "performerType",
+    "performer",
+    "locationCode",
+    "locationReference",
+    "reasonCode",
+    "reasonReference",
+    "insurance",
+    "supportingInfo",
+    "specimen",
+    "bodySite",
+    "note",
+    "patientInstruction",
+    "relevantHistory",
+  )
 
 /**
  * A record of a request for service such as diagnostic investigations, treatments, or operations to
@@ -377,6 +423,56 @@ public data class ServiceRequest(
    */
   public val relevantHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ServiceRequest"
+
+  override fun elementNames(): List<kotlin.String> = serviceRequestElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "requisition" -> this.requisition
+      "status" -> this.status
+      "intent" -> this.intent
+      "category" -> this.category
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "code" -> this.code
+      "orderDetail" -> this.orderDetail
+      "quantity" -> this.quantity
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "asNeeded" -> this.asNeeded
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "performerType" -> this.performerType
+      "performer" -> this.performer
+      "locationCode" -> this.locationCode
+      "locationReference" -> this.locationReference
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "insurance" -> this.insurance
+      "supportingInfo" -> this.supportingInfo
+      "specimen" -> this.specimen
+      "bodySite" -> this.bodySite
+      "note" -> this.note
+      "patientInstruction" -> this.patientInstruction
+      "relevantHistory" -> this.relevantHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

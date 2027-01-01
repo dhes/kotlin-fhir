@@ -22,11 +22,15 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.CodeableReferenceSerializer
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val codeableReferenceElementNames: List<String> =
+  listOf("id", "extension", "concept", "reference")
 
 /**
  * CodeableReference Type: A reference to a resource (by instance), or instead, a reference to a
@@ -62,6 +66,19 @@ public data class CodeableReference(
    */
   public val reference: Reference? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): String = "CodeableReference"
+
+  override fun elementNames(): List<String> = codeableReferenceElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "concept" -> this.concept
+      "reference" -> this.reference
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

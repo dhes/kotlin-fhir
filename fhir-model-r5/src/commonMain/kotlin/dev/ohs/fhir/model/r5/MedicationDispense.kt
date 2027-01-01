@@ -25,12 +25,66 @@ import dev.ohs.fhir.model.r5.serializers.MedicationDispensePerformerSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationDispenseSerializer
 import dev.ohs.fhir.model.r5.serializers.MedicationDispenseSubstitutionSerializer
 import dev.ohs.fhir.model.r5.terminologies.MedicationDispenseStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationDispenseElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "notPerformedReason",
+    "statusChanged",
+    "category",
+    "medication",
+    "subject",
+    "encounter",
+    "supportingInformation",
+    "performer",
+    "location",
+    "authorizingPrescription",
+    "type",
+    "quantity",
+    "daysSupply",
+    "recorded",
+    "whenPrepared",
+    "whenHandedOver",
+    "destination",
+    "receiver",
+    "note",
+    "renderedDosageInstruction",
+    "dosageInstruction",
+    "substitution",
+    "eventHistory",
+  )
+
+private val medicationDispensePerformerElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val medicationDispenseSubstitutionElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "wasSubstituted",
+    "type",
+    "reason",
+    "responsibleParty",
+  )
 
 /**
  * Indicates that a medication product is to be or has been dispensed for a named person/patient.
@@ -280,6 +334,50 @@ public data class MedicationDispense(
    */
   public val eventHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicationDispense"
+
+  override fun elementNames(): List<String> = medicationDispenseElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "notPerformedReason" -> this.notPerformedReason
+      "statusChanged" -> this.statusChanged
+      "category" -> this.category
+      "medication" -> this.medication
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "performer" -> this.performer
+      "location" -> this.location
+      "authorizingPrescription" -> this.authorizingPrescription
+      "type" -> this.type
+      "quantity" -> this.quantity
+      "daysSupply" -> this.daysSupply
+      "recorded" -> this.recorded
+      "whenPrepared" -> this.whenPrepared
+      "whenHandedOver" -> this.whenHandedOver
+      "destination" -> this.destination
+      "receiver" -> this.`receiver`
+      "note" -> this.note
+      "renderedDosageInstruction" -> this.renderedDosageInstruction
+      "dosageInstruction" -> this.dosageInstruction
+      "substitution" -> this.substitution
+      "eventHistory" -> this.eventHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -373,6 +471,20 @@ public data class MedicationDispense(
      */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicationDispense.performer"
+
+    override fun elementNames(): List<String> = medicationDispensePerformerElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -502,6 +614,22 @@ public data class MedicationDispense(
     /** The person or organization that has primary responsibility for the substitution. */
     public val responsibleParty: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicationDispense.substitution"
+
+    override fun elementNames(): List<String> = medicationDispenseSubstitutionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "wasSubstituted" -> this.wasSubstituted
+        "type" -> this.type
+        "reason" -> this.reason
+        "responsibleParty" -> this.responsibleParty
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(wasSubstituted.toBuilder())
       builder.id = id

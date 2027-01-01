@@ -28,11 +28,71 @@ import dev.ohs.fhir.model.r5.serializers.MolecularSequenceSerializer
 import dev.ohs.fhir.model.r5.terminologies.OrientationType
 import dev.ohs.fhir.model.r5.terminologies.SequenceType
 import dev.ohs.fhir.model.r5.terminologies.StrandType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val molecularSequenceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "type",
+    "subject",
+    "focus",
+    "specimen",
+    "device",
+    "performer",
+    "literal",
+    "formatted",
+    "relative",
+  )
+
+private val molecularSequenceRelativeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "coordinateSystem",
+    "ordinalPosition",
+    "sequenceRange",
+    "startingSequence",
+    "edit",
+  )
+
+private val molecularSequenceRelativeStartingSequenceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "genomeAssembly",
+    "chromosome",
+    "sequence",
+    "windowStart",
+    "windowEnd",
+    "orientation",
+    "strand",
+  )
+
+private val molecularSequenceRelativeEditElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "start",
+    "end",
+    "replacementSequence",
+    "replacedSequence",
+  )
 
 /** Representation of a molecular sequence. */
 @Serializable(with = MolecularSequenceSerializer::class)
@@ -165,6 +225,33 @@ public data class MolecularSequence(
   /** A sequence defined relative to another sequence. */
   public val relative: List<Relative> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "MolecularSequence"
+
+  override fun elementNames(): List<kotlin.String> = molecularSequenceElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "type" -> this.type
+      "subject" -> this.subject
+      "focus" -> this.focus
+      "specimen" -> this.specimen
+      "device" -> this.device
+      "performer" -> this.performer
+      "literal" -> this.literal
+      "formatted" -> this.formatted
+      "relative" -> this.relative
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -252,6 +339,23 @@ public data class MolecularSequence(
     /** Changes in sequence from the starting sequence. */
     public val edit: List<Edit> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "MolecularSequence.relative"
+
+    override fun elementNames(): List<kotlin.String> = molecularSequenceRelativeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "coordinateSystem" -> this.coordinateSystem
+        "ordinalPosition" -> this.ordinalPosition
+        "sequenceRange" -> this.sequenceRange
+        "startingSequence" -> this.startingSequence
+        "edit" -> this.edit
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(coordinateSystem.toBuilder())
       builder.id = id
@@ -347,6 +451,26 @@ public data class MolecularSequence(
        */
       public val strand: Enumeration<StrandType>? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MolecularSequence.relative.startingSequence"
+
+      override fun elementNames(): List<kotlin.String> =
+        molecularSequenceRelativeStartingSequenceElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "genomeAssembly" -> this.genomeAssembly
+          "chromosome" -> this.chromosome
+          "sequence" -> this.sequence
+          "windowStart" -> this.windowStart
+          "windowEnd" -> this.windowEnd
+          "orientation" -> this.orientation
+          "strand" -> this.strand
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -561,6 +685,22 @@ public data class MolecularSequence(
        */
       public val replacedSequence: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "MolecularSequence.relative.edit"
+
+      override fun elementNames(): List<kotlin.String> = molecularSequenceRelativeEditElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "start" -> this.start
+          "end" -> this.end
+          "replacementSequence" -> this.replacementSequence
+          "replacedSequence" -> this.replacedSequence
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

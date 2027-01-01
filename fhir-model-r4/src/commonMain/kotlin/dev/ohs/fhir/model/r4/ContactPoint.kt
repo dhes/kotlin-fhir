@@ -24,10 +24,14 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.ContactPointSerializer
 import dev.ohs.fhir.model.r4.terminologies.ContactPointSystem
 import dev.ohs.fhir.model.r4.terminologies.ContactPointUse
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val contactPointElementNames: List<kotlin.String> =
+  listOf("id", "extension", "system", "value", "use", "rank", "period")
 
 /**
  * Base StructureDefinition for ContactPoint Type: Details for all kinds of technology mediated
@@ -84,6 +88,22 @@ public data class ContactPoint(
   /** Time period when the contact point was/is in use. */
   public val period: Period? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "ContactPoint"
+
+  override fun elementNames(): List<kotlin.String> = contactPointElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "system" -> this.system
+      "value" -> this.`value`
+      "use" -> this.use
+      "rank" -> this.rank
+      "period" -> this.period
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

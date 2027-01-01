@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.CountSerializer
 import dev.ohs.fhir.model.r5.terminologies.QuantityComparator
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val countElementNames: List<kotlin.String> =
+  listOf("id", "extension", "value", "comparator", "unit", "system", "code")
 
 /**
  * Count Type: A measured amount (or an amount that can potentially be measured). Note that measured
@@ -79,6 +83,22 @@ public data class Count(
    */
   override val code: Code? = null,
 ) : Quantity() {
+  override fun fhirType(): kotlin.String = "Count"
+
+  override fun elementNames(): List<kotlin.String> = countElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "comparator" -> this.comparator
+      "unit" -> this.unit
+      "system" -> this.system
+      "code" -> this.code
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

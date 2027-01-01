@@ -26,11 +26,50 @@ import dev.ohs.fhir.model.r4.serializers.CoverageCostToBeneficiaryExceptionSeria
 import dev.ohs.fhir.model.r4.serializers.CoverageCostToBeneficiarySerializer
 import dev.ohs.fhir.model.r4.serializers.CoverageSerializer
 import dev.ohs.fhir.model.r4.terminologies.FinancialResourceStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val coverageElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "type",
+    "policyHolder",
+    "subscriber",
+    "subscriberId",
+    "beneficiary",
+    "dependent",
+    "relationship",
+    "period",
+    "payor",
+    "class",
+    "order",
+    "network",
+    "costToBeneficiary",
+    "subrogation",
+    "contract",
+  )
+
+private val coverageClassElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value", "name")
+
+private val coverageCostToBeneficiaryElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value", "exception")
+
+private val coverageCostToBeneficiaryExceptionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "period")
 
 /**
  * Financial instrument which may be used to reimburse or pay for health care products and services.
@@ -238,6 +277,40 @@ public data class Coverage(
   /** The policy(s) which constitute this insurance coverage. */
   public val contract: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Coverage"
+
+  override fun elementNames(): List<kotlin.String> = coverageElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "type" -> this.type
+      "policyHolder" -> this.policyHolder
+      "subscriber" -> this.subscriber
+      "subscriberId" -> this.subscriberId
+      "beneficiary" -> this.beneficiary
+      "dependent" -> this.dependent
+      "relationship" -> this.relationship
+      "period" -> this.period
+      "payor" -> this.payor
+      "class" -> this.`class`
+      "order" -> this.order
+      "network" -> this.network
+      "costToBeneficiary" -> this.costToBeneficiary
+      "subrogation" -> this.subrogation
+      "contract" -> this.contract
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -325,6 +398,21 @@ public data class Coverage(
     /** A short description for the class. */
     public val name: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Coverage.class"
+
+    override fun elementNames(): List<kotlin.String> = coverageClassElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        "name" -> this.name
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(type.toBuilder(), `value`.toBuilder())
       builder.id = id
@@ -465,6 +553,21 @@ public data class Coverage(
      */
     public val exception: List<Exception> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Coverage.costToBeneficiary"
+
+    override fun elementNames(): List<kotlin.String> = coverageCostToBeneficiaryElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        "exception" -> this.exception
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(`value`)
       builder.id = id
@@ -523,6 +626,21 @@ public data class Coverage(
       /** The timeframe during when the exception is in force. */
       public val period: Period? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Coverage.costToBeneficiary.exception"
+
+      override fun elementNames(): List<kotlin.String> =
+        coverageCostToBeneficiaryExceptionElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "period" -> this.period
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(type.toBuilder())
         builder.id = id

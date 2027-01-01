@@ -31,6 +31,8 @@ import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
 
+private val uriElementNames: List<String> = listOf("id", "extension", "value")
+
 /** uri Type: String of characters used to identify a name or a resource */
 @Serializable(with = UriSerializer::class)
 public open class Uri(
@@ -68,6 +70,18 @@ public open class Uri(
     result = 31 * result + (value?.hashCode() ?: 0)
     return result
   }
+
+  override fun fhirType(): String = "uri"
+
+  override fun elementNames(): List<String> = uriElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
 
   open override fun toBuilder(): Builder {
     val builder = Builder()

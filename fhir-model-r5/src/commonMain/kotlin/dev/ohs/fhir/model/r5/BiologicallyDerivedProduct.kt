@@ -24,11 +24,43 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.BiologicallyDerivedProductCollectionSerializer
 import dev.ohs.fhir.model.r5.serializers.BiologicallyDerivedProductPropertySerializer
 import dev.ohs.fhir.model.r5.serializers.BiologicallyDerivedProductSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val biologicallyDerivedProductElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "productCategory",
+    "productCode",
+    "parent",
+    "request",
+    "identifier",
+    "biologicalSourceEvent",
+    "processingFacility",
+    "division",
+    "productStatus",
+    "expirationDate",
+    "collection",
+    "storageTempRequirements",
+    "property",
+  )
+
+private val biologicallyDerivedProductCollectionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "collector", "source", "collected")
+
+private val biologicallyDerivedProductPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
 
 /**
  * A biological material originating from a biological entity intended to be transplanted or infused
@@ -208,6 +240,36 @@ public data class BiologicallyDerivedProduct(
    */
   public val `property`: List<Property> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct"
+
+  override fun elementNames(): List<kotlin.String> = biologicallyDerivedProductElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "productCategory" -> this.productCategory
+      "productCode" -> this.productCode
+      "parent" -> this.parent
+      "request" -> this.request
+      "identifier" -> this.identifier
+      "biologicalSourceEvent" -> this.biologicalSourceEvent
+      "processingFacility" -> this.processingFacility
+      "division" -> this.division
+      "productStatus" -> this.productStatus
+      "expirationDate" -> this.expirationDate
+      "collection" -> this.collection
+      "storageTempRequirements" -> this.storageTempRequirements
+      "property" -> this.`property`
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -284,6 +346,22 @@ public data class BiologicallyDerivedProduct(
     /** Time of product collection. */
     public val collected: Collected? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.collection"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductCollectionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "collector" -> this.collector
+        "source" -> this.source
+        "collected" -> this.collected
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -437,6 +515,21 @@ public data class BiologicallyDerivedProduct(
      */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "BiologicallyDerivedProduct.property"
+
+    override fun elementNames(): List<kotlin.String> =
+      biologicallyDerivedProductPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(

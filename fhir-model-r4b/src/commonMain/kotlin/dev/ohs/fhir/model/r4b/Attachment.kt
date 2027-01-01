@@ -23,10 +23,25 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.AttachmentSerializer
 import dev.ohs.fhir.model.r4b.terminologies.CommonLanguages
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val attachmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "contentType",
+    "language",
+    "data",
+    "url",
+    "size",
+    "hash",
+    "title",
+    "creation",
+  )
 
 /**
  * Base StructureDefinition for Attachment Type: For referring to data content defined in other
@@ -99,6 +114,25 @@ public data class Attachment(
   /** The date that the attachment was first created. */
   public val creation: DateTime? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Attachment"
+
+  override fun elementNames(): List<kotlin.String> = attachmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "contentType" -> this.contentType
+      "language" -> this.language
+      "data" -> this.`data`
+      "url" -> this.url
+      "size" -> this.size
+      "hash" -> this.hash
+      "title" -> this.title
+      "creation" -> this.creation
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

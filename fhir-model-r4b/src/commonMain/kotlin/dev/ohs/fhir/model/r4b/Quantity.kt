@@ -31,6 +31,9 @@ import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
 
+private val quantityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "value", "comparator", "unit", "system", "code")
+
 /**
  * Base StructureDefinition for Quantity Type: A measured amount (or an amount that can potentially
  * be measured). Note that measured amounts include amounts that are not precisely quantified,
@@ -106,6 +109,22 @@ public open class Quantity(
     result = 31 * result + (code?.hashCode() ?: 0)
     return result
   }
+
+  override fun fhirType(): kotlin.String = "Quantity"
+
+  override fun elementNames(): List<kotlin.String> = quantityElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      "comparator" -> this.comparator
+      "unit" -> this.unit
+      "system" -> this.system
+      "code" -> this.code
+      else -> null
+    }
 
   open override fun toBuilder(): Builder {
     val builder = Builder()

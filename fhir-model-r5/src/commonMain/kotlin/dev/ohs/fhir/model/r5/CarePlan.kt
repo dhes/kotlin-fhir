@@ -25,11 +25,57 @@ import dev.ohs.fhir.model.r5.serializers.CarePlanActivitySerializer
 import dev.ohs.fhir.model.r5.serializers.CarePlanSerializer
 import dev.ohs.fhir.model.r5.terminologies.CarePlanIntent
 import dev.ohs.fhir.model.r5.terminologies.RequestStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val carePlanElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "basedOn",
+    "replaces",
+    "partOf",
+    "status",
+    "intent",
+    "category",
+    "title",
+    "description",
+    "subject",
+    "encounter",
+    "period",
+    "created",
+    "custodian",
+    "contributor",
+    "careTeam",
+    "addresses",
+    "supportingInfo",
+    "goal",
+    "activity",
+    "note",
+  )
+
+private val carePlanActivityElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "performedActivity",
+    "progress",
+    "plannedActivityReference",
+  )
 
 /**
  * Describes the intention of how one or more practitioners intend to deliver care for a particular
@@ -300,6 +346,46 @@ public data class CarePlan(
   /** General notes about the care plan not covered elsewhere. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "CarePlan"
+
+  override fun elementNames(): List<kotlin.String> = carePlanElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "basedOn" -> this.basedOn
+      "replaces" -> this.replaces
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "intent" -> this.intent
+      "category" -> this.category
+      "title" -> this.title
+      "description" -> this.description
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "period" -> this.period
+      "created" -> this.created
+      "custodian" -> this.custodian
+      "contributor" -> this.contributor
+      "careTeam" -> this.careTeam
+      "addresses" -> this.addresses
+      "supportingInfo" -> this.supportingInfo
+      "goal" -> this.goal
+      "activity" -> this.activity
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -418,6 +504,21 @@ public data class CarePlan(
      */
     public val plannedActivityReference: Reference? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "CarePlan.activity"
+
+    override fun elementNames(): List<kotlin.String> = carePlanActivityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "performedActivity" -> this.performedActivity
+        "progress" -> this.progress
+        "plannedActivityReference" -> this.plannedActivityReference
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

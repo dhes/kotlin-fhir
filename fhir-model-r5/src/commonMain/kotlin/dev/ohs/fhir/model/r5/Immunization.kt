@@ -27,11 +27,73 @@ import dev.ohs.fhir.model.r5.serializers.ImmunizationProtocolAppliedSerializer
 import dev.ohs.fhir.model.r5.serializers.ImmunizationReactionSerializer
 import dev.ohs.fhir.model.r5.serializers.ImmunizationSerializer
 import dev.ohs.fhir.model.r5.terminologies.ImmunizationStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val immunizationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "status",
+    "statusReason",
+    "vaccineCode",
+    "administeredProduct",
+    "manufacturer",
+    "lotNumber",
+    "expirationDate",
+    "patient",
+    "encounter",
+    "supportingInformation",
+    "occurrence",
+    "primarySource",
+    "informationSource",
+    "location",
+    "site",
+    "route",
+    "doseQuantity",
+    "performer",
+    "note",
+    "reason",
+    "isSubpotent",
+    "subpotentReason",
+    "programEligibility",
+    "fundingSource",
+    "reaction",
+    "protocolApplied",
+  )
+
+private val immunizationPerformerElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "function", "actor")
+
+private val immunizationProgramEligibilityElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "program", "programStatus")
+
+private val immunizationReactionElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "date", "manifestation", "reported")
+
+private val immunizationProtocolAppliedElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "series",
+    "authority",
+    "targetDisease",
+    "doseNumber",
+    "seriesDoses",
+  )
 
 /**
  * Describes the event of a patient being administered a vaccine or a record of an immunization as
@@ -283,6 +345,51 @@ public data class Immunization(
    */
   public val protocolApplied: List<ProtocolApplied> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Immunization"
+
+  override fun elementNames(): List<kotlin.String> = immunizationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "vaccineCode" -> this.vaccineCode
+      "administeredProduct" -> this.administeredProduct
+      "manufacturer" -> this.manufacturer
+      "lotNumber" -> this.lotNumber
+      "expirationDate" -> this.expirationDate
+      "patient" -> this.patient
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "occurrence" -> this.occurrence
+      "primarySource" -> this.primarySource
+      "informationSource" -> this.informationSource
+      "location" -> this.location
+      "site" -> this.site
+      "route" -> this.route
+      "doseQuantity" -> this.doseQuantity
+      "performer" -> this.performer
+      "note" -> this.note
+      "reason" -> this.reason
+      "isSubpotent" -> this.isSubpotent
+      "subpotentReason" -> this.subpotentReason
+      "programEligibility" -> this.programEligibility
+      "fundingSource" -> this.fundingSource
+      "reaction" -> this.reaction
+      "protocolApplied" -> this.protocolApplied
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -375,6 +482,20 @@ public data class Immunization(
      */
     public val actor: Reference,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Immunization.performer"
+
+    override fun elementNames(): List<kotlin.String> = immunizationPerformerElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "function" -> this.function
+        "actor" -> this.actor
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(actor.toBuilder())
       builder.id = id
@@ -493,6 +614,20 @@ public data class Immunization(
     /** Indicates the patient's eligility status for for a specific payment program. */
     public val programStatus: CodeableConcept,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Immunization.programEligibility"
+
+    override fun elementNames(): List<kotlin.String> = immunizationProgramEligibilityElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "program" -> this.program
+        "programStatus" -> this.programStatus
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(program.toBuilder(), programStatus.toBuilder())
       builder.id = id
@@ -605,6 +740,21 @@ public data class Immunization(
     /** Self-reported indicator. */
     public val reported: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Immunization.reaction"
+
+    override fun elementNames(): List<kotlin.String> = immunizationReactionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "date" -> this.date
+        "manifestation" -> this.manifestation
+        "reported" -> this.reported
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -744,6 +894,23 @@ public data class Immunization(
      */
     public val seriesDoses: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Immunization.protocolApplied"
+
+    override fun elementNames(): List<kotlin.String> = immunizationProtocolAppliedElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "series" -> this.series
+        "authority" -> this.authority
+        "targetDisease" -> this.targetDisease
+        "doseNumber" -> this.doseNumber
+        "seriesDoses" -> this.seriesDoses
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(doseNumber.toBuilder())
       builder.id = id

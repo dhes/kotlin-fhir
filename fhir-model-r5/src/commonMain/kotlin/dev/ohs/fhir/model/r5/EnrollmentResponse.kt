@@ -24,11 +24,32 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.EnrollmentResponseSerializer
 import dev.ohs.fhir.model.r5.terminologies.EnrollmentOutcome
 import dev.ohs.fhir.model.r5.terminologies.FinancialResourceStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val enrollmentResponseElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "request",
+    "outcome",
+    "disposition",
+    "created",
+    "organization",
+    "requestProvider",
+  )
 
 /**
  * This resource provides enrollment and plan details from the processing of an EnrollmentRequest
@@ -157,6 +178,31 @@ public data class EnrollmentResponse(
   /** The practitioner who is responsible for the services rendered to the patient. */
   public val requestProvider: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "EnrollmentResponse"
+
+  override fun elementNames(): List<kotlin.String> = enrollmentResponseElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "request" -> this.request
+      "outcome" -> this.outcome
+      "disposition" -> this.disposition
+      "created" -> this.created
+      "organization" -> this.organization
+      "requestProvider" -> this.requestProvider
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

@@ -27,11 +27,55 @@ import dev.ohs.fhir.model.r4b.serializers.NutritionProductNutrientSerializer
 import dev.ohs.fhir.model.r4b.serializers.NutritionProductProductCharacteristicSerializer
 import dev.ohs.fhir.model.r4b.serializers.NutritionProductSerializer
 import dev.ohs.fhir.model.r4b.terminologies.NutritionProductStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val nutritionProductElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "status",
+    "category",
+    "code",
+    "manufacturer",
+    "nutrient",
+    "ingredient",
+    "knownAllergen",
+    "productCharacteristic",
+    "instance",
+    "note",
+  )
+
+private val nutritionProductNutrientElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item", "amount")
+
+private val nutritionProductIngredientElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "item", "amount")
+
+private val nutritionProductProductCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "value")
+
+private val nutritionProductInstanceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "quantity",
+    "identifier",
+    "lotNumber",
+    "expiry",
+    "useBy",
+  )
 
 /** A food or fluid product that is consumed by patients. */
 @Serializable(with = NutritionProductSerializer::class)
@@ -177,6 +221,33 @@ public data class NutritionProduct(
   /** Comments made about the product. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "NutritionProduct"
+
+  override fun elementNames(): List<kotlin.String> = nutritionProductElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "status" -> this.status
+      "category" -> this.category
+      "code" -> this.code
+      "manufacturer" -> this.manufacturer
+      "nutrient" -> this.nutrient
+      "ingredient" -> this.ingredient
+      "knownAllergen" -> this.knownAllergen
+      "productCharacteristic" -> this.productCharacteristic
+      "instance" -> this.instance
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -246,6 +317,20 @@ public data class NutritionProduct(
      */
     public val amount: List<Ratio> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionProduct.nutrient"
+
+    override fun elementNames(): List<kotlin.String> = nutritionProductNutrientElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -361,6 +446,20 @@ public data class NutritionProduct(
     /** The amount of ingredient that is in the product. */
     public val amount: List<Ratio> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionProduct.ingredient"
+
+    override fun elementNames(): List<kotlin.String> = nutritionProductIngredientElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "item" -> this.item
+        "amount" -> this.amount
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(item.toBuilder())
       builder.id = id
@@ -481,6 +580,21 @@ public data class NutritionProduct(
      */
     public val `value`: Value,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionProduct.productCharacteristic"
+
+    override fun elementNames(): List<kotlin.String> =
+      nutritionProductProductCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -669,6 +783,23 @@ public data class NutritionProduct(
      */
     public val useBy: DateTime? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "NutritionProduct.instance"
+
+    override fun elementNames(): List<kotlin.String> = nutritionProductInstanceElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "quantity" -> this.quantity
+        "identifier" -> this.identifier
+        "lotNumber" -> this.lotNumber
+        "expiry" -> this.expiry
+        "useBy" -> this.useBy
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

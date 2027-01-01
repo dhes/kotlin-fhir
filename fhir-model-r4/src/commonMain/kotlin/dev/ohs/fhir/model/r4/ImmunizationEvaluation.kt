@@ -23,11 +23,37 @@ package dev.ohs.fhir.model.r4
 
 import dev.ohs.fhir.model.r4.serializers.ImmunizationEvaluationSerializer
 import dev.ohs.fhir.model.r4.terminologies.ImmunizationEvaluationStatusCodes
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val immunizationEvaluationElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "patient",
+    "date",
+    "authority",
+    "targetDisease",
+    "immunizationEvent",
+    "doseStatus",
+    "doseStatusReason",
+    "description",
+    "series",
+    "doseNumber",
+    "seriesDoses",
+  )
 
 /**
  * Describes a comparison of an immunization event against published recommendations to determine if
@@ -175,6 +201,36 @@ public data class ImmunizationEvaluation(
    */
   public val seriesDoses: SeriesDoses? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ImmunizationEvaluation"
+
+  override fun elementNames(): List<kotlin.String> = immunizationEvaluationElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "patient" -> this.patient
+      "date" -> this.date
+      "authority" -> this.authority
+      "targetDisease" -> this.targetDisease
+      "immunizationEvent" -> this.immunizationEvent
+      "doseStatus" -> this.doseStatus
+      "doseStatusReason" -> this.doseStatusReason
+      "description" -> this.description
+      "series" -> this.series
+      "doseNumber" -> this.doseNumber
+      "seriesDoses" -> this.seriesDoses
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

@@ -28,11 +28,88 @@ import dev.ohs.fhir.model.r4.serializers.RiskEvidenceSynthesisRiskEstimateSerial
 import dev.ohs.fhir.model.r4.serializers.RiskEvidenceSynthesisSampleSizeSerializer
 import dev.ohs.fhir.model.r4.serializers.RiskEvidenceSynthesisSerializer
 import dev.ohs.fhir.model.r4.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val riskEvidenceSynthesisElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "status",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "note",
+    "useContext",
+    "jurisdiction",
+    "copyright",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "synthesisType",
+    "studyType",
+    "population",
+    "exposure",
+    "outcome",
+    "sampleSize",
+    "riskEstimate",
+    "certainty",
+  )
+
+private val riskEvidenceSynthesisSampleSizeElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "numberOfStudies",
+    "numberOfParticipants",
+  )
+
+private val riskEvidenceSynthesisRiskEstimateElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "description",
+    "type",
+    "value",
+    "unitOfMeasure",
+    "denominatorCount",
+    "numeratorCount",
+    "precisionEstimate",
+  )
+
+private val riskEvidenceSynthesisRiskEstimatePrecisionEstimateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "level", "from", "to")
+
+private val riskEvidenceSynthesisCertaintyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "rating", "note", "certaintySubcomponent")
+
+private val riskEvidenceSynthesisCertaintyCertaintySubcomponentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "rating", "note")
 
 /**
  * The RiskEvidenceSynthesis resource describes the likelihood of an outcome in a population plus
@@ -336,6 +413,54 @@ public data class RiskEvidenceSynthesis(
   /** A description of the certainty of the risk estimate. */
   public val certainty: List<Certainty> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "RiskEvidenceSynthesis"
+
+  override fun elementNames(): List<kotlin.String> = riskEvidenceSynthesisElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "note" -> this.note
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "copyright" -> this.copyright
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "synthesisType" -> this.synthesisType
+      "studyType" -> this.studyType
+      "population" -> this.population
+      "exposure" -> this.exposure
+      "outcome" -> this.outcome
+      "sampleSize" -> this.sampleSize
+      "riskEstimate" -> this.riskEstimate
+      "certainty" -> this.certainty
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -429,6 +554,21 @@ public data class RiskEvidenceSynthesis(
     /** Number of participants included in this evidence synthesis. */
     public val numberOfParticipants: Integer? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RiskEvidenceSynthesis.sampleSize"
+
+    override fun elementNames(): List<kotlin.String> = riskEvidenceSynthesisSampleSizeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "numberOfStudies" -> this.numberOfStudies
+        "numberOfParticipants" -> this.numberOfParticipants
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -557,6 +697,25 @@ public data class RiskEvidenceSynthesis(
     /** A description of the precision of the estimate for the effect. */
     public val precisionEstimate: List<PrecisionEstimate> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RiskEvidenceSynthesis.riskEstimate"
+
+    override fun elementNames(): List<kotlin.String> = riskEvidenceSynthesisRiskEstimateElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "description" -> this.description
+        "type" -> this.type
+        "value" -> this.`value`
+        "unitOfMeasure" -> this.unitOfMeasure
+        "denominatorCount" -> this.denominatorCount
+        "numeratorCount" -> this.numeratorCount
+        "precisionEstimate" -> this.precisionEstimate
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -621,6 +780,24 @@ public data class RiskEvidenceSynthesis(
       /** Upper bound of confidence interval. */
       public val to: Decimal? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "RiskEvidenceSynthesis.riskEstimate.precisionEstimate"
+
+      override fun elementNames(): List<kotlin.String> =
+        riskEvidenceSynthesisRiskEstimatePrecisionEstimateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "level" -> this.level
+          "from" -> this.from
+          "to" -> this.to
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -824,6 +1001,21 @@ public data class RiskEvidenceSynthesis(
     /** A description of a component of the overall certainty. */
     public val certaintySubcomponent: List<CertaintySubcomponent> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RiskEvidenceSynthesis.certainty"
+
+    override fun elementNames(): List<kotlin.String> = riskEvidenceSynthesisCertaintyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "rating" -> this.rating
+        "note" -> this.note
+        "certaintySubcomponent" -> this.certaintySubcomponent
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -882,6 +1074,23 @@ public data class RiskEvidenceSynthesis(
       /** A human-readable string to clarify or explain concepts about the resource. */
       public val note: List<Annotation> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String =
+        "RiskEvidenceSynthesis.certainty.certaintySubcomponent"
+
+      override fun elementNames(): List<kotlin.String> =
+        riskEvidenceSynthesisCertaintyCertaintySubcomponentElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "type" -> this.type
+          "rating" -> this.rating
+          "note" -> this.note
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

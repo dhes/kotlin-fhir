@@ -24,11 +24,53 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.RiskAssessmentPredictionSerializer
 import dev.ohs.fhir.model.r5.serializers.RiskAssessmentSerializer
 import dev.ohs.fhir.model.r5.terminologies.ObservationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val riskAssessmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "parent",
+    "status",
+    "method",
+    "code",
+    "subject",
+    "encounter",
+    "occurrence",
+    "condition",
+    "performer",
+    "reason",
+    "basis",
+    "prediction",
+    "mitigation",
+    "note",
+  )
+
+private val riskAssessmentPredictionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "outcome",
+    "probability",
+    "qualitativeRisk",
+    "relativeRisk",
+    "when",
+    "rationale",
+  )
 
 /**
  * An assessment of the likely outcome(s) for a patient or other subject as well as the likelihood
@@ -181,6 +223,39 @@ public data class RiskAssessment(
   /** Additional comments about the risk assessment. */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "RiskAssessment"
+
+  override fun elementNames(): List<kotlin.String> = riskAssessmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "parent" -> this.parent
+      "status" -> this.status
+      "method" -> this.method
+      "code" -> this.code
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "occurrence" -> this.occurrence
+      "condition" -> this.condition
+      "performer" -> this.performer
+      "reason" -> this.reason
+      "basis" -> this.basis
+      "prediction" -> this.prediction
+      "mitigation" -> this.mitigation
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -285,6 +360,24 @@ public data class RiskAssessment(
     /** Additional information explaining the basis for the prediction. */
     public val rationale: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "RiskAssessment.prediction"
+
+    override fun elementNames(): List<kotlin.String> = riskAssessmentPredictionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "outcome" -> this.outcome
+        "probability" -> this.probability
+        "qualitativeRisk" -> this.qualitativeRisk
+        "relativeRisk" -> this.relativeRisk
+        "when" -> this.`when`
+        "rationale" -> this.rationale
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

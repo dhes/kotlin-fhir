@@ -23,11 +23,35 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.SlotSerializer
 import dev.ohs.fhir.model.r4b.terminologies.SlotStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val slotElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "serviceCategory",
+    "serviceType",
+    "specialty",
+    "appointmentType",
+    "schedule",
+    "status",
+    "start",
+    "end",
+    "overbooked",
+    "comment",
+  )
 
 /** A slot of time on a schedule that may be available for booking appointments. */
 @Serializable(with = SlotSerializer::class)
@@ -164,6 +188,34 @@ public data class Slot(
    */
   public val comment: String? = null,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Slot"
+
+  override fun elementNames(): List<kotlin.String> = slotElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "serviceCategory" -> this.serviceCategory
+      "serviceType" -> this.serviceType
+      "specialty" -> this.specialty
+      "appointmentType" -> this.appointmentType
+      "schedule" -> this.schedule
+      "status" -> this.status
+      "start" -> this.start
+      "end" -> this.end
+      "overbooked" -> this.overbooked
+      "comment" -> this.comment
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

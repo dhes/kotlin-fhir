@@ -25,12 +25,43 @@ import dev.ohs.fhir.model.r4b.serializers.SupplyRequestParameterSerializer
 import dev.ohs.fhir.model.r4b.serializers.SupplyRequestSerializer
 import dev.ohs.fhir.model.r4b.terminologies.RequestPriority
 import dev.ohs.fhir.model.r4b.terminologies.SupplyRequestStatus
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val supplyRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "category",
+    "priority",
+    "item",
+    "quantity",
+    "parameter",
+    "occurrence",
+    "authoredOn",
+    "requester",
+    "supplier",
+    "reasonCode",
+    "reasonReference",
+    "deliverFrom",
+    "deliverTo",
+  )
+
+private val supplyRequestParameterElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
 
 /** A record of a request for a medication, substance or device used in the healthcare setting. */
 @Serializable(with = SupplyRequestSerializer::class)
@@ -181,6 +212,38 @@ public data class SupplyRequest(
   /** Where the supply is destined to go. */
   public val deliverTo: Reference? = null,
 ) : DomainResource() {
+  override fun fhirType(): String = "SupplyRequest"
+
+  override fun elementNames(): List<String> = supplyRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "category" -> this.category
+      "priority" -> this.priority
+      "item" -> this.item
+      "quantity" -> this.quantity
+      "parameter" -> this.parameter
+      "occurrence" -> this.occurrence
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "supplier" -> this.supplier
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "deliverFrom" -> this.deliverFrom
+      "deliverTo" -> this.deliverTo
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -260,6 +323,20 @@ public data class SupplyRequest(
      */
     public val `value`: Value? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "SupplyRequest.parameter"
+
+    override fun elementNames(): List<String> = supplyRequestParameterElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "value" -> this.`value`
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id

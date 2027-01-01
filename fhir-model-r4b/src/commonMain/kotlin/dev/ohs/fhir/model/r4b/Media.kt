@@ -23,11 +23,46 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.MediaSerializer
 import dev.ohs.fhir.model.r4b.terminologies.EventStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val mediaElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "partOf",
+    "status",
+    "type",
+    "modality",
+    "view",
+    "subject",
+    "encounter",
+    "created",
+    "issued",
+    "operator",
+    "reasonCode",
+    "bodySite",
+    "deviceName",
+    "device",
+    "height",
+    "width",
+    "frames",
+    "duration",
+    "content",
+    "note",
+  )
 
 /**
  * A photo, video, or audio recording acquired or used in healthcare. The actual content may be
@@ -258,6 +293,45 @@ public data class Media(
    */
   public val note: List<Annotation> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Media"
+
+  override fun elementNames(): List<kotlin.String> = mediaElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "partOf" -> this.partOf
+      "status" -> this.status
+      "type" -> this.type
+      "modality" -> this.modality
+      "view" -> this.view
+      "subject" -> this.subject
+      "encounter" -> this.encounter
+      "created" -> this.created
+      "issued" -> this.issued
+      "operator" -> this.`operator`
+      "reasonCode" -> this.reasonCode
+      "bodySite" -> this.bodySite
+      "deviceName" -> this.deviceName
+      "device" -> this.device
+      "height" -> this.height
+      "width" -> this.width
+      "frames" -> this.frames
+      "duration" -> this.duration
+      "content" -> this.content
+      "note" -> this.note
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(

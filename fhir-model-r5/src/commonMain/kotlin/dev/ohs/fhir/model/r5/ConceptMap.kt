@@ -35,11 +35,101 @@ import dev.ohs.fhir.model.r5.terminologies.ConceptMapGroupUnmappedMode
 import dev.ohs.fhir.model.r5.terminologies.ConceptMapPropertyType
 import dev.ohs.fhir.model.r5.terminologies.ConceptMapRelationship
 import dev.ohs.fhir.model.r5.terminologies.PublicationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val conceptMapElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "versionAlgorithm",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "copyrightLabel",
+    "approvalDate",
+    "lastReviewDate",
+    "effectivePeriod",
+    "topic",
+    "author",
+    "editor",
+    "reviewer",
+    "endorser",
+    "relatedArtifact",
+    "property",
+    "additionalAttribute",
+    "sourceScope",
+    "targetScope",
+    "group",
+  )
+
+private val conceptMapPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "uri", "description", "type", "system")
+
+private val conceptMapAdditionalAttributeElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "uri", "description", "type")
+
+private val conceptMapGroupElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "source", "target", "element", "unmapped")
+
+private val conceptMapGroupElementElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "display", "valueSet", "noMap", "target")
+
+private val conceptMapGroupElementTargetElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "display",
+    "valueSet",
+    "relationship",
+    "comment",
+    "property",
+    "dependsOn",
+    "product",
+  )
+
+private val conceptMapGroupElementTargetPropertyElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value")
+
+private val conceptMapGroupElementTargetDependsOnElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "attribute", "value", "valueSet")
+
+private val conceptMapGroupUnmappedElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "mode",
+    "code",
+    "display",
+    "valueSet",
+    "relationship",
+    "otherMap",
+  )
 
 /**
  * A statement of relationships from one set of concepts to one or more other concepts - either
@@ -441,6 +531,54 @@ public data class ConceptMap(
   /** A group of mappings that all have the same source and target system. */
   public val group: List<Group> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "ConceptMap"
+
+  override fun elementNames(): List<kotlin.String> = conceptMapElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "versionAlgorithm" -> this.versionAlgorithm
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "copyrightLabel" -> this.copyrightLabel
+      "approvalDate" -> this.approvalDate
+      "lastReviewDate" -> this.lastReviewDate
+      "effectivePeriod" -> this.effectivePeriod
+      "topic" -> this.topic
+      "author" -> this.author
+      "editor" -> this.editor
+      "reviewer" -> this.reviewer
+      "endorser" -> this.endorser
+      "relatedArtifact" -> this.relatedArtifact
+      "property" -> this.`property`
+      "additionalAttribute" -> this.additionalAttribute
+      "sourceScope" -> this.sourceScope
+      "targetScope" -> this.targetScope
+      "group" -> this.group
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(status)
     builder.id = id
@@ -544,6 +682,23 @@ public data class ConceptMap(
      */
     public val system: Canonical? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConceptMap.property"
+
+    override fun elementNames(): List<kotlin.String> = conceptMapPropertyElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "uri" -> this.uri
+        "description" -> this.description
+        "type" -> this.type
+        "system" -> this.system
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -705,6 +860,22 @@ public data class ConceptMap(
      */
     public val type: Enumeration<ConceptMapAttributeType>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConceptMap.additionalAttribute"
+
+    override fun elementNames(): List<kotlin.String> = conceptMapAdditionalAttributeElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "uri" -> this.uri
+        "description" -> this.description
+        "type" -> this.type
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -876,6 +1047,22 @@ public data class ConceptMap(
      */
     public val unmapped: Unmapped? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "ConceptMap.group"
+
+    override fun elementNames(): List<kotlin.String> = conceptMapGroupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "source" -> this.source
+        "target" -> this.target
+        "element" -> this.element
+        "unmapped" -> this.unmapped
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(element.toBuilderList())
       builder.id = id
@@ -960,6 +1147,23 @@ public data class ConceptMap(
        */
       public val target: List<Target> = listOf(),
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ConceptMap.group.element"
+
+      override fun elementNames(): List<kotlin.String> = conceptMapGroupElementElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "code" -> this.code
+          "display" -> this.display
+          "valueSet" -> this.valueSet
+          "noMap" -> this.noMap
+          "target" -> this.target
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -1058,6 +1262,26 @@ public data class ConceptMap(
          */
         public val product: List<DependsOn> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "ConceptMap.group.element.target"
+
+        override fun elementNames(): List<kotlin.String> = conceptMapGroupElementTargetElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "code" -> this.code
+            "display" -> this.display
+            "valueSet" -> this.valueSet
+            "relationship" -> this.relationship
+            "comment" -> this.comment
+            "property" -> this.`property`
+            "dependsOn" -> this.dependsOn
+            "product" -> this.product
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(relationship)
           builder.id = id
@@ -1121,6 +1345,21 @@ public data class ConceptMap(
            */
           public val `value`: Value,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "ConceptMap.group.element.target.property"
+
+          override fun elementNames(): List<kotlin.String> =
+            conceptMapGroupElementTargetPropertyElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "code" -> this.code
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder =
               Builder(
@@ -1301,6 +1540,22 @@ public data class ConceptMap(
           /** This mapping applies if the data element value is a code from this value set. */
           public val valueSet: Canonical? = null,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "ConceptMap.group.element.target.dependsOn"
+
+          override fun elementNames(): List<kotlin.String> =
+            conceptMapGroupElementTargetDependsOnElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "attribute" -> this.attribute
+              "value" -> this.`value`
+              "valueSet" -> this.valueSet
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(attribute.toBuilder())
             builder.id = id
@@ -1704,6 +1959,24 @@ public data class ConceptMap(
        */
       public val otherMap: Canonical? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "ConceptMap.group.unmapped"
+
+      override fun elementNames(): List<kotlin.String> = conceptMapGroupUnmappedElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "mode" -> this.mode
+          "code" -> this.code
+          "display" -> this.display
+          "valueSet" -> this.valueSet
+          "relationship" -> this.relationship
+          "otherMap" -> this.otherMap
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(mode)
         builder.id = id

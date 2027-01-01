@@ -28,12 +28,80 @@ import dev.ohs.fhir.model.r5.serializers.MedicationRequestSubstitutionSerializer
 import dev.ohs.fhir.model.r5.terminologies.MedicationRequestIntent
 import dev.ohs.fhir.model.r5.terminologies.MedicationrequestStatus
 import dev.ohs.fhir.model.r5.terminologies.RequestPriority
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val medicationRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "basedOn",
+    "priorPrescription",
+    "groupIdentifier",
+    "status",
+    "statusReason",
+    "statusChanged",
+    "intent",
+    "category",
+    "priority",
+    "doNotPerform",
+    "medication",
+    "subject",
+    "informationSource",
+    "encounter",
+    "supportingInformation",
+    "authoredOn",
+    "requester",
+    "reported",
+    "performerType",
+    "performer",
+    "device",
+    "recorder",
+    "reason",
+    "courseOfTherapyType",
+    "insurance",
+    "note",
+    "renderedDosageInstruction",
+    "effectiveDosePeriod",
+    "dosageInstruction",
+    "dispenseRequest",
+    "substitution",
+    "eventHistory",
+  )
+
+private val medicationRequestDispenseRequestElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "initialFill",
+    "dispenseInterval",
+    "validityPeriod",
+    "numberOfRepeatsAllowed",
+    "quantity",
+    "expectedSupplyDuration",
+    "dispenser",
+    "dispenserInstruction",
+    "doseAdministrationAid",
+  )
+
+private val medicationRequestDispenseRequestInitialFillElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "quantity", "duration")
+
+private val medicationRequestSubstitutionElementNames: List<String> =
+  listOf("id", "extension", "modifierExtension", "allowed", "reason")
 
 /**
  * An order or request for both supply of the medication and the instructions for administration of
@@ -398,6 +466,56 @@ public data class MedicationRequest(
    */
   public val eventHistory: List<Reference> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "MedicationRequest"
+
+  override fun elementNames(): List<String> = medicationRequestElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "basedOn" -> this.basedOn
+      "priorPrescription" -> this.priorPrescription
+      "groupIdentifier" -> this.groupIdentifier
+      "status" -> this.status
+      "statusReason" -> this.statusReason
+      "statusChanged" -> this.statusChanged
+      "intent" -> this.intent
+      "category" -> this.category
+      "priority" -> this.priority
+      "doNotPerform" -> this.doNotPerform
+      "medication" -> this.medication
+      "subject" -> this.subject
+      "informationSource" -> this.informationSource
+      "encounter" -> this.encounter
+      "supportingInformation" -> this.supportingInformation
+      "authoredOn" -> this.authoredOn
+      "requester" -> this.requester
+      "reported" -> this.reported
+      "performerType" -> this.performerType
+      "performer" -> this.performer
+      "device" -> this.device
+      "recorder" -> this.recorder
+      "reason" -> this.reason
+      "courseOfTherapyType" -> this.courseOfTherapyType
+      "insurance" -> this.insurance
+      "note" -> this.note
+      "renderedDosageInstruction" -> this.renderedDosageInstruction
+      "effectiveDosePeriod" -> this.effectiveDosePeriod
+      "dosageInstruction" -> this.dosageInstruction
+      "dispenseRequest" -> this.dispenseRequest
+      "substitution" -> this.substitution
+      "eventHistory" -> this.eventHistory
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -549,6 +667,27 @@ public data class MedicationRequest(
      */
     public val doseAdministrationAid: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicationRequest.dispenseRequest"
+
+    override fun elementNames(): List<String> = medicationRequestDispenseRequestElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "initialFill" -> this.initialFill
+        "dispenseInterval" -> this.dispenseInterval
+        "validityPeriod" -> this.validityPeriod
+        "numberOfRepeatsAllowed" -> this.numberOfRepeatsAllowed
+        "quantity" -> this.quantity
+        "expectedSupplyDuration" -> this.expectedSupplyDuration
+        "dispenser" -> this.dispenser
+        "dispenserInstruction" -> this.dispenserInstruction
+        "doseAdministrationAid" -> this.doseAdministrationAid
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -611,6 +750,21 @@ public data class MedicationRequest(
       /** The length of time that the first dispense is expected to last. */
       public val duration: Duration? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): String = "MedicationRequest.dispenseRequest.initialFill"
+
+      override fun elementNames(): List<String> =
+        medicationRequestDispenseRequestInitialFillElementNames
+
+      override fun getElement(name: String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "quantity" -> this.quantity
+          "duration" -> this.duration
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -860,6 +1014,20 @@ public data class MedicationRequest(
      */
     public val reason: CodeableConcept? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "MedicationRequest.substitution"
+
+    override fun elementNames(): List<String> = medicationRequestSubstitutionElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "allowed" -> this.allowed
+        "reason" -> this.reason
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(allowed)
       builder.id = id

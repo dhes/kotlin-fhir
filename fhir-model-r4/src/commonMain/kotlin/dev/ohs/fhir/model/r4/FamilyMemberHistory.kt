@@ -24,11 +24,54 @@ package dev.ohs.fhir.model.r4
 import dev.ohs.fhir.model.r4.serializers.FamilyMemberHistoryConditionSerializer
 import dev.ohs.fhir.model.r4.serializers.FamilyMemberHistorySerializer
 import dev.ohs.fhir.model.r4.terminologies.FamilyHistoryStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val familyMemberHistoryElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "instantiatesCanonical",
+    "instantiatesUri",
+    "status",
+    "dataAbsentReason",
+    "patient",
+    "date",
+    "name",
+    "relationship",
+    "sex",
+    "born",
+    "age",
+    "estimatedAge",
+    "deceased",
+    "reasonCode",
+    "reasonReference",
+    "note",
+    "condition",
+  )
+
+private val familyMemberHistoryConditionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "code",
+    "outcome",
+    "contributedToDeath",
+    "onset",
+    "note",
+  )
 
 /**
  * Significant health conditions for a person related to the patient relevant in the context of care
@@ -235,6 +278,41 @@ public data class FamilyMemberHistory(
    */
   public val condition: List<Condition> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "FamilyMemberHistory"
+
+  override fun elementNames(): List<kotlin.String> = familyMemberHistoryElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "instantiatesCanonical" -> this.instantiatesCanonical
+      "instantiatesUri" -> this.instantiatesUri
+      "status" -> this.status
+      "dataAbsentReason" -> this.dataAbsentReason
+      "patient" -> this.patient
+      "date" -> this.date
+      "name" -> this.name
+      "relationship" -> this.relationship
+      "sex" -> this.sex
+      "born" -> this.born
+      "age" -> this.age
+      "estimatedAge" -> this.estimatedAge
+      "deceased" -> this.deceased
+      "reasonCode" -> this.reasonCode
+      "reasonReference" -> this.reasonReference
+      "note" -> this.note
+      "condition" -> this.condition
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -336,6 +414,23 @@ public data class FamilyMemberHistory(
     /** An area where general notes can be placed about this specific condition. */
     public val note: List<Annotation> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "FamilyMemberHistory.condition"
+
+    override fun elementNames(): List<kotlin.String> = familyMemberHistoryConditionElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "outcome" -> this.outcome
+        "contributedToDeath" -> this.contributedToDeath
+        "onset" -> this.onset
+        "note" -> this.note
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(code.toBuilder())
       builder.id = id

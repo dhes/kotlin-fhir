@@ -23,10 +23,14 @@ package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.RelatedArtifactSerializer
 import dev.ohs.fhir.model.r4b.terminologies.RelatedArtifactType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val relatedArtifactElementNames: List<kotlin.String> =
+  listOf("id", "extension", "type", "label", "display", "citation", "url", "document", "resource")
 
 /**
  * Base StructureDefinition for RelatedArtifact Type: Related artifacts such as additional
@@ -91,6 +95,24 @@ public data class RelatedArtifact(
    */
   public val resource: Canonical? = null,
 ) : Element(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "RelatedArtifact"
+
+  override fun elementNames(): List<kotlin.String> = relatedArtifactElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "type" -> this.type
+      "label" -> this.label
+      "display" -> this.display
+      "citation" -> this.citation
+      "url" -> this.url
+      "document" -> this.document
+      "resource" -> this.resource
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(type)
     builder.id = id

@@ -26,11 +26,41 @@ import dev.ohs.fhir.model.r5.serializers.GroupMemberSerializer
 import dev.ohs.fhir.model.r5.serializers.GroupSerializer
 import dev.ohs.fhir.model.r5.terminologies.GroupMembershipBasis
 import dev.ohs.fhir.model.r5.terminologies.GroupType
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val groupElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "type",
+    "membership",
+    "code",
+    "name",
+    "description",
+    "quantity",
+    "managingEntity",
+    "characteristic",
+    "member",
+  )
+
+private val groupCharacteristicElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "code", "value", "exclude", "period")
+
+private val groupMemberElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "entity", "period", "inactive")
 
 /**
  * Represents a defined collection of entities that may be discussed or acted upon collectively but
@@ -209,6 +239,34 @@ public data class Group(
   /** Identifies the resource instances that are members of the group. */
   public val member: List<Member> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Group"
+
+  override fun elementNames(): List<kotlin.String> = groupElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "type" -> this.type
+      "membership" -> this.membership
+      "code" -> this.code
+      "name" -> this.name
+      "description" -> this.description
+      "quantity" -> this.quantity
+      "managingEntity" -> this.managingEntity
+      "characteristic" -> this.characteristic
+      "member" -> this.member
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -298,6 +356,22 @@ public data class Group(
      */
     public val period: Period? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Group.characteristic"
+
+    override fun elementNames(): List<kotlin.String> = groupCharacteristicElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "code" -> this.code
+        "value" -> this.`value`
+        "exclude" -> this.exclude
+        "period" -> this.period
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -484,6 +558,21 @@ public data class Group(
      */
     public val inactive: Boolean? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Group.member"
+
+    override fun elementNames(): List<kotlin.String> = groupMemberElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "entity" -> this.entity
+        "period" -> this.period
+        "inactive" -> this.inactive
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(entity.toBuilder())
       builder.id = id

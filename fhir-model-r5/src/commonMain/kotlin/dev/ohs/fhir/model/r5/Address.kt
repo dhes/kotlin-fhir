@@ -24,10 +24,27 @@ package dev.ohs.fhir.model.r5
 import dev.ohs.fhir.model.r5.serializers.AddressSerializer
 import dev.ohs.fhir.model.r5.terminologies.AddressType
 import dev.ohs.fhir.model.r5.terminologies.AddressUse
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val addressElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "use",
+    "type",
+    "text",
+    "line",
+    "city",
+    "district",
+    "state",
+    "postalCode",
+    "country",
+    "period",
+  )
 
 /**
  * Address Type: An address expressed using postal conventions (as opposed to GPS or other location
@@ -113,6 +130,27 @@ public data class Address(
   /** Time period when address was/is in use. */
   public val period: Period? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "Address"
+
+  override fun elementNames(): List<kotlin.String> = addressElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "use" -> this.use
+      "type" -> this.type
+      "text" -> this.text
+      "line" -> this.line
+      "city" -> this.city
+      "district" -> this.district
+      "state" -> this.state
+      "postalCode" -> this.postalCode
+      "country" -> this.country
+      "period" -> this.period
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

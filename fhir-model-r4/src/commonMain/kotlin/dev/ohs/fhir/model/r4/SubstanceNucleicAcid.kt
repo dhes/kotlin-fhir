@@ -25,11 +25,58 @@ import dev.ohs.fhir.model.r4.serializers.SubstanceNucleicAcidSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceNucleicAcidSubunitLinkageSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceNucleicAcidSubunitSerializer
 import dev.ohs.fhir.model.r4.serializers.SubstanceNucleicAcidSubunitSugarSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val substanceNucleicAcidElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "sequenceType",
+    "numberOfSubunits",
+    "areaOfHybridisation",
+    "oligoNucleotideType",
+    "subunit",
+  )
+
+private val substanceNucleicAcidSubunitElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "subunit",
+    "sequence",
+    "length",
+    "sequenceAttachment",
+    "fivePrime",
+    "threePrime",
+    "linkage",
+    "sugar",
+  )
+
+private val substanceNucleicAcidSubunitLinkageElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "connectivity",
+    "identifier",
+    "name",
+    "residueSite",
+  )
+
+private val substanceNucleicAcidSubunitSugarElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "identifier", "name", "residueSite")
 
 /**
  * Nucleic acids are defined by three distinct elements: the base, sugar and linkage. Individual
@@ -159,6 +206,28 @@ public data class SubstanceNucleicAcid(
    */
   public val subunit: List<Subunit> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SubstanceNucleicAcid"
+
+  override fun elementNames(): List<kotlin.String> = substanceNucleicAcidElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "sequenceType" -> this.sequenceType
+      "numberOfSubunits" -> this.numberOfSubunits
+      "areaOfHybridisation" -> this.areaOfHybridisation
+      "oligoNucleotideType" -> this.oligoNucleotideType
+      "subunit" -> this.subunit
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -255,6 +324,26 @@ public data class SubstanceNucleicAcid(
     /** 5.3.6.8.1 Sugar ID (Mandatory). */
     public val sugar: List<Sugar> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SubstanceNucleicAcid.subunit"
+
+    override fun elementNames(): List<kotlin.String> = substanceNucleicAcidSubunitElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "subunit" -> this.subunit
+        "sequence" -> this.sequence
+        "length" -> this.length
+        "sequenceAttachment" -> this.sequenceAttachment
+        "fivePrime" -> this.fivePrime
+        "threePrime" -> this.threePrime
+        "linkage" -> this.linkage
+        "sugar" -> this.sugar
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder()
       builder.id = id
@@ -328,6 +417,23 @@ public data class SubstanceNucleicAcid(
       /** Residues shall be captured as described in 5.3.6.8.3. */
       public val residueSite: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceNucleicAcid.subunit.linkage"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceNucleicAcidSubunitLinkageElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "connectivity" -> this.connectivity
+          "identifier" -> this.identifier
+          "name" -> this.name
+          "residueSite" -> this.residueSite
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -464,6 +570,22 @@ public data class SubstanceNucleicAcid(
        */
       public val residueSite: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SubstanceNucleicAcid.subunit.sugar"
+
+      override fun elementNames(): List<kotlin.String> =
+        substanceNucleicAcidSubunitSugarElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "identifier" -> this.identifier
+          "name" -> this.name
+          "residueSite" -> this.residueSite
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

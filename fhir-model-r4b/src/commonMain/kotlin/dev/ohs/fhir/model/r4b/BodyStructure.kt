@@ -22,11 +22,32 @@
 package dev.ohs.fhir.model.r4b
 
 import dev.ohs.fhir.model.r4b.serializers.BodyStructureSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val bodyStructureElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "active",
+    "morphology",
+    "location",
+    "locationQualifier",
+    "description",
+    "image",
+    "patient",
+  )
 
 /**
  * Record details about an anatomical structure. This resource may be used when a coded concept does
@@ -167,6 +188,31 @@ public data class BodyStructure(
   /** The person to which the body site belongs. */
   public val patient: Reference,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "BodyStructure"
+
+  override fun elementNames(): List<kotlin.String> = bodyStructureElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "active" -> this.active
+      "morphology" -> this.morphology
+      "location" -> this.location
+      "locationQualifier" -> this.locationQualifier
+      "description" -> this.description
+      "image" -> this.image
+      "patient" -> this.patient
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder(patient.toBuilder())
     builder.id = id

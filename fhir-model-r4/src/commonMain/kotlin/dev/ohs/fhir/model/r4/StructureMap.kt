@@ -38,11 +38,113 @@ import dev.ohs.fhir.model.r4.terminologies.StructureMapModelMode
 import dev.ohs.fhir.model.r4.terminologies.StructureMapSourceListMode
 import dev.ohs.fhir.model.r4.terminologies.StructureMapTargetListMode
 import dev.ohs.fhir.model.r4.terminologies.StructureMapTransform
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val structureMapElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "url",
+    "identifier",
+    "version",
+    "name",
+    "title",
+    "status",
+    "experimental",
+    "date",
+    "publisher",
+    "contact",
+    "description",
+    "useContext",
+    "jurisdiction",
+    "purpose",
+    "copyright",
+    "structure",
+    "import",
+    "group",
+  )
+
+private val structureMapStructureElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "url", "mode", "alias", "documentation")
+
+private val structureMapGroupElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "name",
+    "extends",
+    "typeMode",
+    "documentation",
+    "input",
+    "rule",
+  )
+
+private val structureMapGroupInputElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "type", "mode", "documentation")
+
+private val structureMapGroupRuleElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "name",
+    "source",
+    "target",
+    "rule",
+    "dependent",
+    "documentation",
+  )
+
+private val structureMapGroupRuleSourceElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "context",
+    "min",
+    "max",
+    "type",
+    "defaultValue",
+    "element",
+    "listMode",
+    "variable",
+    "condition",
+    "check",
+    "logMessage",
+  )
+
+private val structureMapGroupRuleTargetElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "context",
+    "contextType",
+    "element",
+    "variable",
+    "listMode",
+    "listRuleId",
+    "transform",
+    "parameter",
+  )
+
+private val structureMapGroupRuleTargetParameterElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "value")
+
+private val structureMapGroupRuleDependentElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "name", "variable")
 
 /** A Map of relationships between 2 structures that can be used to transform data. */
 @Serializable(with = StructureMapSerializer::class)
@@ -294,6 +396,41 @@ public data class StructureMap(
   /** Organizes the mapping into manageable chunks for human review/ease of maintenance. */
   public val group: List<Group>,
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "StructureMap"
+
+  override fun elementNames(): List<kotlin.String> = structureMapElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "url" -> this.url
+      "identifier" -> this.identifier
+      "version" -> this.version
+      "name" -> this.name
+      "title" -> this.title
+      "status" -> this.status
+      "experimental" -> this.experimental
+      "date" -> this.date
+      "publisher" -> this.publisher
+      "contact" -> this.contact
+      "description" -> this.description
+      "useContext" -> this.useContext
+      "jurisdiction" -> this.jurisdiction
+      "purpose" -> this.purpose
+      "copyright" -> this.copyright
+      "structure" -> this.structure
+      "import" -> this.`import`
+      "group" -> this.group
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -383,6 +520,22 @@ public data class StructureMap(
     /** Documentation that describes how the structure is used in the mapping. */
     public val documentation: String? = null,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureMap.structure"
+
+    override fun elementNames(): List<kotlin.String> = structureMapStructureElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "url" -> this.url
+        "mode" -> this.mode
+        "alias" -> this.alias
+        "documentation" -> this.documentation
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -532,6 +685,24 @@ public data class StructureMap(
     /** Transform Rule from source to target. */
     public val rule: List<Rule>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "StructureMap.group"
+
+    override fun elementNames(): List<kotlin.String> = structureMapGroupElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "name" -> this.name
+        "extends" -> this.extends
+        "typeMode" -> this.typeMode
+        "documentation" -> this.documentation
+        "input" -> this.input
+        "rule" -> this.rule
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder =
         Builder(
@@ -600,6 +771,22 @@ public data class StructureMap(
       /** Documentation for this instance of data. */
       public val documentation: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "StructureMap.group.input"
+
+      override fun elementNames(): List<kotlin.String> = structureMapGroupInputElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "type" -> this.type
+          "mode" -> this.mode
+          "documentation" -> this.documentation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -732,6 +919,24 @@ public data class StructureMap(
       /** Documentation for this instance of data. */
       public val documentation: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "StructureMap.group.rule"
+
+      override fun elementNames(): List<kotlin.String> = structureMapGroupRuleElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "name" -> this.name
+          "source" -> this.source
+          "target" -> this.target
+          "rule" -> this.rule
+          "dependent" -> this.dependent
+          "documentation" -> this.documentation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder =
           Builder(
@@ -834,6 +1039,29 @@ public data class StructureMap(
          */
         public val logMessage: String? = null,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "StructureMap.group.rule.source"
+
+        override fun elementNames(): List<kotlin.String> = structureMapGroupRuleSourceElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "context" -> this.context
+            "min" -> this.min
+            "max" -> this.max
+            "type" -> this.type
+            "defaultValue" -> this.defaultValue
+            "element" -> this.element
+            "listMode" -> this.listMode
+            "variable" -> this.variable
+            "condition" -> this.condition
+            "check" -> this.check
+            "logMessage" -> this.logMessage
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(context.toBuilder())
           builder.id = id
@@ -1378,6 +1606,26 @@ public data class StructureMap(
         /** Parameters to the transform. */
         public val parameter: List<Parameter> = listOf(),
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "StructureMap.group.rule.target"
+
+        override fun elementNames(): List<kotlin.String> = structureMapGroupRuleTargetElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "context" -> this.context
+            "contextType" -> this.contextType
+            "element" -> this.element
+            "variable" -> this.variable
+            "listMode" -> this.listMode
+            "listRuleId" -> this.listRuleId
+            "transform" -> this.transform
+            "parameter" -> this.parameter
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder()
           builder.id = id
@@ -1437,6 +1685,20 @@ public data class StructureMap(
           /** Parameter value - variable or literal. */
           public val `value`: Value,
         ) : BackboneElement(), FhirBuildable {
+          override fun fhirType(): kotlin.String = "StructureMap.group.rule.target.parameter"
+
+          override fun elementNames(): List<kotlin.String> =
+            structureMapGroupRuleTargetParameterElementNames
+
+          override fun getElement(name: kotlin.String): Any? =
+            when (name) {
+              "id" -> this.id
+              "extension" -> this.extension
+              "modifierExtension" -> this.modifierExtension
+              "value" -> this.`value`
+              else -> null
+            }
+
           override fun toBuilder(): Builder {
             val builder = Builder(`value`)
             builder.id = id
@@ -1667,6 +1929,21 @@ public data class StructureMap(
         /** Variable to pass to the rule or group. */
         public val variable: List<String>,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "StructureMap.group.rule.dependent"
+
+        override fun elementNames(): List<kotlin.String> =
+          structureMapGroupRuleDependentElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "name" -> this.name
+            "variable" -> this.variable
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder =
             Builder(

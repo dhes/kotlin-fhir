@@ -22,10 +22,22 @@
 package dev.ohs.fhir.model.r5
 
 import dev.ohs.fhir.model.r5.serializers.VirtualServiceDetailSerializer
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
+
+private val virtualServiceDetailElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "channelType",
+    "address",
+    "additionalInfo",
+    "maxParticipants",
+    "sessionKey",
+  )
 
 /** VirtualServiceDetail Type: Virtual Service Contact Details. */
 @Serializable(with = VirtualServiceDetailSerializer::class)
@@ -90,6 +102,22 @@ public data class VirtualServiceDetail(
    */
   public val sessionKey: String? = null,
 ) : DataType(), FhirBuildable {
+  override fun fhirType(): kotlin.String = "VirtualServiceDetail"
+
+  override fun elementNames(): List<kotlin.String> = virtualServiceDetailElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "channelType" -> this.channelType
+      "address" -> this.address
+      "additionalInfo" -> this.additionalInfo
+      "maxParticipants" -> this.maxParticipants
+      "sessionKey" -> this.sessionKey
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id

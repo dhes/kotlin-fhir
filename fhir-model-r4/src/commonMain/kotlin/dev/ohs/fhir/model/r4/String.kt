@@ -30,6 +30,8 @@ import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.Serializable
 
+private val stringElementNames: List<kotlin.String> = listOf("id", "extension", "value")
+
 /** Base StructureDefinition for string Type: A sequence of Unicode characters */
 @Serializable(with = StringSerializer::class)
 public open class String(
@@ -67,6 +69,18 @@ public open class String(
     result = 31 * result + (value?.hashCode() ?: 0)
     return result
   }
+
+  override fun fhirType(): kotlin.String = "string"
+
+  override fun elementNames(): List<kotlin.String> = stringElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "extension" -> this.extension
+      "value" -> this.`value`
+      else -> null
+    }
 
   open override fun toBuilder(): Builder {
     val builder = Builder()

@@ -27,11 +27,74 @@ import dev.ohs.fhir.model.r4.serializers.SpecimenDefinitionTypeTestedContainerSe
 import dev.ohs.fhir.model.r4.serializers.SpecimenDefinitionTypeTestedHandlingSerializer
 import dev.ohs.fhir.model.r4.serializers.SpecimenDefinitionTypeTestedSerializer
 import dev.ohs.fhir.model.r4.terminologies.SpecimenContainedPreference
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val specimenDefinitionElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "typeCollected",
+    "patientPreparation",
+    "timeAspect",
+    "collection",
+    "typeTested",
+  )
+
+private val specimenDefinitionTypeTestedElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "isDerived",
+    "type",
+    "preference",
+    "container",
+    "requirement",
+    "retentionTime",
+    "rejectionCriterion",
+    "handling",
+  )
+
+private val specimenDefinitionTypeTestedContainerElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "material",
+    "type",
+    "cap",
+    "description",
+    "capacity",
+    "minimumVolume",
+    "additive",
+    "preparation",
+  )
+
+private val specimenDefinitionTypeTestedContainerAdditiveElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "additive")
+
+private val specimenDefinitionTypeTestedHandlingElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "temperatureQualifier",
+    "temperatureRange",
+    "maxDuration",
+    "instruction",
+  )
 
 /** A kind of specimen with associated set of requirements. */
 @Serializable(with = SpecimenDefinitionSerializer::class)
@@ -146,6 +209,29 @@ public data class SpecimenDefinition(
   /** Specimen conditioned in a container as expected by the testing laboratory. */
   public val typeTested: List<TypeTested> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "SpecimenDefinition"
+
+  override fun elementNames(): List<kotlin.String> = specimenDefinitionElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "typeCollected" -> this.typeCollected
+      "patientPreparation" -> this.patientPreparation
+      "timeAspect" -> this.timeAspect
+      "collection" -> this.collection
+      "typeTested" -> this.typeTested
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder = Builder()
     builder.id = id
@@ -228,6 +314,26 @@ public data class SpecimenDefinition(
      */
     public val handling: List<Handling> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "SpecimenDefinition.typeTested"
+
+    override fun elementNames(): List<kotlin.String> = specimenDefinitionTypeTestedElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "isDerived" -> this.isDerived
+        "type" -> this.type
+        "preference" -> this.preference
+        "container" -> this.container
+        "requirement" -> this.requirement
+        "retentionTime" -> this.retentionTime
+        "rejectionCriterion" -> this.rejectionCriterion
+        "handling" -> this.handling
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(preference)
       builder.id = id
@@ -303,6 +409,27 @@ public data class SpecimenDefinition(
       /** Special processing that should be applied to the container for this kind of specimen. */
       public val preparation: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SpecimenDefinition.typeTested.container"
+
+      override fun elementNames(): List<kotlin.String> =
+        specimenDefinitionTypeTestedContainerElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "material" -> this.material
+          "type" -> this.type
+          "cap" -> this.cap
+          "description" -> this.description
+          "capacity" -> this.capacity
+          "minimumVolume" -> this.minimumVolume
+          "additive" -> this.additive
+          "preparation" -> this.preparation
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -368,6 +495,20 @@ public data class SpecimenDefinition(
          */
         public val additive: Additive,
       ) : BackboneElement(), FhirBuildable {
+        override fun fhirType(): kotlin.String = "SpecimenDefinition.typeTested.container.additive"
+
+        override fun elementNames(): List<kotlin.String> =
+          specimenDefinitionTypeTestedContainerAdditiveElementNames
+
+        override fun getElement(name: kotlin.String): Any? =
+          when (name) {
+            "id" -> this.id
+            "extension" -> this.extension
+            "modifierExtension" -> this.modifierExtension
+            "additive" -> this.additive
+            else -> null
+          }
+
         override fun toBuilder(): Builder {
           val builder = Builder(additive)
           builder.id = id
@@ -622,6 +763,23 @@ public data class SpecimenDefinition(
        */
       public val instruction: String? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "SpecimenDefinition.typeTested.handling"
+
+      override fun elementNames(): List<kotlin.String> =
+        specimenDefinitionTypeTestedHandlingElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "temperatureQualifier" -> this.temperatureQualifier
+          "temperatureRange" -> this.temperatureRange
+          "maxDuration" -> this.maxDuration
+          "instruction" -> this.instruction
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id

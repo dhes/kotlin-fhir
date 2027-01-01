@@ -25,12 +25,43 @@ import dev.ohs.fhir.model.r5.serializers.SubscriptionStatusNotificationEventSeri
 import dev.ohs.fhir.model.r5.serializers.SubscriptionStatusSerializer
 import dev.ohs.fhir.model.r5.terminologies.SubscriptionNotificationType
 import dev.ohs.fhir.model.r5.terminologies.SubscriptionStatusCodes
+import kotlin.Any
 import kotlin.String
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val subscriptionStatusElementNames: List<String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "status",
+    "type",
+    "eventsSinceSubscriptionStart",
+    "notificationEvent",
+    "subscription",
+    "topic",
+    "error",
+  )
+
+private val subscriptionStatusNotificationEventElementNames: List<String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "eventNumber",
+    "timestamp",
+    "focus",
+    "additionalContext",
+  )
 
 /**
  * The SubscriptionStatus resource describes the state of a Subscription during notifications. It is
@@ -165,6 +196,30 @@ public data class SubscriptionStatus(
    */
   public val error: List<CodeableConcept> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): String = "SubscriptionStatus"
+
+  override fun elementNames(): List<String> = subscriptionStatusElementNames
+
+  override fun getElement(name: String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "status" -> this.status
+      "type" -> this.type
+      "eventsSinceSubscriptionStart" -> this.eventsSinceSubscriptionStart
+      "notificationEvent" -> this.notificationEvent
+      "subscription" -> this.subscription
+      "topic" -> this.topic
+      "error" -> this.error
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -251,6 +306,22 @@ public data class SubscriptionStatus(
      */
     public val additionalContext: List<Reference> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): String = "SubscriptionStatus.notificationEvent"
+
+    override fun elementNames(): List<String> = subscriptionStatusNotificationEventElementNames
+
+    override fun getElement(name: String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "eventNumber" -> this.eventNumber
+        "timestamp" -> this.timestamp
+        "focus" -> this.focus
+        "additionalContext" -> this.additionalContext
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(eventNumber.toBuilder())
       builder.id = id

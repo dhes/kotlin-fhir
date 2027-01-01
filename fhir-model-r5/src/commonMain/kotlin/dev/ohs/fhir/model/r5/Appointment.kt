@@ -29,11 +29,105 @@ import dev.ohs.fhir.model.r5.serializers.AppointmentRecurrenceTemplateYearlyTemp
 import dev.ohs.fhir.model.r5.serializers.AppointmentSerializer
 import dev.ohs.fhir.model.r5.terminologies.AppointmentStatus
 import dev.ohs.fhir.model.r5.terminologies.ParticipationStatus
+import kotlin.Any
 import kotlin.Suppress
 import kotlin.collections.List
 import kotlin.collections.MutableList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+
+private val appointmentElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "meta",
+    "implicitRules",
+    "language",
+    "text",
+    "contained",
+    "extension",
+    "modifierExtension",
+    "identifier",
+    "status",
+    "cancellationReason",
+    "class",
+    "serviceCategory",
+    "serviceType",
+    "specialty",
+    "appointmentType",
+    "reason",
+    "priority",
+    "description",
+    "replaces",
+    "virtualService",
+    "supportingInformation",
+    "previousAppointment",
+    "originatingAppointment",
+    "start",
+    "end",
+    "minutesDuration",
+    "requestedPeriod",
+    "slot",
+    "account",
+    "created",
+    "cancellationDate",
+    "note",
+    "patientInstruction",
+    "basedOn",
+    "subject",
+    "participant",
+    "recurrenceId",
+    "occurrenceChanged",
+    "recurrenceTemplate",
+  )
+
+private val appointmentParticipantElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "type", "period", "actor", "required", "status")
+
+private val appointmentRecurrenceTemplateElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "timezone",
+    "recurrenceType",
+    "lastOccurrenceDate",
+    "occurrenceCount",
+    "occurrenceDate",
+    "weeklyTemplate",
+    "monthlyTemplate",
+    "yearlyTemplate",
+    "excludingDate",
+    "excludingRecurrenceId",
+  )
+
+private val appointmentRecurrenceTemplateWeeklyTemplateElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "monday",
+    "tuesday",
+    "wednesday",
+    "thursday",
+    "friday",
+    "saturday",
+    "sunday",
+    "weekInterval",
+  )
+
+private val appointmentRecurrenceTemplateMonthlyTemplateElementNames: List<kotlin.String> =
+  listOf(
+    "id",
+    "extension",
+    "modifierExtension",
+    "dayOfMonth",
+    "nthWeekOfMonth",
+    "dayOfWeek",
+    "monthInterval",
+  )
+
+private val appointmentRecurrenceTemplateYearlyTemplateElementNames: List<kotlin.String> =
+  listOf("id", "extension", "modifierExtension", "yearInterval")
 
 /**
  * A booking of a healthcare event among patient(s), practitioner(s), related person(s) and/or
@@ -357,6 +451,55 @@ public data class Appointment(
    */
   public val recurrenceTemplate: List<RecurrenceTemplate> = listOf(),
 ) : DomainResource() {
+  override fun fhirType(): kotlin.String = "Appointment"
+
+  override fun elementNames(): List<kotlin.String> = appointmentElementNames
+
+  override fun getElement(name: kotlin.String): Any? =
+    when (name) {
+      "id" -> this.id
+      "meta" -> this.meta
+      "implicitRules" -> this.implicitRules
+      "language" -> this.language
+      "text" -> this.text
+      "contained" -> this.contained
+      "extension" -> this.extension
+      "modifierExtension" -> this.modifierExtension
+      "identifier" -> this.identifier
+      "status" -> this.status
+      "cancellationReason" -> this.cancellationReason
+      "class" -> this.`class`
+      "serviceCategory" -> this.serviceCategory
+      "serviceType" -> this.serviceType
+      "specialty" -> this.specialty
+      "appointmentType" -> this.appointmentType
+      "reason" -> this.reason
+      "priority" -> this.priority
+      "description" -> this.description
+      "replaces" -> this.replaces
+      "virtualService" -> this.virtualService
+      "supportingInformation" -> this.supportingInformation
+      "previousAppointment" -> this.previousAppointment
+      "originatingAppointment" -> this.originatingAppointment
+      "start" -> this.start
+      "end" -> this.end
+      "minutesDuration" -> this.minutesDuration
+      "requestedPeriod" -> this.requestedPeriod
+      "slot" -> this.slot
+      "account" -> this.account
+      "created" -> this.created
+      "cancellationDate" -> this.cancellationDate
+      "note" -> this.note
+      "patientInstruction" -> this.patientInstruction
+      "basedOn" -> this.basedOn
+      "subject" -> this.subject
+      "participant" -> this.participant
+      "recurrenceId" -> this.recurrenceId
+      "occurrenceChanged" -> this.occurrenceChanged
+      "recurrenceTemplate" -> this.recurrenceTemplate
+      else -> null
+    }
+
   override fun toBuilder(): Builder {
     val builder =
       Builder(
@@ -480,6 +623,23 @@ public data class Appointment(
     /** Participation status of the actor. */
     public val status: Enumeration<ParticipationStatus>,
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Appointment.participant"
+
+    override fun elementNames(): List<kotlin.String> = appointmentParticipantElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "type" -> this.type
+        "period" -> this.period
+        "actor" -> this.actor
+        "required" -> this.required
+        "status" -> this.status
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(status)
       builder.id = id
@@ -663,6 +823,28 @@ public data class Appointment(
      */
     public val excludingRecurrenceId: List<PositiveInt> = listOf(),
   ) : BackboneElement(), FhirBuildable {
+    override fun fhirType(): kotlin.String = "Appointment.recurrenceTemplate"
+
+    override fun elementNames(): List<kotlin.String> = appointmentRecurrenceTemplateElementNames
+
+    override fun getElement(name: kotlin.String): Any? =
+      when (name) {
+        "id" -> this.id
+        "extension" -> this.extension
+        "modifierExtension" -> this.modifierExtension
+        "timezone" -> this.timezone
+        "recurrenceType" -> this.recurrenceType
+        "lastOccurrenceDate" -> this.lastOccurrenceDate
+        "occurrenceCount" -> this.occurrenceCount
+        "occurrenceDate" -> this.occurrenceDate
+        "weeklyTemplate" -> this.weeklyTemplate
+        "monthlyTemplate" -> this.monthlyTemplate
+        "yearlyTemplate" -> this.yearlyTemplate
+        "excludingDate" -> this.excludingDate
+        "excludingRecurrenceId" -> this.excludingRecurrenceId
+        else -> null
+      }
+
     override fun toBuilder(): Builder {
       val builder = Builder(recurrenceType.toBuilder())
       builder.id = id
@@ -743,6 +925,27 @@ public data class Appointment(
        */
       public val weekInterval: PositiveInt? = null,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Appointment.recurrenceTemplate.weeklyTemplate"
+
+      override fun elementNames(): List<kotlin.String> =
+        appointmentRecurrenceTemplateWeeklyTemplateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "monday" -> this.monday
+          "tuesday" -> this.tuesday
+          "wednesday" -> this.wednesday
+          "thursday" -> this.thursday
+          "friday" -> this.friday
+          "saturday" -> this.saturday
+          "sunday" -> this.sunday
+          "weekInterval" -> this.weekInterval
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder()
         builder.id = id
@@ -906,6 +1109,23 @@ public data class Appointment(
       /** Indicates that recurring appointments should occur every nth month. */
       public val monthInterval: PositiveInt,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Appointment.recurrenceTemplate.monthlyTemplate"
+
+      override fun elementNames(): List<kotlin.String> =
+        appointmentRecurrenceTemplateMonthlyTemplateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "dayOfMonth" -> this.dayOfMonth
+          "nthWeekOfMonth" -> this.nthWeekOfMonth
+          "dayOfWeek" -> this.dayOfWeek
+          "monthInterval" -> this.monthInterval
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(monthInterval.toBuilder())
         builder.id = id
@@ -1036,6 +1256,20 @@ public data class Appointment(
       /** Appointment recurs every nth year. */
       public val yearInterval: PositiveInt,
     ) : BackboneElement(), FhirBuildable {
+      override fun fhirType(): kotlin.String = "Appointment.recurrenceTemplate.yearlyTemplate"
+
+      override fun elementNames(): List<kotlin.String> =
+        appointmentRecurrenceTemplateYearlyTemplateElementNames
+
+      override fun getElement(name: kotlin.String): Any? =
+        when (name) {
+          "id" -> this.id
+          "extension" -> this.extension
+          "modifierExtension" -> this.modifierExtension
+          "yearInterval" -> this.yearInterval
+          else -> null
+        }
+
       override fun toBuilder(): Builder {
         val builder = Builder(yearInterval.toBuilder())
         builder.id = id
