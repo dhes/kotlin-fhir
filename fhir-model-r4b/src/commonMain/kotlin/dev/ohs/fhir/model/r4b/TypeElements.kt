@@ -719,6 +719,8 @@ import dev.ohs.fhir.model.r4b.elements.VisionPrescriptionLensSpecificationElemen
 import dev.ohs.fhir.model.r4b.elements.VisionPrescriptionLensSpecificationPrismElements
 import dev.ohs.fhir.model.r4b.elements.XhtmlElements
 import kotlin.Any
+import kotlin.collections.Map
+import kotlin.reflect.KClass
 
 /** Gives the elements of the objects of one FHIR type by name. */
 public abstract class TypeElements
@@ -741,794 +743,929 @@ internal constructor(
   public abstract fun `get`(`value`: Any, name: kotlin.String): Any?
 }
 
-private fun typeElementsOf0(`value`: Any): TypeElements? =
-  when (value) {
-    is Account.Coverage -> AccountCoverageElements
-    is Account.Guarantor -> AccountGuarantorElements
-    is ActivityDefinition.DynamicValue -> ActivityDefinitionDynamicValueElements
-    is ActivityDefinition.Participant -> ActivityDefinitionParticipantElements
-    is AdministrableProductDefinition.Property -> AdministrableProductDefinitionPropertyElements
-    is AdministrableProductDefinition.RouteOfAdministration ->
-      AdministrableProductDefinitionRouteOfAdministrationElements
-    is AdministrableProductDefinition.RouteOfAdministration.TargetSpecies ->
-      AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesElements
-    is AdministrableProductDefinition.RouteOfAdministration.TargetSpecies.WithdrawalPeriod ->
-      AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriodElements
-    is AdverseEvent.SuspectEntity -> AdverseEventSuspectEntityElements
-    is AdverseEvent.SuspectEntity.Causality -> AdverseEventSuspectEntityCausalityElements
-    is AllergyIntolerance.Reaction -> AllergyIntoleranceReactionElements
-    is Appointment.Participant -> AppointmentParticipantElements
-    is AuditEvent.Agent -> AuditEventAgentElements
-    is AuditEvent.Agent.Network -> AuditEventAgentNetworkElements
-    is AuditEvent.Entity -> AuditEventEntityElements
-    is AuditEvent.Entity.Detail -> AuditEventEntityDetailElements
-    is AuditEvent.Source -> AuditEventSourceElements
-    is BiologicallyDerivedProduct.Collection -> BiologicallyDerivedProductCollectionElements
-    is BiologicallyDerivedProduct.Manipulation -> BiologicallyDerivedProductManipulationElements
-    is BiologicallyDerivedProduct.Processing -> BiologicallyDerivedProductProcessingElements
-    is BiologicallyDerivedProduct.Storage -> BiologicallyDerivedProductStorageElements
-    is Bundle.Entry -> BundleEntryElements
-    is Bundle.Entry.Request -> BundleEntryRequestElements
-    is Bundle.Entry.Response -> BundleEntryResponseElements
-    is Bundle.Entry.Search -> BundleEntrySearchElements
-    is Bundle.Link -> BundleLinkElements
-    is CapabilityStatement.Document -> CapabilityStatementDocumentElements
-    is CapabilityStatement.Implementation -> CapabilityStatementImplementationElements
-    is CapabilityStatement.Messaging -> CapabilityStatementMessagingElements
-    is CapabilityStatement.Messaging.Endpoint -> CapabilityStatementMessagingEndpointElements
-    is CapabilityStatement.Messaging.SupportedMessage ->
-      CapabilityStatementMessagingSupportedMessageElements
-    is CapabilityStatement.Rest -> CapabilityStatementRestElements
-    is CapabilityStatement.Rest.Interaction -> CapabilityStatementRestInteractionElements
-    is CapabilityStatement.Rest.Resource -> CapabilityStatementRestResourceElements
-    is CapabilityStatement.Rest.Resource.Interaction ->
-      CapabilityStatementRestResourceInteractionElements
-    is CapabilityStatement.Rest.Resource.Operation ->
-      CapabilityStatementRestResourceOperationElements
-    is CapabilityStatement.Rest.Resource.SearchParam ->
-      CapabilityStatementRestResourceSearchParamElements
-    is CapabilityStatement.Rest.Security -> CapabilityStatementRestSecurityElements
-    is CapabilityStatement.Software -> CapabilityStatementSoftwareElements
-    is CarePlan.Activity -> CarePlanActivityElements
-    is CarePlan.Activity.Detail -> CarePlanActivityDetailElements
-    is CareTeam.Participant -> CareTeamParticipantElements
-    is CatalogEntry.RelatedEntry -> CatalogEntryRelatedEntryElements
-    is ChargeItem.Performer -> ChargeItemPerformerElements
-    is ChargeItemDefinition.Applicability -> ChargeItemDefinitionApplicabilityElements
-    is ChargeItemDefinition.PropertyGroup -> ChargeItemDefinitionPropertyGroupElements
-    is ChargeItemDefinition.PropertyGroup.PriceComponent ->
-      ChargeItemDefinitionPropertyGroupPriceComponentElements
-    is Citation.CitedArtifact -> CitationCitedArtifactElements
-    is Citation.CitedArtifact.Abstract -> CitationCitedArtifactAbstractElements
-    is Citation.CitedArtifact.Classification -> CitationCitedArtifactClassificationElements
-    is Citation.CitedArtifact.Classification.WhoClassified ->
-      CitationCitedArtifactClassificationWhoClassifiedElements
-    is Citation.CitedArtifact.Contributorship -> CitationCitedArtifactContributorshipElements
-    is Citation.CitedArtifact.Contributorship.Entry ->
-      CitationCitedArtifactContributorshipEntryElements
-    is Citation.CitedArtifact.Contributorship.Entry.AffiliationInfo ->
-      CitationCitedArtifactContributorshipEntryAffiliationInfoElements
-    is Citation.CitedArtifact.Contributorship.Entry.ContributionInstance ->
-      CitationCitedArtifactContributorshipEntryContributionInstanceElements
-    is Citation.CitedArtifact.Contributorship.Summary ->
-      CitationCitedArtifactContributorshipSummaryElements
-    is Citation.CitedArtifact.Part -> CitationCitedArtifactPartElements
-    is Citation.CitedArtifact.PublicationForm -> CitationCitedArtifactPublicationFormElements
-    is Citation.CitedArtifact.PublicationForm.PeriodicRelease ->
-      CitationCitedArtifactPublicationFormPeriodicReleaseElements
-    is Citation.CitedArtifact.PublicationForm.PeriodicRelease.DateOfPublication ->
-      CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublicationElements
-    is Citation.CitedArtifact.PublicationForm.PublishedIn ->
-      CitationCitedArtifactPublicationFormPublishedInElements
-    is Citation.CitedArtifact.RelatesTo -> CitationCitedArtifactRelatesToElements
-    is Citation.CitedArtifact.StatusDate -> CitationCitedArtifactStatusDateElements
-    is Citation.CitedArtifact.Title -> CitationCitedArtifactTitleElements
-    is Citation.CitedArtifact.Version -> CitationCitedArtifactVersionElements
-    is Citation.CitedArtifact.WebLocation -> CitationCitedArtifactWebLocationElements
-    is Citation.Classification -> CitationClassificationElements
-    is Citation.RelatesTo -> CitationRelatesToElements
-    is Citation.StatusDate -> CitationStatusDateElements
-    is Citation.Summary -> CitationSummaryElements
-    is Claim.Accident -> ClaimAccidentElements
-    is Claim.CareTeam -> ClaimCareTeamElements
-    is Claim.Diagnosis -> ClaimDiagnosisElements
-    is Claim.Insurance -> ClaimInsuranceElements
-    is Claim.Item -> ClaimItemElements
-    is Claim.Item.Detail -> ClaimItemDetailElements
-    is Claim.Item.Detail.SubDetail -> ClaimItemDetailSubDetailElements
-    is Claim.Payee -> ClaimPayeeElements
-    is Claim.Procedure -> ClaimProcedureElements
-    is Claim.Related -> ClaimRelatedElements
-    is Claim.SupportingInfo -> ClaimSupportingInfoElements
-    is ClaimResponse.AddItem -> ClaimResponseAddItemElements
-    is ClaimResponse.AddItem.Detail -> ClaimResponseAddItemDetailElements
-    is ClaimResponse.AddItem.Detail.SubDetail -> ClaimResponseAddItemDetailSubDetailElements
-    is ClaimResponse.Error -> ClaimResponseErrorElements
-    is ClaimResponse.Insurance -> ClaimResponseInsuranceElements
-    is ClaimResponse.Item -> ClaimResponseItemElements
-    is ClaimResponse.Item.Adjudication -> ClaimResponseItemAdjudicationElements
-    is ClaimResponse.Item.Detail -> ClaimResponseItemDetailElements
-    is ClaimResponse.Item.Detail.SubDetail -> ClaimResponseItemDetailSubDetailElements
-    is ClaimResponse.Payment -> ClaimResponsePaymentElements
-    is ClaimResponse.ProcessNote -> ClaimResponseProcessNoteElements
-    is ClaimResponse.Total -> ClaimResponseTotalElements
-    is ClinicalImpression.Finding -> ClinicalImpressionFindingElements
-    is ClinicalImpression.Investigation -> ClinicalImpressionInvestigationElements
-    is ClinicalUseDefinition.Contraindication -> ClinicalUseDefinitionContraindicationElements
-    is ClinicalUseDefinition.Contraindication.OtherTherapy ->
-      ClinicalUseDefinitionContraindicationOtherTherapyElements
-    is ClinicalUseDefinition.Indication -> ClinicalUseDefinitionIndicationElements
-    is ClinicalUseDefinition.Interaction -> ClinicalUseDefinitionInteractionElements
-    is ClinicalUseDefinition.Interaction.Interactant ->
-      ClinicalUseDefinitionInteractionInteractantElements
-    is ClinicalUseDefinition.UndesirableEffect -> ClinicalUseDefinitionUndesirableEffectElements
-    is ClinicalUseDefinition.Warning -> ClinicalUseDefinitionWarningElements
-    is CodeSystem.Concept -> CodeSystemConceptElements
-    is CodeSystem.Concept.Designation -> CodeSystemConceptDesignationElements
-    is CodeSystem.Concept.Property -> CodeSystemConceptPropertyElements
-    is CodeSystem.Filter -> CodeSystemFilterElements
-    is CodeSystem.Property -> CodeSystemPropertyElements
-    is Communication.Payload -> CommunicationPayloadElements
-    is CommunicationRequest.Payload -> CommunicationRequestPayloadElements
-    is CompartmentDefinition.Resource -> CompartmentDefinitionResourceElements
-    is Composition.Attester -> CompositionAttesterElements
-    is Composition.Event -> CompositionEventElements
-    is Composition.RelatesTo -> CompositionRelatesToElements
-    is Composition.Section -> CompositionSectionElements
-    is ConceptMap.Group -> ConceptMapGroupElements
-    is ConceptMap.Group.Element -> ConceptMapGroupElementElements
-    is ConceptMap.Group.Element.Target -> ConceptMapGroupElementTargetElements
-    is ConceptMap.Group.Element.Target.DependsOn -> ConceptMapGroupElementTargetDependsOnElements
-    is ConceptMap.Group.Unmapped -> ConceptMapGroupUnmappedElements
-    is Condition.Evidence -> ConditionEvidenceElements
-    is Condition.Stage -> ConditionStageElements
-    is Consent.Policy -> ConsentPolicyElements
-    is Consent.Provision -> ConsentProvisionElements
-    is Consent.Provision.Actor -> ConsentProvisionActorElements
-    is Consent.Provision.Data -> ConsentProvisionDataElements
-    is Consent.Verification -> ConsentVerificationElements
-    is Contract.ContentDefinition -> ContractContentDefinitionElements
-    is Contract.Friendly -> ContractFriendlyElements
-    is Contract.Legal -> ContractLegalElements
-    is Contract.Rule -> ContractRuleElements
-    is Contract.Signer -> ContractSignerElements
-    is Contract.Term -> ContractTermElements
-    is Contract.Term.Action -> ContractTermActionElements
-    is Contract.Term.Action.Subject -> ContractTermActionSubjectElements
-    is Contract.Term.Asset -> ContractTermAssetElements
-    is Contract.Term.Asset.Context -> ContractTermAssetContextElements
-    is Contract.Term.Asset.ValuedItem -> ContractTermAssetValuedItemElements
-    is Contract.Term.Offer -> ContractTermOfferElements
-    is Contract.Term.Offer.Answer -> ContractTermOfferAnswerElements
-    is Contract.Term.Offer.Party -> ContractTermOfferPartyElements
-    is Contract.Term.SecurityLabel -> ContractTermSecurityLabelElements
-    is Coverage.Class -> CoverageClassElements
-    is Coverage.CostToBeneficiary -> CoverageCostToBeneficiaryElements
-    is Coverage.CostToBeneficiary.Exception -> CoverageCostToBeneficiaryExceptionElements
-    is CoverageEligibilityRequest.Insurance -> CoverageEligibilityRequestInsuranceElements
-    is CoverageEligibilityRequest.Item -> CoverageEligibilityRequestItemElements
-    is CoverageEligibilityRequest.Item.Diagnosis -> CoverageEligibilityRequestItemDiagnosisElements
-    is CoverageEligibilityRequest.SupportingInfo -> CoverageEligibilityRequestSupportingInfoElements
-    is CoverageEligibilityResponse.Error -> CoverageEligibilityResponseErrorElements
-    is CoverageEligibilityResponse.Insurance -> CoverageEligibilityResponseInsuranceElements
-    else -> null
-  }
-
-private fun typeElementsOf1(`value`: Any): TypeElements? =
-  when (value) {
-    is CoverageEligibilityResponse.Insurance.Item ->
-      CoverageEligibilityResponseInsuranceItemElements
-    is CoverageEligibilityResponse.Insurance.Item.Benefit ->
-      CoverageEligibilityResponseInsuranceItemBenefitElements
-    is DataRequirement.CodeFilter -> DataRequirementCodeFilterElements
-    is DataRequirement.DateFilter -> DataRequirementDateFilterElements
-    is DataRequirement.Sort -> DataRequirementSortElements
-    is DetectedIssue.Evidence -> DetectedIssueEvidenceElements
-    is DetectedIssue.Mitigation -> DetectedIssueMitigationElements
-    is Device.DeviceName -> DeviceDeviceNameElements
-    is Device.Property -> DevicePropertyElements
-    is Device.Specialization -> DeviceSpecializationElements
-    is Device.UdiCarrier -> DeviceUdiCarrierElements
-    is Device.Version -> DeviceVersionElements
-    is DeviceDefinition.Capability -> DeviceDefinitionCapabilityElements
-    is DeviceDefinition.DeviceName -> DeviceDefinitionDeviceNameElements
-    is DeviceDefinition.Material -> DeviceDefinitionMaterialElements
-    is DeviceDefinition.Property -> DeviceDefinitionPropertyElements
-    is DeviceDefinition.Specialization -> DeviceDefinitionSpecializationElements
-    is DeviceDefinition.UdiDeviceIdentifier -> DeviceDefinitionUdiDeviceIdentifierElements
-    is DeviceMetric.Calibration -> DeviceMetricCalibrationElements
-    is DeviceRequest.Parameter -> DeviceRequestParameterElements
-    is DiagnosticReport.Media -> DiagnosticReportMediaElements
-    is DocumentManifest.Related -> DocumentManifestRelatedElements
-    is DocumentReference.Content -> DocumentReferenceContentElements
-    is DocumentReference.Context -> DocumentReferenceContextElements
-    is DocumentReference.RelatesTo -> DocumentReferenceRelatesToElements
-    is Dosage.DoseAndRate -> DosageDoseAndRateElements
-    is ElementDefinition.Base -> ElementDefinitionBaseElements
-    is ElementDefinition.Binding -> ElementDefinitionBindingElements
-    is ElementDefinition.Constraint -> ElementDefinitionConstraintElements
-    is ElementDefinition.Example -> ElementDefinitionExampleElements
-    is ElementDefinition.Mapping -> ElementDefinitionMappingElements
-    is ElementDefinition.Slicing -> ElementDefinitionSlicingElements
-    is ElementDefinition.Slicing.Discriminator -> ElementDefinitionSlicingDiscriminatorElements
-    is ElementDefinition.Type -> ElementDefinitionTypeElements
-    is Encounter.ClassHistory -> EncounterClassHistoryElements
-    is Encounter.Diagnosis -> EncounterDiagnosisElements
-    is Encounter.Hospitalization -> EncounterHospitalizationElements
-    is Encounter.Location -> EncounterLocationElements
-    is Encounter.Participant -> EncounterParticipantElements
-    is Encounter.StatusHistory -> EncounterStatusHistoryElements
-    is EpisodeOfCare.Diagnosis -> EpisodeOfCareDiagnosisElements
-    is EpisodeOfCare.StatusHistory -> EpisodeOfCareStatusHistoryElements
-    is Evidence.Certainty -> EvidenceCertaintyElements
-    is Evidence.Statistic -> EvidenceStatisticElements
-    is Evidence.Statistic.AttributeEstimate -> EvidenceStatisticAttributeEstimateElements
-    is Evidence.Statistic.ModelCharacteristic -> EvidenceStatisticModelCharacteristicElements
-    is Evidence.Statistic.ModelCharacteristic.Variable ->
-      EvidenceStatisticModelCharacteristicVariableElements
-    is Evidence.Statistic.SampleSize -> EvidenceStatisticSampleSizeElements
-    is Evidence.VariableDefinition -> EvidenceVariableDefinitionElements
-    is EvidenceReport.RelatesTo -> EvidenceReportRelatesToElements
-    is EvidenceReport.Section -> EvidenceReportSectionElements
-    is EvidenceReport.Subject -> EvidenceReportSubjectElements
-    is EvidenceReport.Subject.Characteristic -> EvidenceReportSubjectCharacteristicElements
-    is EvidenceVariable.Category -> EvidenceVariableCategoryElements
-    is EvidenceVariable.Characteristic -> EvidenceVariableCharacteristicElements
-    is EvidenceVariable.Characteristic.TimeFromStart ->
-      EvidenceVariableCharacteristicTimeFromStartElements
-    is ExampleScenario.Actor -> ExampleScenarioActorElements
-    is ExampleScenario.Instance -> ExampleScenarioInstanceElements
-    is ExampleScenario.Instance.ContainedInstance ->
-      ExampleScenarioInstanceContainedInstanceElements
-    is ExampleScenario.Instance.Version -> ExampleScenarioInstanceVersionElements
-    is ExampleScenario.Process -> ExampleScenarioProcessElements
-    is ExampleScenario.Process.Step -> ExampleScenarioProcessStepElements
-    is ExampleScenario.Process.Step.Alternative -> ExampleScenarioProcessStepAlternativeElements
-    is ExampleScenario.Process.Step.Operation -> ExampleScenarioProcessStepOperationElements
-    is ExplanationOfBenefit.Accident -> ExplanationOfBenefitAccidentElements
-    is ExplanationOfBenefit.AddItem -> ExplanationOfBenefitAddItemElements
-    is ExplanationOfBenefit.AddItem.Detail -> ExplanationOfBenefitAddItemDetailElements
-    is ExplanationOfBenefit.AddItem.Detail.SubDetail ->
-      ExplanationOfBenefitAddItemDetailSubDetailElements
-    is ExplanationOfBenefit.BenefitBalance -> ExplanationOfBenefitBenefitBalanceElements
-    is ExplanationOfBenefit.BenefitBalance.Financial ->
-      ExplanationOfBenefitBenefitBalanceFinancialElements
-    is ExplanationOfBenefit.CareTeam -> ExplanationOfBenefitCareTeamElements
-    is ExplanationOfBenefit.Diagnosis -> ExplanationOfBenefitDiagnosisElements
-    is ExplanationOfBenefit.Insurance -> ExplanationOfBenefitInsuranceElements
-    is ExplanationOfBenefit.Item -> ExplanationOfBenefitItemElements
-    is ExplanationOfBenefit.Item.Adjudication -> ExplanationOfBenefitItemAdjudicationElements
-    is ExplanationOfBenefit.Item.Detail -> ExplanationOfBenefitItemDetailElements
-    is ExplanationOfBenefit.Item.Detail.SubDetail -> ExplanationOfBenefitItemDetailSubDetailElements
-    is ExplanationOfBenefit.Payee -> ExplanationOfBenefitPayeeElements
-    is ExplanationOfBenefit.Payment -> ExplanationOfBenefitPaymentElements
-    is ExplanationOfBenefit.Procedure -> ExplanationOfBenefitProcedureElements
-    is ExplanationOfBenefit.ProcessNote -> ExplanationOfBenefitProcessNoteElements
-    is ExplanationOfBenefit.Related -> ExplanationOfBenefitRelatedElements
-    is ExplanationOfBenefit.SupportingInfo -> ExplanationOfBenefitSupportingInfoElements
-    is ExplanationOfBenefit.Total -> ExplanationOfBenefitTotalElements
-    is FamilyMemberHistory.Condition -> FamilyMemberHistoryConditionElements
-    is Goal.Target -> GoalTargetElements
-    is GraphDefinition.Link -> GraphDefinitionLinkElements
-    is GraphDefinition.Link.Target -> GraphDefinitionLinkTargetElements
-    is GraphDefinition.Link.Target.Compartment -> GraphDefinitionLinkTargetCompartmentElements
-    is Group.Characteristic -> GroupCharacteristicElements
-    is Group.Member -> GroupMemberElements
-    is HealthcareService.AvailableTime -> HealthcareServiceAvailableTimeElements
-    is HealthcareService.Eligibility -> HealthcareServiceEligibilityElements
-    is HealthcareService.NotAvailable -> HealthcareServiceNotAvailableElements
-    is ImagingStudy.Series -> ImagingStudySeriesElements
-    is ImagingStudy.Series.Instance -> ImagingStudySeriesInstanceElements
-    is ImagingStudy.Series.Performer -> ImagingStudySeriesPerformerElements
-    is Immunization.Education -> ImmunizationEducationElements
-    is Immunization.Performer -> ImmunizationPerformerElements
-    is Immunization.ProtocolApplied -> ImmunizationProtocolAppliedElements
-    is Immunization.Reaction -> ImmunizationReactionElements
-    is ImmunizationRecommendation.Recommendation -> ImmunizationRecommendationRecommendationElements
-    is ImmunizationRecommendation.Recommendation.DateCriterion ->
-      ImmunizationRecommendationRecommendationDateCriterionElements
-    is ImplementationGuide.Definition -> ImplementationGuideDefinitionElements
-    is ImplementationGuide.Definition.Grouping -> ImplementationGuideDefinitionGroupingElements
-    is ImplementationGuide.Definition.Page -> ImplementationGuideDefinitionPageElements
-    is ImplementationGuide.Definition.Parameter -> ImplementationGuideDefinitionParameterElements
-    is ImplementationGuide.Definition.Resource -> ImplementationGuideDefinitionResourceElements
-    is ImplementationGuide.Definition.Template -> ImplementationGuideDefinitionTemplateElements
-    is ImplementationGuide.DependsOn -> ImplementationGuideDependsOnElements
-    is ImplementationGuide.Global -> ImplementationGuideGlobalElements
-    is ImplementationGuide.Manifest -> ImplementationGuideManifestElements
-    is ImplementationGuide.Manifest.Page -> ImplementationGuideManifestPageElements
-    is ImplementationGuide.Manifest.Resource -> ImplementationGuideManifestResourceElements
-    is Ingredient.Manufacturer -> IngredientManufacturerElements
-    is Ingredient.Substance -> IngredientSubstanceElements
-    is Ingredient.Substance.Strength -> IngredientSubstanceStrengthElements
-    is Ingredient.Substance.Strength.ReferenceStrength ->
-      IngredientSubstanceStrengthReferenceStrengthElements
-    is InsurancePlan.Contact -> InsurancePlanContactElements
-    is InsurancePlan.Coverage -> InsurancePlanCoverageElements
-    is InsurancePlan.Coverage.Benefit -> InsurancePlanCoverageBenefitElements
-    is InsurancePlan.Coverage.Benefit.Limit -> InsurancePlanCoverageBenefitLimitElements
-    is InsurancePlan.Plan -> InsurancePlanPlanElements
-    is InsurancePlan.Plan.GeneralCost -> InsurancePlanPlanGeneralCostElements
-    is InsurancePlan.Plan.SpecificCost -> InsurancePlanPlanSpecificCostElements
-    is InsurancePlan.Plan.SpecificCost.Benefit -> InsurancePlanPlanSpecificCostBenefitElements
-    is InsurancePlan.Plan.SpecificCost.Benefit.Cost ->
-      InsurancePlanPlanSpecificCostBenefitCostElements
-    is Invoice.LineItem -> InvoiceLineItemElements
-    is Invoice.LineItem.PriceComponent -> InvoiceLineItemPriceComponentElements
-    is Invoice.Participant -> InvoiceParticipantElements
-    is Linkage.Item -> LinkageItemElements
-    is List.Entry -> ListEntryElements
-    is Location.HoursOfOperation -> LocationHoursOfOperationElements
-    is Location.Position -> LocationPositionElements
-    is ManufacturedItemDefinition.Property -> ManufacturedItemDefinitionPropertyElements
-    is Measure.Group -> MeasureGroupElements
-    is Measure.Group.Population -> MeasureGroupPopulationElements
-    is Measure.Group.Stratifier -> MeasureGroupStratifierElements
-    is Measure.Group.Stratifier.Component -> MeasureGroupStratifierComponentElements
-    is Measure.SupplementalData -> MeasureSupplementalDataElements
-    is MeasureReport.Group -> MeasureReportGroupElements
-    is MeasureReport.Group.Population -> MeasureReportGroupPopulationElements
-    is MeasureReport.Group.Stratifier -> MeasureReportGroupStratifierElements
-    is MeasureReport.Group.Stratifier.Stratum -> MeasureReportGroupStratifierStratumElements
-    is MeasureReport.Group.Stratifier.Stratum.Component ->
-      MeasureReportGroupStratifierStratumComponentElements
-    is MeasureReport.Group.Stratifier.Stratum.Population ->
-      MeasureReportGroupStratifierStratumPopulationElements
-    is Medication.Batch -> MedicationBatchElements
-    is Medication.Ingredient -> MedicationIngredientElements
-    is MedicationAdministration.Dosage -> MedicationAdministrationDosageElements
-    is MedicationAdministration.Performer -> MedicationAdministrationPerformerElements
-    else -> null
-  }
-
-private fun typeElementsOf2(`value`: Any): TypeElements? =
-  when (value) {
-    is MedicationDispense.Performer -> MedicationDispensePerformerElements
-    is MedicationDispense.Substitution -> MedicationDispenseSubstitutionElements
-    is MedicationKnowledge.AdministrationGuidelines ->
-      MedicationKnowledgeAdministrationGuidelinesElements
-    is MedicationKnowledge.AdministrationGuidelines.Dosage ->
-      MedicationKnowledgeAdministrationGuidelinesDosageElements
-    is MedicationKnowledge.AdministrationGuidelines.PatientCharacteristics ->
-      MedicationKnowledgeAdministrationGuidelinesPatientCharacteristicsElements
-    is MedicationKnowledge.Cost -> MedicationKnowledgeCostElements
-    is MedicationKnowledge.DrugCharacteristic -> MedicationKnowledgeDrugCharacteristicElements
-    is MedicationKnowledge.Ingredient -> MedicationKnowledgeIngredientElements
-    is MedicationKnowledge.Kinetics -> MedicationKnowledgeKineticsElements
-    is MedicationKnowledge.MedicineClassification ->
-      MedicationKnowledgeMedicineClassificationElements
-    is MedicationKnowledge.MonitoringProgram -> MedicationKnowledgeMonitoringProgramElements
-    is MedicationKnowledge.Monograph -> MedicationKnowledgeMonographElements
-    is MedicationKnowledge.Packaging -> MedicationKnowledgePackagingElements
-    is MedicationKnowledge.Regulatory -> MedicationKnowledgeRegulatoryElements
-    is MedicationKnowledge.Regulatory.MaxDispense ->
-      MedicationKnowledgeRegulatoryMaxDispenseElements
-    is MedicationKnowledge.Regulatory.Schedule -> MedicationKnowledgeRegulatoryScheduleElements
-    is MedicationKnowledge.Regulatory.Substitution ->
-      MedicationKnowledgeRegulatorySubstitutionElements
-    is MedicationKnowledge.RelatedMedicationKnowledge ->
-      MedicationKnowledgeRelatedMedicationKnowledgeElements
-    is MedicationRequest.DispenseRequest -> MedicationRequestDispenseRequestElements
-    is MedicationRequest.DispenseRequest.InitialFill ->
-      MedicationRequestDispenseRequestInitialFillElements
-    is MedicationRequest.Substitution -> MedicationRequestSubstitutionElements
-    is MedicinalProductDefinition.Characteristic -> MedicinalProductDefinitionCharacteristicElements
-    is MedicinalProductDefinition.Contact -> MedicinalProductDefinitionContactElements
-    is MedicinalProductDefinition.CrossReference -> MedicinalProductDefinitionCrossReferenceElements
-    is MedicinalProductDefinition.Name -> MedicinalProductDefinitionNameElements
-    is MedicinalProductDefinition.Name.CountryLanguage ->
-      MedicinalProductDefinitionNameCountryLanguageElements
-    is MedicinalProductDefinition.Name.NamePart -> MedicinalProductDefinitionNameNamePartElements
-    is MedicinalProductDefinition.Operation -> MedicinalProductDefinitionOperationElements
-    is MessageDefinition.AllowedResponse -> MessageDefinitionAllowedResponseElements
-    is MessageDefinition.Focus -> MessageDefinitionFocusElements
-    is MessageHeader.Destination -> MessageHeaderDestinationElements
-    is MessageHeader.Response -> MessageHeaderResponseElements
-    is MessageHeader.Source -> MessageHeaderSourceElements
-    is MolecularSequence.Quality -> MolecularSequenceQualityElements
-    is MolecularSequence.Quality.Roc -> MolecularSequenceQualityRocElements
-    is MolecularSequence.ReferenceSeq -> MolecularSequenceReferenceSeqElements
-    is MolecularSequence.Repository -> MolecularSequenceRepositoryElements
-    is MolecularSequence.StructureVariant -> MolecularSequenceStructureVariantElements
-    is MolecularSequence.StructureVariant.Inner -> MolecularSequenceStructureVariantInnerElements
-    is MolecularSequence.StructureVariant.Outer -> MolecularSequenceStructureVariantOuterElements
-    is MolecularSequence.Variant -> MolecularSequenceVariantElements
-    is NamingSystem.UniqueId -> NamingSystemUniqueIdElements
-    is NutritionOrder.EnteralFormula -> NutritionOrderEnteralFormulaElements
-    is NutritionOrder.EnteralFormula.Administration ->
-      NutritionOrderEnteralFormulaAdministrationElements
-    is NutritionOrder.OralDiet -> NutritionOrderOralDietElements
-    is NutritionOrder.OralDiet.Nutrient -> NutritionOrderOralDietNutrientElements
-    is NutritionOrder.OralDiet.Texture -> NutritionOrderOralDietTextureElements
-    is NutritionOrder.Supplement -> NutritionOrderSupplementElements
-    is NutritionProduct.Ingredient -> NutritionProductIngredientElements
-    is NutritionProduct.Instance -> NutritionProductInstanceElements
-    is NutritionProduct.Nutrient -> NutritionProductNutrientElements
-    is NutritionProduct.ProductCharacteristic -> NutritionProductProductCharacteristicElements
-    is Observation.Component -> ObservationComponentElements
-    is Observation.ReferenceRange -> ObservationReferenceRangeElements
-    is ObservationDefinition.QualifiedInterval -> ObservationDefinitionQualifiedIntervalElements
-    is ObservationDefinition.QuantitativeDetails -> ObservationDefinitionQuantitativeDetailsElements
-    is OperationDefinition.Overload -> OperationDefinitionOverloadElements
-    is OperationDefinition.Parameter -> OperationDefinitionParameterElements
-    is OperationDefinition.Parameter.Binding -> OperationDefinitionParameterBindingElements
-    is OperationDefinition.Parameter.ReferencedFrom ->
-      OperationDefinitionParameterReferencedFromElements
-    is OperationOutcome.Issue -> OperationOutcomeIssueElements
-    is Organization.Contact -> OrganizationContactElements
-    is PackagedProductDefinition.LegalStatusOfSupply ->
-      PackagedProductDefinitionLegalStatusOfSupplyElements
-    is PackagedProductDefinition.Package -> PackagedProductDefinitionPackageElements
-    is PackagedProductDefinition.Package.ContainedItem ->
-      PackagedProductDefinitionPackageContainedItemElements
-    is PackagedProductDefinition.Package.Property ->
-      PackagedProductDefinitionPackagePropertyElements
-    is PackagedProductDefinition.Package.ShelfLifeStorage ->
-      PackagedProductDefinitionPackageShelfLifeStorageElements
-    is Parameters.Parameter -> ParametersParameterElements
-    is Patient.Communication -> PatientCommunicationElements
-    is Patient.Contact -> PatientContactElements
-    is Patient.Link -> PatientLinkElements
-    is PaymentReconciliation.Detail -> PaymentReconciliationDetailElements
-    is PaymentReconciliation.ProcessNote -> PaymentReconciliationProcessNoteElements
-    is Person.Link -> PersonLinkElements
-    is PlanDefinition.Action -> PlanDefinitionActionElements
-    is PlanDefinition.Action.Condition -> PlanDefinitionActionConditionElements
-    is PlanDefinition.Action.DynamicValue -> PlanDefinitionActionDynamicValueElements
-    is PlanDefinition.Action.Participant -> PlanDefinitionActionParticipantElements
-    is PlanDefinition.Action.RelatedAction -> PlanDefinitionActionRelatedActionElements
-    is PlanDefinition.Goal -> PlanDefinitionGoalElements
-    is PlanDefinition.Goal.Target -> PlanDefinitionGoalTargetElements
-    is Practitioner.Qualification -> PractitionerQualificationElements
-    is PractitionerRole.AvailableTime -> PractitionerRoleAvailableTimeElements
-    is PractitionerRole.NotAvailable -> PractitionerRoleNotAvailableElements
-    is Procedure.FocalDevice -> ProcedureFocalDeviceElements
-    is Procedure.Performer -> ProcedurePerformerElements
-    is Provenance.Agent -> ProvenanceAgentElements
-    is Provenance.Entity -> ProvenanceEntityElements
-    is Questionnaire.Item -> QuestionnaireItemElements
-    is Questionnaire.Item.AnswerOption -> QuestionnaireItemAnswerOptionElements
-    is Questionnaire.Item.EnableWhen -> QuestionnaireItemEnableWhenElements
-    is Questionnaire.Item.Initial -> QuestionnaireItemInitialElements
-    is QuestionnaireResponse.Item -> QuestionnaireResponseItemElements
-    is QuestionnaireResponse.Item.Answer -> QuestionnaireResponseItemAnswerElements
-    is RegulatedAuthorization.Case -> RegulatedAuthorizationCaseElements
-    is RelatedPerson.Communication -> RelatedPersonCommunicationElements
-    is RequestGroup.Action -> RequestGroupActionElements
-    is RequestGroup.Action.Condition -> RequestGroupActionConditionElements
-    is RequestGroup.Action.RelatedAction -> RequestGroupActionRelatedActionElements
-    is ResearchElementDefinition.Characteristic -> ResearchElementDefinitionCharacteristicElements
-    is ResearchStudy.Arm -> ResearchStudyArmElements
-    is ResearchStudy.Objective -> ResearchStudyObjectiveElements
-    is RiskAssessment.Prediction -> RiskAssessmentPredictionElements
-    is SearchParameter.Component -> SearchParameterComponentElements
-    is Specimen.Collection -> SpecimenCollectionElements
-    is Specimen.Container -> SpecimenContainerElements
-    is Specimen.Processing -> SpecimenProcessingElements
-    is SpecimenDefinition.TypeTested -> SpecimenDefinitionTypeTestedElements
-    is SpecimenDefinition.TypeTested.Container -> SpecimenDefinitionTypeTestedContainerElements
-    is SpecimenDefinition.TypeTested.Container.Additive ->
-      SpecimenDefinitionTypeTestedContainerAdditiveElements
-    is SpecimenDefinition.TypeTested.Handling -> SpecimenDefinitionTypeTestedHandlingElements
-    is StructureDefinition.Context -> StructureDefinitionContextElements
-    is StructureDefinition.Differential -> StructureDefinitionDifferentialElements
-    is StructureDefinition.Mapping -> StructureDefinitionMappingElements
-    is StructureDefinition.Snapshot -> StructureDefinitionSnapshotElements
-    is StructureMap.Group -> StructureMapGroupElements
-    is StructureMap.Group.Input -> StructureMapGroupInputElements
-    is StructureMap.Group.Rule -> StructureMapGroupRuleElements
-    is StructureMap.Group.Rule.Dependent -> StructureMapGroupRuleDependentElements
-    is StructureMap.Group.Rule.Source -> StructureMapGroupRuleSourceElements
-    is StructureMap.Group.Rule.Target -> StructureMapGroupRuleTargetElements
-    is StructureMap.Group.Rule.Target.Parameter -> StructureMapGroupRuleTargetParameterElements
-    is StructureMap.Structure -> StructureMapStructureElements
-    is Subscription.Channel -> SubscriptionChannelElements
-    is SubscriptionStatus.NotificationEvent -> SubscriptionStatusNotificationEventElements
-    is SubscriptionTopic.CanFilterBy -> SubscriptionTopicCanFilterByElements
-    is SubscriptionTopic.EventTrigger -> SubscriptionTopicEventTriggerElements
-    is SubscriptionTopic.NotificationShape -> SubscriptionTopicNotificationShapeElements
-    is SubscriptionTopic.ResourceTrigger -> SubscriptionTopicResourceTriggerElements
-    is SubscriptionTopic.ResourceTrigger.QueryCriteria ->
-      SubscriptionTopicResourceTriggerQueryCriteriaElements
-    is Substance.Ingredient -> SubstanceIngredientElements
-    is Substance.Instance -> SubstanceInstanceElements
-    is SubstanceDefinition.Code -> SubstanceDefinitionCodeElements
-    is SubstanceDefinition.Moiety -> SubstanceDefinitionMoietyElements
-    is SubstanceDefinition.MolecularWeight -> SubstanceDefinitionMolecularWeightElements
-    is SubstanceDefinition.Name -> SubstanceDefinitionNameElements
-    is SubstanceDefinition.Name.Official -> SubstanceDefinitionNameOfficialElements
-    is SubstanceDefinition.Property -> SubstanceDefinitionPropertyElements
-    is SubstanceDefinition.Relationship -> SubstanceDefinitionRelationshipElements
-    is SubstanceDefinition.SourceMaterial -> SubstanceDefinitionSourceMaterialElements
-    is SubstanceDefinition.Structure -> SubstanceDefinitionStructureElements
-    is SubstanceDefinition.Structure.Representation ->
-      SubstanceDefinitionStructureRepresentationElements
-    is SupplyDelivery.SuppliedItem -> SupplyDeliverySuppliedItemElements
-    is SupplyRequest.Parameter -> SupplyRequestParameterElements
-    is Task.Input -> TaskInputElements
-    is Task.Output -> TaskOutputElements
-    is Task.Restriction -> TaskRestrictionElements
-    is TerminologyCapabilities.Closure -> TerminologyCapabilitiesClosureElements
-    is TerminologyCapabilities.CodeSystem -> TerminologyCapabilitiesCodeSystemElements
-    is TerminologyCapabilities.CodeSystem.Version ->
-      TerminologyCapabilitiesCodeSystemVersionElements
-    else -> null
-  }
-
-private fun typeElementsOf3(`value`: Any): TypeElements? =
-  when (value) {
-    is TerminologyCapabilities.CodeSystem.Version.Filter ->
-      TerminologyCapabilitiesCodeSystemVersionFilterElements
-    is TerminologyCapabilities.Expansion -> TerminologyCapabilitiesExpansionElements
-    is TerminologyCapabilities.Expansion.Parameter ->
-      TerminologyCapabilitiesExpansionParameterElements
-    is TerminologyCapabilities.Implementation -> TerminologyCapabilitiesImplementationElements
-    is TerminologyCapabilities.Software -> TerminologyCapabilitiesSoftwareElements
-    is TerminologyCapabilities.Translation -> TerminologyCapabilitiesTranslationElements
-    is TerminologyCapabilities.ValidateCode -> TerminologyCapabilitiesValidateCodeElements
-    is TestReport.Participant -> TestReportParticipantElements
-    is TestReport.Setup -> TestReportSetupElements
-    is TestReport.Setup.Action -> TestReportSetupActionElements
-    is TestReport.Setup.Action.Assert -> TestReportSetupActionAssertElements
-    is TestReport.Setup.Action.Operation -> TestReportSetupActionOperationElements
-    is TestReport.Teardown -> TestReportTeardownElements
-    is TestReport.Teardown.Action -> TestReportTeardownActionElements
-    is TestReport.Test -> TestReportTestElements
-    is TestReport.Test.Action -> TestReportTestActionElements
-    is TestScript.Destination -> TestScriptDestinationElements
-    is TestScript.Fixture -> TestScriptFixtureElements
-    is TestScript.Metadata -> TestScriptMetadataElements
-    is TestScript.Metadata.Capability -> TestScriptMetadataCapabilityElements
-    is TestScript.Metadata.Link -> TestScriptMetadataLinkElements
-    is TestScript.Origin -> TestScriptOriginElements
-    is TestScript.Setup -> TestScriptSetupElements
-    is TestScript.Setup.Action -> TestScriptSetupActionElements
-    is TestScript.Setup.Action.Assert -> TestScriptSetupActionAssertElements
-    is TestScript.Setup.Action.Operation -> TestScriptSetupActionOperationElements
-    is TestScript.Setup.Action.Operation.RequestHeader ->
-      TestScriptSetupActionOperationRequestHeaderElements
-    is TestScript.Teardown -> TestScriptTeardownElements
-    is TestScript.Teardown.Action -> TestScriptTeardownActionElements
-    is TestScript.Test -> TestScriptTestElements
-    is TestScript.Test.Action -> TestScriptTestActionElements
-    is TestScript.Variable -> TestScriptVariableElements
-    is Timing.Repeat -> TimingRepeatElements
-    is ValueSet.Compose -> ValueSetComposeElements
-    is ValueSet.Compose.Include -> ValueSetComposeIncludeElements
-    is ValueSet.Compose.Include.Concept -> ValueSetComposeIncludeConceptElements
-    is ValueSet.Compose.Include.Concept.Designation ->
-      ValueSetComposeIncludeConceptDesignationElements
-    is ValueSet.Compose.Include.Filter -> ValueSetComposeIncludeFilterElements
-    is ValueSet.Expansion -> ValueSetExpansionElements
-    is ValueSet.Expansion.Contains -> ValueSetExpansionContainsElements
-    is ValueSet.Expansion.Parameter -> ValueSetExpansionParameterElements
-    is VerificationResult.Attestation -> VerificationResultAttestationElements
-    is VerificationResult.PrimarySource -> VerificationResultPrimarySourceElements
-    is VerificationResult.Validator -> VerificationResultValidatorElements
-    is VisionPrescription.LensSpecification -> VisionPrescriptionLensSpecificationElements
-    is VisionPrescription.LensSpecification.Prism ->
-      VisionPrescriptionLensSpecificationPrismElements
-    is Account -> AccountElements
-    is ActivityDefinition -> ActivityDefinitionElements
-    is AdministrableProductDefinition -> AdministrableProductDefinitionElements
-    is AdverseEvent -> AdverseEventElements
-    is Age -> AgeElements
-    is AllergyIntolerance -> AllergyIntoleranceElements
-    is Appointment -> AppointmentElements
-    is AppointmentResponse -> AppointmentResponseElements
-    is AuditEvent -> AuditEventElements
-    is Basic -> BasicElements
-    is BiologicallyDerivedProduct -> BiologicallyDerivedProductElements
-    is BodyStructure -> BodyStructureElements
-    is CapabilityStatement -> CapabilityStatementElements
-    is CarePlan -> CarePlanElements
-    is CareTeam -> CareTeamElements
-    is CatalogEntry -> CatalogEntryElements
-    is ChargeItem -> ChargeItemElements
-    is ChargeItemDefinition -> ChargeItemDefinitionElements
-    is Citation -> CitationElements
-    is Claim -> ClaimElements
-    is ClaimResponse -> ClaimResponseElements
-    is ClinicalImpression -> ClinicalImpressionElements
-    is ClinicalUseDefinition -> ClinicalUseDefinitionElements
-    is CodeSystem -> CodeSystemElements
-    is Communication -> CommunicationElements
-    is CommunicationRequest -> CommunicationRequestElements
-    is CompartmentDefinition -> CompartmentDefinitionElements
-    is Composition -> CompositionElements
-    is ConceptMap -> ConceptMapElements
-    is Condition -> ConditionElements
-    is Consent -> ConsentElements
-    is Contract -> ContractElements
-    is Count -> CountElements
-    is Coverage -> CoverageElements
-    is CoverageEligibilityRequest -> CoverageEligibilityRequestElements
-    is CoverageEligibilityResponse -> CoverageEligibilityResponseElements
-    is DetectedIssue -> DetectedIssueElements
-    is Device -> DeviceElements
-    is DeviceDefinition -> DeviceDefinitionElements
-    is DeviceMetric -> DeviceMetricElements
-    is DeviceRequest -> DeviceRequestElements
-    is DeviceUseStatement -> DeviceUseStatementElements
-    is DiagnosticReport -> DiagnosticReportElements
-    is Distance -> DistanceElements
-    is DocumentManifest -> DocumentManifestElements
-    is DocumentReference -> DocumentReferenceElements
-    is Dosage -> DosageElements
-    is Duration -> DurationElements
-    is ElementDefinition -> ElementDefinitionElements
-    is Encounter -> EncounterElements
-    is Endpoint -> EndpointElements
-    is EnrollmentRequest -> EnrollmentRequestElements
-    is EnrollmentResponse -> EnrollmentResponseElements
-    is EpisodeOfCare -> EpisodeOfCareElements
-    is EventDefinition -> EventDefinitionElements
-    is Evidence -> EvidenceElements
-    is EvidenceReport -> EvidenceReportElements
-    is EvidenceVariable -> EvidenceVariableElements
-    is ExampleScenario -> ExampleScenarioElements
-    is ExplanationOfBenefit -> ExplanationOfBenefitElements
-    is FamilyMemberHistory -> FamilyMemberHistoryElements
-    is Flag -> FlagElements
-    is Goal -> GoalElements
-    is GraphDefinition -> GraphDefinitionElements
-    is Group -> GroupElements
-    is GuidanceResponse -> GuidanceResponseElements
-    is HealthcareService -> HealthcareServiceElements
-    is ImagingStudy -> ImagingStudyElements
-    is Immunization -> ImmunizationElements
-    is ImmunizationEvaluation -> ImmunizationEvaluationElements
-    is ImmunizationRecommendation -> ImmunizationRecommendationElements
-    is ImplementationGuide -> ImplementationGuideElements
-    is Ingredient -> IngredientElements
-    is InsurancePlan -> InsurancePlanElements
-    is Invoice -> InvoiceElements
-    is Library -> LibraryElements
-    is Linkage -> LinkageElements
-    is List -> ListElements
-    is Location -> LocationElements
-    is ManufacturedItemDefinition -> ManufacturedItemDefinitionElements
-    is MarketingStatus -> MarketingStatusElements
-    is Measure -> MeasureElements
-    is MeasureReport -> MeasureReportElements
-    is Media -> MediaElements
-    is Medication -> MedicationElements
-    is MedicationAdministration -> MedicationAdministrationElements
-    is MedicationDispense -> MedicationDispenseElements
-    is MedicationKnowledge -> MedicationKnowledgeElements
-    is MedicationRequest -> MedicationRequestElements
-    is MedicationStatement -> MedicationStatementElements
-    is MedicinalProductDefinition -> MedicinalProductDefinitionElements
-    is MessageDefinition -> MessageDefinitionElements
-    is MessageHeader -> MessageHeaderElements
-    is MolecularSequence -> MolecularSequenceElements
-    is NamingSystem -> NamingSystemElements
-    is NutritionOrder -> NutritionOrderElements
-    is NutritionProduct -> NutritionProductElements
-    is Observation -> ObservationElements
-    is ObservationDefinition -> ObservationDefinitionElements
-    is OperationDefinition -> OperationDefinitionElements
-    is OperationOutcome -> OperationOutcomeElements
-    is Organization -> OrganizationElements
-    is OrganizationAffiliation -> OrganizationAffiliationElements
-    is PackagedProductDefinition -> PackagedProductDefinitionElements
-    else -> null
-  }
-
-private fun typeElementsOf4(`value`: Any): TypeElements? =
-  when (value) {
-    is Patient -> PatientElements
-    is PaymentNotice -> PaymentNoticeElements
-    is PaymentReconciliation -> PaymentReconciliationElements
-    is Person -> PersonElements
-    is PlanDefinition -> PlanDefinitionElements
-    is Population -> PopulationElements
-    is Practitioner -> PractitionerElements
-    is PractitionerRole -> PractitionerRoleElements
-    is Procedure -> ProcedureElements
-    is ProdCharacteristic -> ProdCharacteristicElements
-    is ProductShelfLife -> ProductShelfLifeElements
-    is Provenance -> ProvenanceElements
-    is Questionnaire -> QuestionnaireElements
-    is QuestionnaireResponse -> QuestionnaireResponseElements
-    is RegulatedAuthorization -> RegulatedAuthorizationElements
-    is RelatedPerson -> RelatedPersonElements
-    is RequestGroup -> RequestGroupElements
-    is ResearchDefinition -> ResearchDefinitionElements
-    is ResearchElementDefinition -> ResearchElementDefinitionElements
-    is ResearchStudy -> ResearchStudyElements
-    is ResearchSubject -> ResearchSubjectElements
-    is RiskAssessment -> RiskAssessmentElements
-    is Schedule -> ScheduleElements
-    is SearchParameter -> SearchParameterElements
-    is ServiceRequest -> ServiceRequestElements
-    is Slot -> SlotElements
-    is Specimen -> SpecimenElements
-    is SpecimenDefinition -> SpecimenDefinitionElements
-    is StructureDefinition -> StructureDefinitionElements
-    is StructureMap -> StructureMapElements
-    is Subscription -> SubscriptionElements
-    is SubscriptionStatus -> SubscriptionStatusElements
-    is SubscriptionTopic -> SubscriptionTopicElements
-    is Substance -> SubstanceElements
-    is SubstanceDefinition -> SubstanceDefinitionElements
-    is SupplyDelivery -> SupplyDeliveryElements
-    is SupplyRequest -> SupplyRequestElements
-    is Task -> TaskElements
-    is TerminologyCapabilities -> TerminologyCapabilitiesElements
-    is TestReport -> TestReportElements
-    is TestScript -> TestScriptElements
-    is Timing -> TimingElements
-    is ValueSet -> ValueSetElements
-    is VerificationResult -> VerificationResultElements
-    is VisionPrescription -> VisionPrescriptionElements
-    is Canonical -> CanonicalElements
-    is Code -> CodeElements
-    is Id -> IdElements
-    is Markdown -> MarkdownElements
-    is Oid -> OidElements
-    is PositiveInt -> PositiveIntElements
-    is UnsignedInt -> UnsignedIntElements
-    is Url -> UrlElements
-    is Uuid -> UuidElements
-    is Address -> AddressElements
-    is Annotation -> AnnotationElements
-    is Attachment -> AttachmentElements
-    is BackboneElement -> BackboneElementElements
-    is Binary -> BinaryElements
-    is Bundle -> BundleElements
-    is CodeableConcept -> CodeableConceptElements
-    is CodeableReference -> CodeableReferenceElements
-    is Coding -> CodingElements
-    is ContactDetail -> ContactDetailElements
-    is ContactPoint -> ContactPointElements
-    is Contributor -> ContributorElements
-    is DataRequirement -> DataRequirementElements
-    is DataType -> DataTypeElements
-    is DomainResource -> DomainResourceElements
-    is Expression -> ExpressionElements
-    is Extension -> ExtensionElements
-    is HumanName -> HumanNameElements
-    is Identifier -> IdentifierElements
-    is Meta -> MetaElements
-    is Money -> MoneyElements
-    is Narrative -> NarrativeElements
-    is ParameterDefinition -> ParameterDefinitionElements
-    is Parameters -> ParametersElements
-    is Period -> PeriodElements
-    is Quantity -> QuantityElements
-    is Range -> RangeElements
-    is Ratio -> RatioElements
-    is RatioRange -> RatioRangeElements
-    is Reference -> ReferenceElements
-    is RelatedArtifact -> RelatedArtifactElements
-    is SampledData -> SampledDataElements
-    is Signature -> SignatureElements
-    is TriggerDefinition -> TriggerDefinitionElements
-    is UsageContext -> UsageContextElements
-    is Base64Binary -> Base64BinaryElements
-    is Boolean -> BooleanElements
-    is Date -> DateElements
-    is DateTime -> DateTimeElements
-    is Decimal -> DecimalElements
-    is Instant -> InstantElements
-    is Integer -> IntegerElements
-    is String -> StringElements
-    is Time -> TimeElements
-    is Uri -> UriElements
-    is Xhtml -> XhtmlElements
-    is Element -> ElementElements
-    is Resource -> ResourceElements
-    else -> null
-  }
+private val typeElementsByClass: Map<KClass<*>, TypeElements> = buildMap {
+  put(Account.Coverage::class, AccountCoverageElements)
+  put(Account.Guarantor::class, AccountGuarantorElements)
+  put(ActivityDefinition.DynamicValue::class, ActivityDefinitionDynamicValueElements)
+  put(ActivityDefinition.Participant::class, ActivityDefinitionParticipantElements)
+  put(
+    AdministrableProductDefinition.Property::class,
+    AdministrableProductDefinitionPropertyElements,
+  )
+  put(
+    AdministrableProductDefinition.RouteOfAdministration::class,
+    AdministrableProductDefinitionRouteOfAdministrationElements,
+  )
+  put(
+    AdministrableProductDefinition.RouteOfAdministration.TargetSpecies::class,
+    AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesElements,
+  )
+  put(
+    AdministrableProductDefinition.RouteOfAdministration.TargetSpecies.WithdrawalPeriod::class,
+    AdministrableProductDefinitionRouteOfAdministrationTargetSpeciesWithdrawalPeriodElements,
+  )
+  put(AdverseEvent.SuspectEntity::class, AdverseEventSuspectEntityElements)
+  put(AdverseEvent.SuspectEntity.Causality::class, AdverseEventSuspectEntityCausalityElements)
+  put(AllergyIntolerance.Reaction::class, AllergyIntoleranceReactionElements)
+  put(Appointment.Participant::class, AppointmentParticipantElements)
+  put(AuditEvent.Agent::class, AuditEventAgentElements)
+  put(AuditEvent.Agent.Network::class, AuditEventAgentNetworkElements)
+  put(AuditEvent.Entity::class, AuditEventEntityElements)
+  put(AuditEvent.Entity.Detail::class, AuditEventEntityDetailElements)
+  put(AuditEvent.Source::class, AuditEventSourceElements)
+  put(BiologicallyDerivedProduct.Collection::class, BiologicallyDerivedProductCollectionElements)
+  put(
+    BiologicallyDerivedProduct.Manipulation::class,
+    BiologicallyDerivedProductManipulationElements,
+  )
+  put(BiologicallyDerivedProduct.Processing::class, BiologicallyDerivedProductProcessingElements)
+  put(BiologicallyDerivedProduct.Storage::class, BiologicallyDerivedProductStorageElements)
+  put(Bundle.Entry::class, BundleEntryElements)
+  put(Bundle.Entry.Request::class, BundleEntryRequestElements)
+  put(Bundle.Entry.Response::class, BundleEntryResponseElements)
+  put(Bundle.Entry.Search::class, BundleEntrySearchElements)
+  put(Bundle.Link::class, BundleLinkElements)
+  put(CapabilityStatement.Document::class, CapabilityStatementDocumentElements)
+  put(CapabilityStatement.Implementation::class, CapabilityStatementImplementationElements)
+  put(CapabilityStatement.Messaging::class, CapabilityStatementMessagingElements)
+  put(CapabilityStatement.Messaging.Endpoint::class, CapabilityStatementMessagingEndpointElements)
+  put(
+    CapabilityStatement.Messaging.SupportedMessage::class,
+    CapabilityStatementMessagingSupportedMessageElements,
+  )
+  put(CapabilityStatement.Rest::class, CapabilityStatementRestElements)
+  put(CapabilityStatement.Rest.Interaction::class, CapabilityStatementRestInteractionElements)
+  put(CapabilityStatement.Rest.Resource::class, CapabilityStatementRestResourceElements)
+  put(
+    CapabilityStatement.Rest.Resource.Interaction::class,
+    CapabilityStatementRestResourceInteractionElements,
+  )
+  put(
+    CapabilityStatement.Rest.Resource.Operation::class,
+    CapabilityStatementRestResourceOperationElements,
+  )
+  put(
+    CapabilityStatement.Rest.Resource.SearchParam::class,
+    CapabilityStatementRestResourceSearchParamElements,
+  )
+  put(CapabilityStatement.Rest.Security::class, CapabilityStatementRestSecurityElements)
+  put(CapabilityStatement.Software::class, CapabilityStatementSoftwareElements)
+  put(CarePlan.Activity::class, CarePlanActivityElements)
+  put(CarePlan.Activity.Detail::class, CarePlanActivityDetailElements)
+  put(CareTeam.Participant::class, CareTeamParticipantElements)
+  put(CatalogEntry.RelatedEntry::class, CatalogEntryRelatedEntryElements)
+  put(ChargeItem.Performer::class, ChargeItemPerformerElements)
+  put(ChargeItemDefinition.Applicability::class, ChargeItemDefinitionApplicabilityElements)
+  put(ChargeItemDefinition.PropertyGroup::class, ChargeItemDefinitionPropertyGroupElements)
+  put(
+    ChargeItemDefinition.PropertyGroup.PriceComponent::class,
+    ChargeItemDefinitionPropertyGroupPriceComponentElements,
+  )
+  put(Citation.CitedArtifact::class, CitationCitedArtifactElements)
+  put(Citation.CitedArtifact.Abstract::class, CitationCitedArtifactAbstractElements)
+  put(Citation.CitedArtifact.Classification::class, CitationCitedArtifactClassificationElements)
+  put(
+    Citation.CitedArtifact.Classification.WhoClassified::class,
+    CitationCitedArtifactClassificationWhoClassifiedElements,
+  )
+  put(Citation.CitedArtifact.Contributorship::class, CitationCitedArtifactContributorshipElements)
+  put(
+    Citation.CitedArtifact.Contributorship.Entry::class,
+    CitationCitedArtifactContributorshipEntryElements,
+  )
+  put(
+    Citation.CitedArtifact.Contributorship.Entry.AffiliationInfo::class,
+    CitationCitedArtifactContributorshipEntryAffiliationInfoElements,
+  )
+  put(
+    Citation.CitedArtifact.Contributorship.Entry.ContributionInstance::class,
+    CitationCitedArtifactContributorshipEntryContributionInstanceElements,
+  )
+  put(
+    Citation.CitedArtifact.Contributorship.Summary::class,
+    CitationCitedArtifactContributorshipSummaryElements,
+  )
+  put(Citation.CitedArtifact.Part::class, CitationCitedArtifactPartElements)
+  put(Citation.CitedArtifact.PublicationForm::class, CitationCitedArtifactPublicationFormElements)
+  put(
+    Citation.CitedArtifact.PublicationForm.PeriodicRelease::class,
+    CitationCitedArtifactPublicationFormPeriodicReleaseElements,
+  )
+  put(
+    Citation.CitedArtifact.PublicationForm.PeriodicRelease.DateOfPublication::class,
+    CitationCitedArtifactPublicationFormPeriodicReleaseDateOfPublicationElements,
+  )
+  put(
+    Citation.CitedArtifact.PublicationForm.PublishedIn::class,
+    CitationCitedArtifactPublicationFormPublishedInElements,
+  )
+  put(Citation.CitedArtifact.RelatesTo::class, CitationCitedArtifactRelatesToElements)
+  put(Citation.CitedArtifact.StatusDate::class, CitationCitedArtifactStatusDateElements)
+  put(Citation.CitedArtifact.Title::class, CitationCitedArtifactTitleElements)
+  put(Citation.CitedArtifact.Version::class, CitationCitedArtifactVersionElements)
+  put(Citation.CitedArtifact.WebLocation::class, CitationCitedArtifactWebLocationElements)
+  put(Citation.Classification::class, CitationClassificationElements)
+  put(Citation.RelatesTo::class, CitationRelatesToElements)
+  put(Citation.StatusDate::class, CitationStatusDateElements)
+  put(Citation.Summary::class, CitationSummaryElements)
+  put(Claim.Accident::class, ClaimAccidentElements)
+  put(Claim.CareTeam::class, ClaimCareTeamElements)
+  put(Claim.Diagnosis::class, ClaimDiagnosisElements)
+  put(Claim.Insurance::class, ClaimInsuranceElements)
+  put(Claim.Item::class, ClaimItemElements)
+  put(Claim.Item.Detail::class, ClaimItemDetailElements)
+  put(Claim.Item.Detail.SubDetail::class, ClaimItemDetailSubDetailElements)
+  put(Claim.Payee::class, ClaimPayeeElements)
+  put(Claim.Procedure::class, ClaimProcedureElements)
+  put(Claim.Related::class, ClaimRelatedElements)
+  put(Claim.SupportingInfo::class, ClaimSupportingInfoElements)
+  put(ClaimResponse.AddItem::class, ClaimResponseAddItemElements)
+  put(ClaimResponse.AddItem.Detail::class, ClaimResponseAddItemDetailElements)
+  put(ClaimResponse.AddItem.Detail.SubDetail::class, ClaimResponseAddItemDetailSubDetailElements)
+  put(ClaimResponse.Error::class, ClaimResponseErrorElements)
+  put(ClaimResponse.Insurance::class, ClaimResponseInsuranceElements)
+  put(ClaimResponse.Item::class, ClaimResponseItemElements)
+  put(ClaimResponse.Item.Adjudication::class, ClaimResponseItemAdjudicationElements)
+  put(ClaimResponse.Item.Detail::class, ClaimResponseItemDetailElements)
+  put(ClaimResponse.Item.Detail.SubDetail::class, ClaimResponseItemDetailSubDetailElements)
+  put(ClaimResponse.Payment::class, ClaimResponsePaymentElements)
+  put(ClaimResponse.ProcessNote::class, ClaimResponseProcessNoteElements)
+  put(ClaimResponse.Total::class, ClaimResponseTotalElements)
+  put(ClinicalImpression.Finding::class, ClinicalImpressionFindingElements)
+  put(ClinicalImpression.Investigation::class, ClinicalImpressionInvestigationElements)
+  put(ClinicalUseDefinition.Contraindication::class, ClinicalUseDefinitionContraindicationElements)
+  put(
+    ClinicalUseDefinition.Contraindication.OtherTherapy::class,
+    ClinicalUseDefinitionContraindicationOtherTherapyElements,
+  )
+  put(ClinicalUseDefinition.Indication::class, ClinicalUseDefinitionIndicationElements)
+  put(ClinicalUseDefinition.Interaction::class, ClinicalUseDefinitionInteractionElements)
+  put(
+    ClinicalUseDefinition.Interaction.Interactant::class,
+    ClinicalUseDefinitionInteractionInteractantElements,
+  )
+  put(
+    ClinicalUseDefinition.UndesirableEffect::class,
+    ClinicalUseDefinitionUndesirableEffectElements,
+  )
+  put(ClinicalUseDefinition.Warning::class, ClinicalUseDefinitionWarningElements)
+  put(CodeSystem.Concept::class, CodeSystemConceptElements)
+  put(CodeSystem.Concept.Designation::class, CodeSystemConceptDesignationElements)
+  put(CodeSystem.Concept.Property::class, CodeSystemConceptPropertyElements)
+  put(CodeSystem.Filter::class, CodeSystemFilterElements)
+  put(CodeSystem.Property::class, CodeSystemPropertyElements)
+  put(Communication.Payload::class, CommunicationPayloadElements)
+  put(CommunicationRequest.Payload::class, CommunicationRequestPayloadElements)
+  put(CompartmentDefinition.Resource::class, CompartmentDefinitionResourceElements)
+  put(Composition.Attester::class, CompositionAttesterElements)
+  put(Composition.Event::class, CompositionEventElements)
+  put(Composition.RelatesTo::class, CompositionRelatesToElements)
+  put(Composition.Section::class, CompositionSectionElements)
+  put(ConceptMap.Group::class, ConceptMapGroupElements)
+  put(ConceptMap.Group.Element::class, ConceptMapGroupElementElements)
+  put(ConceptMap.Group.Element.Target::class, ConceptMapGroupElementTargetElements)
+  put(
+    ConceptMap.Group.Element.Target.DependsOn::class,
+    ConceptMapGroupElementTargetDependsOnElements,
+  )
+  put(ConceptMap.Group.Unmapped::class, ConceptMapGroupUnmappedElements)
+  put(Condition.Evidence::class, ConditionEvidenceElements)
+  put(Condition.Stage::class, ConditionStageElements)
+  put(Consent.Policy::class, ConsentPolicyElements)
+  put(Consent.Provision::class, ConsentProvisionElements)
+  put(Consent.Provision.Actor::class, ConsentProvisionActorElements)
+  put(Consent.Provision.Data::class, ConsentProvisionDataElements)
+  put(Consent.Verification::class, ConsentVerificationElements)
+  put(Contract.ContentDefinition::class, ContractContentDefinitionElements)
+  put(Contract.Friendly::class, ContractFriendlyElements)
+  put(Contract.Legal::class, ContractLegalElements)
+  put(Contract.Rule::class, ContractRuleElements)
+  put(Contract.Signer::class, ContractSignerElements)
+  put(Contract.Term::class, ContractTermElements)
+  put(Contract.Term.Action::class, ContractTermActionElements)
+  put(Contract.Term.Action.Subject::class, ContractTermActionSubjectElements)
+  put(Contract.Term.Asset::class, ContractTermAssetElements)
+  put(Contract.Term.Asset.Context::class, ContractTermAssetContextElements)
+  put(Contract.Term.Asset.ValuedItem::class, ContractTermAssetValuedItemElements)
+  put(Contract.Term.Offer::class, ContractTermOfferElements)
+  put(Contract.Term.Offer.Answer::class, ContractTermOfferAnswerElements)
+  put(Contract.Term.Offer.Party::class, ContractTermOfferPartyElements)
+  put(Contract.Term.SecurityLabel::class, ContractTermSecurityLabelElements)
+  put(Coverage.Class::class, CoverageClassElements)
+  put(Coverage.CostToBeneficiary::class, CoverageCostToBeneficiaryElements)
+  put(Coverage.CostToBeneficiary.Exception::class, CoverageCostToBeneficiaryExceptionElements)
+  put(CoverageEligibilityRequest.Insurance::class, CoverageEligibilityRequestInsuranceElements)
+  put(CoverageEligibilityRequest.Item::class, CoverageEligibilityRequestItemElements)
+  put(
+    CoverageEligibilityRequest.Item.Diagnosis::class,
+    CoverageEligibilityRequestItemDiagnosisElements,
+  )
+  put(
+    CoverageEligibilityRequest.SupportingInfo::class,
+    CoverageEligibilityRequestSupportingInfoElements,
+  )
+  put(CoverageEligibilityResponse.Error::class, CoverageEligibilityResponseErrorElements)
+  put(CoverageEligibilityResponse.Insurance::class, CoverageEligibilityResponseInsuranceElements)
+  put(
+    CoverageEligibilityResponse.Insurance.Item::class,
+    CoverageEligibilityResponseInsuranceItemElements,
+  )
+  put(
+    CoverageEligibilityResponse.Insurance.Item.Benefit::class,
+    CoverageEligibilityResponseInsuranceItemBenefitElements,
+  )
+  put(DataRequirement.CodeFilter::class, DataRequirementCodeFilterElements)
+  put(DataRequirement.DateFilter::class, DataRequirementDateFilterElements)
+  put(DataRequirement.Sort::class, DataRequirementSortElements)
+  put(DetectedIssue.Evidence::class, DetectedIssueEvidenceElements)
+  put(DetectedIssue.Mitigation::class, DetectedIssueMitigationElements)
+  put(Device.DeviceName::class, DeviceDeviceNameElements)
+  put(Device.Property::class, DevicePropertyElements)
+  put(Device.Specialization::class, DeviceSpecializationElements)
+  put(Device.UdiCarrier::class, DeviceUdiCarrierElements)
+  put(Device.Version::class, DeviceVersionElements)
+  put(DeviceDefinition.Capability::class, DeviceDefinitionCapabilityElements)
+  put(DeviceDefinition.DeviceName::class, DeviceDefinitionDeviceNameElements)
+  put(DeviceDefinition.Material::class, DeviceDefinitionMaterialElements)
+  put(DeviceDefinition.Property::class, DeviceDefinitionPropertyElements)
+  put(DeviceDefinition.Specialization::class, DeviceDefinitionSpecializationElements)
+  put(DeviceDefinition.UdiDeviceIdentifier::class, DeviceDefinitionUdiDeviceIdentifierElements)
+  put(DeviceMetric.Calibration::class, DeviceMetricCalibrationElements)
+  put(DeviceRequest.Parameter::class, DeviceRequestParameterElements)
+  put(DiagnosticReport.Media::class, DiagnosticReportMediaElements)
+  put(DocumentManifest.Related::class, DocumentManifestRelatedElements)
+  put(DocumentReference.Content::class, DocumentReferenceContentElements)
+  put(DocumentReference.Context::class, DocumentReferenceContextElements)
+  put(DocumentReference.RelatesTo::class, DocumentReferenceRelatesToElements)
+  put(Dosage.DoseAndRate::class, DosageDoseAndRateElements)
+  put(ElementDefinition.Base::class, ElementDefinitionBaseElements)
+  put(ElementDefinition.Binding::class, ElementDefinitionBindingElements)
+  put(ElementDefinition.Constraint::class, ElementDefinitionConstraintElements)
+  put(ElementDefinition.Example::class, ElementDefinitionExampleElements)
+  put(ElementDefinition.Mapping::class, ElementDefinitionMappingElements)
+  put(ElementDefinition.Slicing::class, ElementDefinitionSlicingElements)
+  put(ElementDefinition.Slicing.Discriminator::class, ElementDefinitionSlicingDiscriminatorElements)
+  put(ElementDefinition.Type::class, ElementDefinitionTypeElements)
+  put(Encounter.ClassHistory::class, EncounterClassHistoryElements)
+  put(Encounter.Diagnosis::class, EncounterDiagnosisElements)
+  put(Encounter.Hospitalization::class, EncounterHospitalizationElements)
+  put(Encounter.Location::class, EncounterLocationElements)
+  put(Encounter.Participant::class, EncounterParticipantElements)
+  put(Encounter.StatusHistory::class, EncounterStatusHistoryElements)
+  put(EpisodeOfCare.Diagnosis::class, EpisodeOfCareDiagnosisElements)
+  put(EpisodeOfCare.StatusHistory::class, EpisodeOfCareStatusHistoryElements)
+  put(Evidence.Certainty::class, EvidenceCertaintyElements)
+  put(Evidence.Statistic::class, EvidenceStatisticElements)
+  put(Evidence.Statistic.AttributeEstimate::class, EvidenceStatisticAttributeEstimateElements)
+  put(Evidence.Statistic.ModelCharacteristic::class, EvidenceStatisticModelCharacteristicElements)
+  put(
+    Evidence.Statistic.ModelCharacteristic.Variable::class,
+    EvidenceStatisticModelCharacteristicVariableElements,
+  )
+  put(Evidence.Statistic.SampleSize::class, EvidenceStatisticSampleSizeElements)
+  put(Evidence.VariableDefinition::class, EvidenceVariableDefinitionElements)
+  put(EvidenceReport.RelatesTo::class, EvidenceReportRelatesToElements)
+  put(EvidenceReport.Section::class, EvidenceReportSectionElements)
+  put(EvidenceReport.Subject::class, EvidenceReportSubjectElements)
+  put(EvidenceReport.Subject.Characteristic::class, EvidenceReportSubjectCharacteristicElements)
+  put(EvidenceVariable.Category::class, EvidenceVariableCategoryElements)
+  put(EvidenceVariable.Characteristic::class, EvidenceVariableCharacteristicElements)
+  put(
+    EvidenceVariable.Characteristic.TimeFromStart::class,
+    EvidenceVariableCharacteristicTimeFromStartElements,
+  )
+  put(ExampleScenario.Actor::class, ExampleScenarioActorElements)
+  put(ExampleScenario.Instance::class, ExampleScenarioInstanceElements)
+  put(
+    ExampleScenario.Instance.ContainedInstance::class,
+    ExampleScenarioInstanceContainedInstanceElements,
+  )
+  put(ExampleScenario.Instance.Version::class, ExampleScenarioInstanceVersionElements)
+  put(ExampleScenario.Process::class, ExampleScenarioProcessElements)
+  put(ExampleScenario.Process.Step::class, ExampleScenarioProcessStepElements)
+  put(
+    ExampleScenario.Process.Step.Alternative::class,
+    ExampleScenarioProcessStepAlternativeElements,
+  )
+  put(ExampleScenario.Process.Step.Operation::class, ExampleScenarioProcessStepOperationElements)
+  put(ExplanationOfBenefit.Accident::class, ExplanationOfBenefitAccidentElements)
+  put(ExplanationOfBenefit.AddItem::class, ExplanationOfBenefitAddItemElements)
+  put(ExplanationOfBenefit.AddItem.Detail::class, ExplanationOfBenefitAddItemDetailElements)
+  put(
+    ExplanationOfBenefit.AddItem.Detail.SubDetail::class,
+    ExplanationOfBenefitAddItemDetailSubDetailElements,
+  )
+  put(ExplanationOfBenefit.BenefitBalance::class, ExplanationOfBenefitBenefitBalanceElements)
+  put(
+    ExplanationOfBenefit.BenefitBalance.Financial::class,
+    ExplanationOfBenefitBenefitBalanceFinancialElements,
+  )
+  put(ExplanationOfBenefit.CareTeam::class, ExplanationOfBenefitCareTeamElements)
+  put(ExplanationOfBenefit.Diagnosis::class, ExplanationOfBenefitDiagnosisElements)
+  put(ExplanationOfBenefit.Insurance::class, ExplanationOfBenefitInsuranceElements)
+  put(ExplanationOfBenefit.Item::class, ExplanationOfBenefitItemElements)
+  put(ExplanationOfBenefit.Item.Adjudication::class, ExplanationOfBenefitItemAdjudicationElements)
+  put(ExplanationOfBenefit.Item.Detail::class, ExplanationOfBenefitItemDetailElements)
+  put(
+    ExplanationOfBenefit.Item.Detail.SubDetail::class,
+    ExplanationOfBenefitItemDetailSubDetailElements,
+  )
+  put(ExplanationOfBenefit.Payee::class, ExplanationOfBenefitPayeeElements)
+  put(ExplanationOfBenefit.Payment::class, ExplanationOfBenefitPaymentElements)
+  put(ExplanationOfBenefit.Procedure::class, ExplanationOfBenefitProcedureElements)
+  put(ExplanationOfBenefit.ProcessNote::class, ExplanationOfBenefitProcessNoteElements)
+  put(ExplanationOfBenefit.Related::class, ExplanationOfBenefitRelatedElements)
+  put(ExplanationOfBenefit.SupportingInfo::class, ExplanationOfBenefitSupportingInfoElements)
+  put(ExplanationOfBenefit.Total::class, ExplanationOfBenefitTotalElements)
+  put(FamilyMemberHistory.Condition::class, FamilyMemberHistoryConditionElements)
+  put(Goal.Target::class, GoalTargetElements)
+  put(GraphDefinition.Link::class, GraphDefinitionLinkElements)
+  put(GraphDefinition.Link.Target::class, GraphDefinitionLinkTargetElements)
+  put(GraphDefinition.Link.Target.Compartment::class, GraphDefinitionLinkTargetCompartmentElements)
+  put(Group.Characteristic::class, GroupCharacteristicElements)
+  put(Group.Member::class, GroupMemberElements)
+  put(HealthcareService.AvailableTime::class, HealthcareServiceAvailableTimeElements)
+  put(HealthcareService.Eligibility::class, HealthcareServiceEligibilityElements)
+  put(HealthcareService.NotAvailable::class, HealthcareServiceNotAvailableElements)
+  put(ImagingStudy.Series::class, ImagingStudySeriesElements)
+  put(ImagingStudy.Series.Instance::class, ImagingStudySeriesInstanceElements)
+  put(ImagingStudy.Series.Performer::class, ImagingStudySeriesPerformerElements)
+  put(Immunization.Education::class, ImmunizationEducationElements)
+  put(Immunization.Performer::class, ImmunizationPerformerElements)
+  put(Immunization.ProtocolApplied::class, ImmunizationProtocolAppliedElements)
+  put(Immunization.Reaction::class, ImmunizationReactionElements)
+  put(
+    ImmunizationRecommendation.Recommendation::class,
+    ImmunizationRecommendationRecommendationElements,
+  )
+  put(
+    ImmunizationRecommendation.Recommendation.DateCriterion::class,
+    ImmunizationRecommendationRecommendationDateCriterionElements,
+  )
+  put(ImplementationGuide.Definition::class, ImplementationGuideDefinitionElements)
+  put(ImplementationGuide.Definition.Grouping::class, ImplementationGuideDefinitionGroupingElements)
+  put(ImplementationGuide.Definition.Page::class, ImplementationGuideDefinitionPageElements)
+  put(
+    ImplementationGuide.Definition.Parameter::class,
+    ImplementationGuideDefinitionParameterElements,
+  )
+  put(ImplementationGuide.Definition.Resource::class, ImplementationGuideDefinitionResourceElements)
+  put(ImplementationGuide.Definition.Template::class, ImplementationGuideDefinitionTemplateElements)
+  put(ImplementationGuide.DependsOn::class, ImplementationGuideDependsOnElements)
+  put(ImplementationGuide.Global::class, ImplementationGuideGlobalElements)
+  put(ImplementationGuide.Manifest::class, ImplementationGuideManifestElements)
+  put(ImplementationGuide.Manifest.Page::class, ImplementationGuideManifestPageElements)
+  put(ImplementationGuide.Manifest.Resource::class, ImplementationGuideManifestResourceElements)
+  put(Ingredient.Manufacturer::class, IngredientManufacturerElements)
+  put(Ingredient.Substance::class, IngredientSubstanceElements)
+  put(Ingredient.Substance.Strength::class, IngredientSubstanceStrengthElements)
+  put(
+    Ingredient.Substance.Strength.ReferenceStrength::class,
+    IngredientSubstanceStrengthReferenceStrengthElements,
+  )
+  put(InsurancePlan.Contact::class, InsurancePlanContactElements)
+  put(InsurancePlan.Coverage::class, InsurancePlanCoverageElements)
+  put(InsurancePlan.Coverage.Benefit::class, InsurancePlanCoverageBenefitElements)
+  put(InsurancePlan.Coverage.Benefit.Limit::class, InsurancePlanCoverageBenefitLimitElements)
+  put(InsurancePlan.Plan::class, InsurancePlanPlanElements)
+  put(InsurancePlan.Plan.GeneralCost::class, InsurancePlanPlanGeneralCostElements)
+  put(InsurancePlan.Plan.SpecificCost::class, InsurancePlanPlanSpecificCostElements)
+  put(InsurancePlan.Plan.SpecificCost.Benefit::class, InsurancePlanPlanSpecificCostBenefitElements)
+  put(
+    InsurancePlan.Plan.SpecificCost.Benefit.Cost::class,
+    InsurancePlanPlanSpecificCostBenefitCostElements,
+  )
+  put(Invoice.LineItem::class, InvoiceLineItemElements)
+  put(Invoice.LineItem.PriceComponent::class, InvoiceLineItemPriceComponentElements)
+  put(Invoice.Participant::class, InvoiceParticipantElements)
+  put(Linkage.Item::class, LinkageItemElements)
+  put(List.Entry::class, ListEntryElements)
+  put(Location.HoursOfOperation::class, LocationHoursOfOperationElements)
+  put(Location.Position::class, LocationPositionElements)
+  put(ManufacturedItemDefinition.Property::class, ManufacturedItemDefinitionPropertyElements)
+  put(Measure.Group::class, MeasureGroupElements)
+  put(Measure.Group.Population::class, MeasureGroupPopulationElements)
+  put(Measure.Group.Stratifier::class, MeasureGroupStratifierElements)
+  put(Measure.Group.Stratifier.Component::class, MeasureGroupStratifierComponentElements)
+  put(Measure.SupplementalData::class, MeasureSupplementalDataElements)
+  put(MeasureReport.Group::class, MeasureReportGroupElements)
+  put(MeasureReport.Group.Population::class, MeasureReportGroupPopulationElements)
+  put(MeasureReport.Group.Stratifier::class, MeasureReportGroupStratifierElements)
+  put(MeasureReport.Group.Stratifier.Stratum::class, MeasureReportGroupStratifierStratumElements)
+  put(
+    MeasureReport.Group.Stratifier.Stratum.Component::class,
+    MeasureReportGroupStratifierStratumComponentElements,
+  )
+  put(
+    MeasureReport.Group.Stratifier.Stratum.Population::class,
+    MeasureReportGroupStratifierStratumPopulationElements,
+  )
+  put(Medication.Batch::class, MedicationBatchElements)
+  put(Medication.Ingredient::class, MedicationIngredientElements)
+  put(MedicationAdministration.Dosage::class, MedicationAdministrationDosageElements)
+  put(MedicationAdministration.Performer::class, MedicationAdministrationPerformerElements)
+  put(MedicationDispense.Performer::class, MedicationDispensePerformerElements)
+  put(MedicationDispense.Substitution::class, MedicationDispenseSubstitutionElements)
+  put(
+    MedicationKnowledge.AdministrationGuidelines::class,
+    MedicationKnowledgeAdministrationGuidelinesElements,
+  )
+  put(
+    MedicationKnowledge.AdministrationGuidelines.Dosage::class,
+    MedicationKnowledgeAdministrationGuidelinesDosageElements,
+  )
+  put(
+    MedicationKnowledge.AdministrationGuidelines.PatientCharacteristics::class,
+    MedicationKnowledgeAdministrationGuidelinesPatientCharacteristicsElements,
+  )
+  put(MedicationKnowledge.Cost::class, MedicationKnowledgeCostElements)
+  put(MedicationKnowledge.DrugCharacteristic::class, MedicationKnowledgeDrugCharacteristicElements)
+  put(MedicationKnowledge.Ingredient::class, MedicationKnowledgeIngredientElements)
+  put(MedicationKnowledge.Kinetics::class, MedicationKnowledgeKineticsElements)
+  put(
+    MedicationKnowledge.MedicineClassification::class,
+    MedicationKnowledgeMedicineClassificationElements,
+  )
+  put(MedicationKnowledge.MonitoringProgram::class, MedicationKnowledgeMonitoringProgramElements)
+  put(MedicationKnowledge.Monograph::class, MedicationKnowledgeMonographElements)
+  put(MedicationKnowledge.Packaging::class, MedicationKnowledgePackagingElements)
+  put(MedicationKnowledge.Regulatory::class, MedicationKnowledgeRegulatoryElements)
+  put(
+    MedicationKnowledge.Regulatory.MaxDispense::class,
+    MedicationKnowledgeRegulatoryMaxDispenseElements,
+  )
+  put(MedicationKnowledge.Regulatory.Schedule::class, MedicationKnowledgeRegulatoryScheduleElements)
+  put(
+    MedicationKnowledge.Regulatory.Substitution::class,
+    MedicationKnowledgeRegulatorySubstitutionElements,
+  )
+  put(
+    MedicationKnowledge.RelatedMedicationKnowledge::class,
+    MedicationKnowledgeRelatedMedicationKnowledgeElements,
+  )
+  put(MedicationRequest.DispenseRequest::class, MedicationRequestDispenseRequestElements)
+  put(
+    MedicationRequest.DispenseRequest.InitialFill::class,
+    MedicationRequestDispenseRequestInitialFillElements,
+  )
+  put(MedicationRequest.Substitution::class, MedicationRequestSubstitutionElements)
+  put(
+    MedicinalProductDefinition.Characteristic::class,
+    MedicinalProductDefinitionCharacteristicElements,
+  )
+  put(MedicinalProductDefinition.Contact::class, MedicinalProductDefinitionContactElements)
+  put(
+    MedicinalProductDefinition.CrossReference::class,
+    MedicinalProductDefinitionCrossReferenceElements,
+  )
+  put(MedicinalProductDefinition.Name::class, MedicinalProductDefinitionNameElements)
+  put(
+    MedicinalProductDefinition.Name.CountryLanguage::class,
+    MedicinalProductDefinitionNameCountryLanguageElements,
+  )
+  put(
+    MedicinalProductDefinition.Name.NamePart::class,
+    MedicinalProductDefinitionNameNamePartElements,
+  )
+  put(MedicinalProductDefinition.Operation::class, MedicinalProductDefinitionOperationElements)
+  put(MessageDefinition.AllowedResponse::class, MessageDefinitionAllowedResponseElements)
+  put(MessageDefinition.Focus::class, MessageDefinitionFocusElements)
+  put(MessageHeader.Destination::class, MessageHeaderDestinationElements)
+  put(MessageHeader.Response::class, MessageHeaderResponseElements)
+  put(MessageHeader.Source::class, MessageHeaderSourceElements)
+  put(MolecularSequence.Quality::class, MolecularSequenceQualityElements)
+  put(MolecularSequence.Quality.Roc::class, MolecularSequenceQualityRocElements)
+  put(MolecularSequence.ReferenceSeq::class, MolecularSequenceReferenceSeqElements)
+  put(MolecularSequence.Repository::class, MolecularSequenceRepositoryElements)
+  put(MolecularSequence.StructureVariant::class, MolecularSequenceStructureVariantElements)
+  put(
+    MolecularSequence.StructureVariant.Inner::class,
+    MolecularSequenceStructureVariantInnerElements,
+  )
+  put(
+    MolecularSequence.StructureVariant.Outer::class,
+    MolecularSequenceStructureVariantOuterElements,
+  )
+  put(MolecularSequence.Variant::class, MolecularSequenceVariantElements)
+  put(NamingSystem.UniqueId::class, NamingSystemUniqueIdElements)
+  put(NutritionOrder.EnteralFormula::class, NutritionOrderEnteralFormulaElements)
+  put(
+    NutritionOrder.EnteralFormula.Administration::class,
+    NutritionOrderEnteralFormulaAdministrationElements,
+  )
+  put(NutritionOrder.OralDiet::class, NutritionOrderOralDietElements)
+  put(NutritionOrder.OralDiet.Nutrient::class, NutritionOrderOralDietNutrientElements)
+  put(NutritionOrder.OralDiet.Texture::class, NutritionOrderOralDietTextureElements)
+  put(NutritionOrder.Supplement::class, NutritionOrderSupplementElements)
+  put(NutritionProduct.Ingredient::class, NutritionProductIngredientElements)
+  put(NutritionProduct.Instance::class, NutritionProductInstanceElements)
+  put(NutritionProduct.Nutrient::class, NutritionProductNutrientElements)
+  put(NutritionProduct.ProductCharacteristic::class, NutritionProductProductCharacteristicElements)
+  put(Observation.Component::class, ObservationComponentElements)
+  put(Observation.ReferenceRange::class, ObservationReferenceRangeElements)
+  put(
+    ObservationDefinition.QualifiedInterval::class,
+    ObservationDefinitionQualifiedIntervalElements,
+  )
+  put(
+    ObservationDefinition.QuantitativeDetails::class,
+    ObservationDefinitionQuantitativeDetailsElements,
+  )
+  put(OperationDefinition.Overload::class, OperationDefinitionOverloadElements)
+  put(OperationDefinition.Parameter::class, OperationDefinitionParameterElements)
+  put(OperationDefinition.Parameter.Binding::class, OperationDefinitionParameterBindingElements)
+  put(
+    OperationDefinition.Parameter.ReferencedFrom::class,
+    OperationDefinitionParameterReferencedFromElements,
+  )
+  put(OperationOutcome.Issue::class, OperationOutcomeIssueElements)
+  put(Organization.Contact::class, OrganizationContactElements)
+  put(
+    PackagedProductDefinition.LegalStatusOfSupply::class,
+    PackagedProductDefinitionLegalStatusOfSupplyElements,
+  )
+  put(PackagedProductDefinition.Package::class, PackagedProductDefinitionPackageElements)
+  put(
+    PackagedProductDefinition.Package.ContainedItem::class,
+    PackagedProductDefinitionPackageContainedItemElements,
+  )
+  put(
+    PackagedProductDefinition.Package.Property::class,
+    PackagedProductDefinitionPackagePropertyElements,
+  )
+  put(
+    PackagedProductDefinition.Package.ShelfLifeStorage::class,
+    PackagedProductDefinitionPackageShelfLifeStorageElements,
+  )
+  put(Parameters.Parameter::class, ParametersParameterElements)
+  put(Patient.Communication::class, PatientCommunicationElements)
+  put(Patient.Contact::class, PatientContactElements)
+  put(Patient.Link::class, PatientLinkElements)
+  put(PaymentReconciliation.Detail::class, PaymentReconciliationDetailElements)
+  put(PaymentReconciliation.ProcessNote::class, PaymentReconciliationProcessNoteElements)
+  put(Person.Link::class, PersonLinkElements)
+  put(PlanDefinition.Action::class, PlanDefinitionActionElements)
+  put(PlanDefinition.Action.Condition::class, PlanDefinitionActionConditionElements)
+  put(PlanDefinition.Action.DynamicValue::class, PlanDefinitionActionDynamicValueElements)
+  put(PlanDefinition.Action.Participant::class, PlanDefinitionActionParticipantElements)
+  put(PlanDefinition.Action.RelatedAction::class, PlanDefinitionActionRelatedActionElements)
+  put(PlanDefinition.Goal::class, PlanDefinitionGoalElements)
+  put(PlanDefinition.Goal.Target::class, PlanDefinitionGoalTargetElements)
+  put(Practitioner.Qualification::class, PractitionerQualificationElements)
+  put(PractitionerRole.AvailableTime::class, PractitionerRoleAvailableTimeElements)
+  put(PractitionerRole.NotAvailable::class, PractitionerRoleNotAvailableElements)
+  put(Procedure.FocalDevice::class, ProcedureFocalDeviceElements)
+  put(Procedure.Performer::class, ProcedurePerformerElements)
+  put(Provenance.Agent::class, ProvenanceAgentElements)
+  put(Provenance.Entity::class, ProvenanceEntityElements)
+  put(Questionnaire.Item::class, QuestionnaireItemElements)
+  put(Questionnaire.Item.AnswerOption::class, QuestionnaireItemAnswerOptionElements)
+  put(Questionnaire.Item.EnableWhen::class, QuestionnaireItemEnableWhenElements)
+  put(Questionnaire.Item.Initial::class, QuestionnaireItemInitialElements)
+  put(QuestionnaireResponse.Item::class, QuestionnaireResponseItemElements)
+  put(QuestionnaireResponse.Item.Answer::class, QuestionnaireResponseItemAnswerElements)
+  put(RegulatedAuthorization.Case::class, RegulatedAuthorizationCaseElements)
+  put(RelatedPerson.Communication::class, RelatedPersonCommunicationElements)
+  put(RequestGroup.Action::class, RequestGroupActionElements)
+  put(RequestGroup.Action.Condition::class, RequestGroupActionConditionElements)
+  put(RequestGroup.Action.RelatedAction::class, RequestGroupActionRelatedActionElements)
+  put(
+    ResearchElementDefinition.Characteristic::class,
+    ResearchElementDefinitionCharacteristicElements,
+  )
+  put(ResearchStudy.Arm::class, ResearchStudyArmElements)
+  put(ResearchStudy.Objective::class, ResearchStudyObjectiveElements)
+  put(RiskAssessment.Prediction::class, RiskAssessmentPredictionElements)
+  put(SearchParameter.Component::class, SearchParameterComponentElements)
+  put(Specimen.Collection::class, SpecimenCollectionElements)
+  put(Specimen.Container::class, SpecimenContainerElements)
+  put(Specimen.Processing::class, SpecimenProcessingElements)
+  put(SpecimenDefinition.TypeTested::class, SpecimenDefinitionTypeTestedElements)
+  put(SpecimenDefinition.TypeTested.Container::class, SpecimenDefinitionTypeTestedContainerElements)
+  put(
+    SpecimenDefinition.TypeTested.Container.Additive::class,
+    SpecimenDefinitionTypeTestedContainerAdditiveElements,
+  )
+  put(SpecimenDefinition.TypeTested.Handling::class, SpecimenDefinitionTypeTestedHandlingElements)
+  put(StructureDefinition.Context::class, StructureDefinitionContextElements)
+  put(StructureDefinition.Differential::class, StructureDefinitionDifferentialElements)
+  put(StructureDefinition.Mapping::class, StructureDefinitionMappingElements)
+  put(StructureDefinition.Snapshot::class, StructureDefinitionSnapshotElements)
+  put(StructureMap.Group::class, StructureMapGroupElements)
+  put(StructureMap.Group.Input::class, StructureMapGroupInputElements)
+  put(StructureMap.Group.Rule::class, StructureMapGroupRuleElements)
+  put(StructureMap.Group.Rule.Dependent::class, StructureMapGroupRuleDependentElements)
+  put(StructureMap.Group.Rule.Source::class, StructureMapGroupRuleSourceElements)
+  put(StructureMap.Group.Rule.Target::class, StructureMapGroupRuleTargetElements)
+  put(StructureMap.Group.Rule.Target.Parameter::class, StructureMapGroupRuleTargetParameterElements)
+  put(StructureMap.Structure::class, StructureMapStructureElements)
+  put(Subscription.Channel::class, SubscriptionChannelElements)
+  put(SubscriptionStatus.NotificationEvent::class, SubscriptionStatusNotificationEventElements)
+  put(SubscriptionTopic.CanFilterBy::class, SubscriptionTopicCanFilterByElements)
+  put(SubscriptionTopic.EventTrigger::class, SubscriptionTopicEventTriggerElements)
+  put(SubscriptionTopic.NotificationShape::class, SubscriptionTopicNotificationShapeElements)
+  put(SubscriptionTopic.ResourceTrigger::class, SubscriptionTopicResourceTriggerElements)
+  put(
+    SubscriptionTopic.ResourceTrigger.QueryCriteria::class,
+    SubscriptionTopicResourceTriggerQueryCriteriaElements,
+  )
+  put(Substance.Ingredient::class, SubstanceIngredientElements)
+  put(Substance.Instance::class, SubstanceInstanceElements)
+  put(SubstanceDefinition.Code::class, SubstanceDefinitionCodeElements)
+  put(SubstanceDefinition.Moiety::class, SubstanceDefinitionMoietyElements)
+  put(SubstanceDefinition.MolecularWeight::class, SubstanceDefinitionMolecularWeightElements)
+  put(SubstanceDefinition.Name::class, SubstanceDefinitionNameElements)
+  put(SubstanceDefinition.Name.Official::class, SubstanceDefinitionNameOfficialElements)
+  put(SubstanceDefinition.Property::class, SubstanceDefinitionPropertyElements)
+  put(SubstanceDefinition.Relationship::class, SubstanceDefinitionRelationshipElements)
+  put(SubstanceDefinition.SourceMaterial::class, SubstanceDefinitionSourceMaterialElements)
+  put(SubstanceDefinition.Structure::class, SubstanceDefinitionStructureElements)
+  put(
+    SubstanceDefinition.Structure.Representation::class,
+    SubstanceDefinitionStructureRepresentationElements,
+  )
+  put(SupplyDelivery.SuppliedItem::class, SupplyDeliverySuppliedItemElements)
+  put(SupplyRequest.Parameter::class, SupplyRequestParameterElements)
+  put(Task.Input::class, TaskInputElements)
+  put(Task.Output::class, TaskOutputElements)
+  put(Task.Restriction::class, TaskRestrictionElements)
+  put(TerminologyCapabilities.Closure::class, TerminologyCapabilitiesClosureElements)
+  put(TerminologyCapabilities.CodeSystem::class, TerminologyCapabilitiesCodeSystemElements)
+  put(
+    TerminologyCapabilities.CodeSystem.Version::class,
+    TerminologyCapabilitiesCodeSystemVersionElements,
+  )
+  put(
+    TerminologyCapabilities.CodeSystem.Version.Filter::class,
+    TerminologyCapabilitiesCodeSystemVersionFilterElements,
+  )
+  put(TerminologyCapabilities.Expansion::class, TerminologyCapabilitiesExpansionElements)
+  put(
+    TerminologyCapabilities.Expansion.Parameter::class,
+    TerminologyCapabilitiesExpansionParameterElements,
+  )
+  put(TerminologyCapabilities.Implementation::class, TerminologyCapabilitiesImplementationElements)
+  put(TerminologyCapabilities.Software::class, TerminologyCapabilitiesSoftwareElements)
+  put(TerminologyCapabilities.Translation::class, TerminologyCapabilitiesTranslationElements)
+  put(TerminologyCapabilities.ValidateCode::class, TerminologyCapabilitiesValidateCodeElements)
+  put(TestReport.Participant::class, TestReportParticipantElements)
+  put(TestReport.Setup::class, TestReportSetupElements)
+  put(TestReport.Setup.Action::class, TestReportSetupActionElements)
+  put(TestReport.Setup.Action.Assert::class, TestReportSetupActionAssertElements)
+  put(TestReport.Setup.Action.Operation::class, TestReportSetupActionOperationElements)
+  put(TestReport.Teardown::class, TestReportTeardownElements)
+  put(TestReport.Teardown.Action::class, TestReportTeardownActionElements)
+  put(TestReport.Test::class, TestReportTestElements)
+  put(TestReport.Test.Action::class, TestReportTestActionElements)
+  put(TestScript.Destination::class, TestScriptDestinationElements)
+  put(TestScript.Fixture::class, TestScriptFixtureElements)
+  put(TestScript.Metadata::class, TestScriptMetadataElements)
+  put(TestScript.Metadata.Capability::class, TestScriptMetadataCapabilityElements)
+  put(TestScript.Metadata.Link::class, TestScriptMetadataLinkElements)
+  put(TestScript.Origin::class, TestScriptOriginElements)
+  put(TestScript.Setup::class, TestScriptSetupElements)
+  put(TestScript.Setup.Action::class, TestScriptSetupActionElements)
+  put(TestScript.Setup.Action.Assert::class, TestScriptSetupActionAssertElements)
+  put(TestScript.Setup.Action.Operation::class, TestScriptSetupActionOperationElements)
+  put(
+    TestScript.Setup.Action.Operation.RequestHeader::class,
+    TestScriptSetupActionOperationRequestHeaderElements,
+  )
+  put(TestScript.Teardown::class, TestScriptTeardownElements)
+  put(TestScript.Teardown.Action::class, TestScriptTeardownActionElements)
+  put(TestScript.Test::class, TestScriptTestElements)
+  put(TestScript.Test.Action::class, TestScriptTestActionElements)
+  put(TestScript.Variable::class, TestScriptVariableElements)
+  put(Timing.Repeat::class, TimingRepeatElements)
+  put(ValueSet.Compose::class, ValueSetComposeElements)
+  put(ValueSet.Compose.Include::class, ValueSetComposeIncludeElements)
+  put(ValueSet.Compose.Include.Concept::class, ValueSetComposeIncludeConceptElements)
+  put(
+    ValueSet.Compose.Include.Concept.Designation::class,
+    ValueSetComposeIncludeConceptDesignationElements,
+  )
+  put(ValueSet.Compose.Include.Filter::class, ValueSetComposeIncludeFilterElements)
+  put(ValueSet.Expansion::class, ValueSetExpansionElements)
+  put(ValueSet.Expansion.Contains::class, ValueSetExpansionContainsElements)
+  put(ValueSet.Expansion.Parameter::class, ValueSetExpansionParameterElements)
+  put(VerificationResult.Attestation::class, VerificationResultAttestationElements)
+  put(VerificationResult.PrimarySource::class, VerificationResultPrimarySourceElements)
+  put(VerificationResult.Validator::class, VerificationResultValidatorElements)
+  put(VisionPrescription.LensSpecification::class, VisionPrescriptionLensSpecificationElements)
+  put(
+    VisionPrescription.LensSpecification.Prism::class,
+    VisionPrescriptionLensSpecificationPrismElements,
+  )
+  put(Account::class, AccountElements)
+  put(ActivityDefinition::class, ActivityDefinitionElements)
+  put(AdministrableProductDefinition::class, AdministrableProductDefinitionElements)
+  put(AdverseEvent::class, AdverseEventElements)
+  put(Age::class, AgeElements)
+  put(AllergyIntolerance::class, AllergyIntoleranceElements)
+  put(Appointment::class, AppointmentElements)
+  put(AppointmentResponse::class, AppointmentResponseElements)
+  put(AuditEvent::class, AuditEventElements)
+  put(Basic::class, BasicElements)
+  put(BiologicallyDerivedProduct::class, BiologicallyDerivedProductElements)
+  put(BodyStructure::class, BodyStructureElements)
+  put(CapabilityStatement::class, CapabilityStatementElements)
+  put(CarePlan::class, CarePlanElements)
+  put(CareTeam::class, CareTeamElements)
+  put(CatalogEntry::class, CatalogEntryElements)
+  put(ChargeItem::class, ChargeItemElements)
+  put(ChargeItemDefinition::class, ChargeItemDefinitionElements)
+  put(Citation::class, CitationElements)
+  put(Claim::class, ClaimElements)
+  put(ClaimResponse::class, ClaimResponseElements)
+  put(ClinicalImpression::class, ClinicalImpressionElements)
+  put(ClinicalUseDefinition::class, ClinicalUseDefinitionElements)
+  put(CodeSystem::class, CodeSystemElements)
+  put(Communication::class, CommunicationElements)
+  put(CommunicationRequest::class, CommunicationRequestElements)
+  put(CompartmentDefinition::class, CompartmentDefinitionElements)
+  put(Composition::class, CompositionElements)
+  put(ConceptMap::class, ConceptMapElements)
+  put(Condition::class, ConditionElements)
+  put(Consent::class, ConsentElements)
+  put(Contract::class, ContractElements)
+  put(Count::class, CountElements)
+  put(Coverage::class, CoverageElements)
+  put(CoverageEligibilityRequest::class, CoverageEligibilityRequestElements)
+  put(CoverageEligibilityResponse::class, CoverageEligibilityResponseElements)
+  put(DetectedIssue::class, DetectedIssueElements)
+  put(Device::class, DeviceElements)
+  put(DeviceDefinition::class, DeviceDefinitionElements)
+  put(DeviceMetric::class, DeviceMetricElements)
+  put(DeviceRequest::class, DeviceRequestElements)
+  put(DeviceUseStatement::class, DeviceUseStatementElements)
+  put(DiagnosticReport::class, DiagnosticReportElements)
+  put(Distance::class, DistanceElements)
+  put(DocumentManifest::class, DocumentManifestElements)
+  put(DocumentReference::class, DocumentReferenceElements)
+  put(Dosage::class, DosageElements)
+  put(Duration::class, DurationElements)
+  put(ElementDefinition::class, ElementDefinitionElements)
+  put(Encounter::class, EncounterElements)
+  put(Endpoint::class, EndpointElements)
+  put(EnrollmentRequest::class, EnrollmentRequestElements)
+  put(EnrollmentResponse::class, EnrollmentResponseElements)
+  put(EpisodeOfCare::class, EpisodeOfCareElements)
+  put(EventDefinition::class, EventDefinitionElements)
+  put(Evidence::class, EvidenceElements)
+  put(EvidenceReport::class, EvidenceReportElements)
+  put(EvidenceVariable::class, EvidenceVariableElements)
+  put(ExampleScenario::class, ExampleScenarioElements)
+  put(ExplanationOfBenefit::class, ExplanationOfBenefitElements)
+  put(FamilyMemberHistory::class, FamilyMemberHistoryElements)
+  put(Flag::class, FlagElements)
+  put(Goal::class, GoalElements)
+  put(GraphDefinition::class, GraphDefinitionElements)
+  put(Group::class, GroupElements)
+  put(GuidanceResponse::class, GuidanceResponseElements)
+  put(HealthcareService::class, HealthcareServiceElements)
+  put(ImagingStudy::class, ImagingStudyElements)
+  put(Immunization::class, ImmunizationElements)
+  put(ImmunizationEvaluation::class, ImmunizationEvaluationElements)
+  put(ImmunizationRecommendation::class, ImmunizationRecommendationElements)
+  put(ImplementationGuide::class, ImplementationGuideElements)
+  put(Ingredient::class, IngredientElements)
+  put(InsurancePlan::class, InsurancePlanElements)
+  put(Invoice::class, InvoiceElements)
+  put(Library::class, LibraryElements)
+  put(Linkage::class, LinkageElements)
+  put(List::class, ListElements)
+  put(Location::class, LocationElements)
+  put(ManufacturedItemDefinition::class, ManufacturedItemDefinitionElements)
+  put(MarketingStatus::class, MarketingStatusElements)
+  put(Measure::class, MeasureElements)
+  put(MeasureReport::class, MeasureReportElements)
+  put(Media::class, MediaElements)
+  put(Medication::class, MedicationElements)
+  put(MedicationAdministration::class, MedicationAdministrationElements)
+  put(MedicationDispense::class, MedicationDispenseElements)
+  put(MedicationKnowledge::class, MedicationKnowledgeElements)
+  put(MedicationRequest::class, MedicationRequestElements)
+  put(MedicationStatement::class, MedicationStatementElements)
+  put(MedicinalProductDefinition::class, MedicinalProductDefinitionElements)
+  put(MessageDefinition::class, MessageDefinitionElements)
+  put(MessageHeader::class, MessageHeaderElements)
+  put(MolecularSequence::class, MolecularSequenceElements)
+  put(NamingSystem::class, NamingSystemElements)
+  put(NutritionOrder::class, NutritionOrderElements)
+  put(NutritionProduct::class, NutritionProductElements)
+  put(Observation::class, ObservationElements)
+  put(ObservationDefinition::class, ObservationDefinitionElements)
+  put(OperationDefinition::class, OperationDefinitionElements)
+  put(OperationOutcome::class, OperationOutcomeElements)
+  put(Organization::class, OrganizationElements)
+  put(OrganizationAffiliation::class, OrganizationAffiliationElements)
+  put(PackagedProductDefinition::class, PackagedProductDefinitionElements)
+  put(Patient::class, PatientElements)
+  put(PaymentNotice::class, PaymentNoticeElements)
+  put(PaymentReconciliation::class, PaymentReconciliationElements)
+  put(Person::class, PersonElements)
+  put(PlanDefinition::class, PlanDefinitionElements)
+  put(Population::class, PopulationElements)
+  put(Practitioner::class, PractitionerElements)
+  put(PractitionerRole::class, PractitionerRoleElements)
+  put(Procedure::class, ProcedureElements)
+  put(ProdCharacteristic::class, ProdCharacteristicElements)
+  put(ProductShelfLife::class, ProductShelfLifeElements)
+  put(Provenance::class, ProvenanceElements)
+  put(Questionnaire::class, QuestionnaireElements)
+  put(QuestionnaireResponse::class, QuestionnaireResponseElements)
+  put(RegulatedAuthorization::class, RegulatedAuthorizationElements)
+  put(RelatedPerson::class, RelatedPersonElements)
+  put(RequestGroup::class, RequestGroupElements)
+  put(ResearchDefinition::class, ResearchDefinitionElements)
+  put(ResearchElementDefinition::class, ResearchElementDefinitionElements)
+  put(ResearchStudy::class, ResearchStudyElements)
+  put(ResearchSubject::class, ResearchSubjectElements)
+  put(RiskAssessment::class, RiskAssessmentElements)
+  put(Schedule::class, ScheduleElements)
+  put(SearchParameter::class, SearchParameterElements)
+  put(ServiceRequest::class, ServiceRequestElements)
+  put(Slot::class, SlotElements)
+  put(Specimen::class, SpecimenElements)
+  put(SpecimenDefinition::class, SpecimenDefinitionElements)
+  put(StructureDefinition::class, StructureDefinitionElements)
+  put(StructureMap::class, StructureMapElements)
+  put(Subscription::class, SubscriptionElements)
+  put(SubscriptionStatus::class, SubscriptionStatusElements)
+  put(SubscriptionTopic::class, SubscriptionTopicElements)
+  put(Substance::class, SubstanceElements)
+  put(SubstanceDefinition::class, SubstanceDefinitionElements)
+  put(SupplyDelivery::class, SupplyDeliveryElements)
+  put(SupplyRequest::class, SupplyRequestElements)
+  put(Task::class, TaskElements)
+  put(TerminologyCapabilities::class, TerminologyCapabilitiesElements)
+  put(TestReport::class, TestReportElements)
+  put(TestScript::class, TestScriptElements)
+  put(Timing::class, TimingElements)
+  put(ValueSet::class, ValueSetElements)
+  put(VerificationResult::class, VerificationResultElements)
+  put(VisionPrescription::class, VisionPrescriptionElements)
+  put(Canonical::class, CanonicalElements)
+  put(Code::class, CodeElements)
+  put(Id::class, IdElements)
+  put(Markdown::class, MarkdownElements)
+  put(Oid::class, OidElements)
+  put(PositiveInt::class, PositiveIntElements)
+  put(UnsignedInt::class, UnsignedIntElements)
+  put(Url::class, UrlElements)
+  put(Uuid::class, UuidElements)
+  put(Address::class, AddressElements)
+  put(Annotation::class, AnnotationElements)
+  put(Attachment::class, AttachmentElements)
+  put(BackboneElement::class, BackboneElementElements)
+  put(Binary::class, BinaryElements)
+  put(Bundle::class, BundleElements)
+  put(CodeableConcept::class, CodeableConceptElements)
+  put(CodeableReference::class, CodeableReferenceElements)
+  put(Coding::class, CodingElements)
+  put(ContactDetail::class, ContactDetailElements)
+  put(ContactPoint::class, ContactPointElements)
+  put(Contributor::class, ContributorElements)
+  put(DataRequirement::class, DataRequirementElements)
+  put(DataType::class, DataTypeElements)
+  put(DomainResource::class, DomainResourceElements)
+  put(Expression::class, ExpressionElements)
+  put(Extension::class, ExtensionElements)
+  put(HumanName::class, HumanNameElements)
+  put(Identifier::class, IdentifierElements)
+  put(Meta::class, MetaElements)
+  put(Money::class, MoneyElements)
+  put(Narrative::class, NarrativeElements)
+  put(ParameterDefinition::class, ParameterDefinitionElements)
+  put(Parameters::class, ParametersElements)
+  put(Period::class, PeriodElements)
+  put(Quantity::class, QuantityElements)
+  put(Range::class, RangeElements)
+  put(Ratio::class, RatioElements)
+  put(RatioRange::class, RatioRangeElements)
+  put(Reference::class, ReferenceElements)
+  put(RelatedArtifact::class, RelatedArtifactElements)
+  put(SampledData::class, SampledDataElements)
+  put(Signature::class, SignatureElements)
+  put(TriggerDefinition::class, TriggerDefinitionElements)
+  put(UsageContext::class, UsageContextElements)
+  put(Base64Binary::class, Base64BinaryElements)
+  put(Boolean::class, BooleanElements)
+  put(Date::class, DateElements)
+  put(DateTime::class, DateTimeElements)
+  put(Decimal::class, DecimalElements)
+  put(Instant::class, InstantElements)
+  put(Integer::class, IntegerElements)
+  put(String::class, StringElements)
+  put(Time::class, TimeElements)
+  put(Uri::class, UriElements)
+  put(Xhtml::class, XhtmlElements)
+  put(Element::class, ElementElements)
+  put(Resource::class, ResourceElements)
+}
 
 /**
  * Returns the elements of the FHIR type of [value], or null if [value] is not an object of a FHIR
  * type in `dev.ohs.fhir.model.r4b`.
  */
-public fun typeElementsOf(`value`: Any): TypeElements? =
-  typeElementsOf0(value)
-    ?: typeElementsOf1(value)
-    ?: typeElementsOf2(value)
-    ?: typeElementsOf3(value)
-    ?: typeElementsOf4(value)
+public fun typeElementsOf(`value`: Any): TypeElements? = typeElementsByClass[value::class]

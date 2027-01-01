@@ -23,16 +23,20 @@ import com.squareup.kotlinpoet.FileSpec
 import com.squareup.kotlinpoet.FunSpec
 import com.squareup.kotlinpoet.KModifier
 import com.squareup.kotlinpoet.LIST
+import com.squareup.kotlinpoet.MAP
 import com.squareup.kotlinpoet.ParameterizedTypeName.Companion.parameterizedBy
 import com.squareup.kotlinpoet.PropertySpec
+import com.squareup.kotlinpoet.STAR
 import com.squareup.kotlinpoet.STRING
 import com.squareup.kotlinpoet.TypeSpec
+import com.squareup.kotlinpoet.asClassName
 import dev.ohs.fhir.codegen.schema.Element
 import dev.ohs.fhir.codegen.schema.StructureDefinition
 import dev.ohs.fhir.codegen.schema.backboneElements
 import dev.ohs.fhir.codegen.schema.capitalized
 import dev.ohs.fhir.codegen.schema.getElementName
 import dev.ohs.fhir.codegen.schema.rootElements
+import kotlin.reflect.KClass
 
 /**
  * Emits `TypeElements.kt`, which gives the elements of a model object by name, and one file for
@@ -182,25 +186,26 @@ object TypeElementsFileSpecGenerator {
           )
           .build()
       )
-      .apply {
-        // A `when` with several hundred `is` branches compiles to JavaScript that fails with a
-        // RangeError when it runs, so the branches are split over private functions of 150 each.
-        types.chunked(150).forEachIndexed { index, chunk ->
-          addFunction(
-            FunSpec.builder("typeElementsOf$index")
-              .addModifiers(KModifier.PRIVATE)
-              .addParameter("value", ANY)
-              .returns(typeElementsClassName.copy(nullable = true))
-              .beginControlFlow("return when (value)")
+      .addProperty(
+        PropertySpec.builder(
+            "typeElementsByClass",
+            MAP.parameterizedBy(
+              KClass::class.asClassName().parameterizedBy(STAR),
+              typeElementsClassName,
+            ),
+            KModifier.PRIVATE,
+          )
+          .initializer(
+            CodeBlock.builder()
+              .beginControlFlow("buildMap")
               .apply {
-                chunk.forEach { addStatement("is %T -> %T", it.className, it.objectName) }
-                addStatement("else -> null")
+                types.forEach { addStatement("put(%T::class, %T)", it.className, it.objectName) }
               }
               .endControlFlow()
               .build()
           )
-        }
-      }
+          .build()
+      )
       .addFunction(
         FunSpec.builder("typeElementsOf")
           .addKdoc(
@@ -209,10 +214,7 @@ object TypeElementsFileSpecGenerator {
           )
           .addParameter("value", ANY)
           .returns(typeElementsClassName.copy(nullable = true))
-          .addStatement(
-            "return %L",
-            types.chunked(150).indices.joinToString(" ?: ") { "typeElementsOf$it(value)" },
-          )
+          .addStatement("return typeElementsByClass[value::class]")
           .build()
       )
       .build()
